@@ -60,7 +60,7 @@ export default function ProfilePage() {
            <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
               
               {/* Left Column: Image & Personal Details */}
-              <div className="md:col-span-5 space-y-8 sticky top-32 h-fit">
+              <div className="md:col-span-5 space-y-8 md:sticky md:top-32 h-fit">
                  <div className="relative aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl shadow-blue-900/20 border border-white/10">
                     <Image
                       src="https://i.postimg.cc/KvyL46bC/hero_Img.png"

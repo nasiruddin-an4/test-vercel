@@ -95,12 +95,17 @@ export default function Navbar() {
 
           {/* Brand */}
           <Link
-            href={navbarData.brand.href}
+            href="/"
             className="flex items-center group relative z-[10000]"
           >
-            <span className="text-xl lg:text-2xl font-display font-black tracking-[0.1em] text-white group-hover:text-indigo-400 transition-colors duration-300">
-              {navbarData.brand.name}
-            </span>
+            <div className="flex flex-col leading-none">
+              <span className="text-[10px] lg:text-xs font-medium tracking-[0.3em] text-indigo-400 uppercase mb-1">
+                Muhammad
+              </span>
+              <span className="text-xl lg:text-2xl font-black tracking-[0.05em] text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-white group-hover:from-indigo-400 group-hover:via-purple-400 group-hover:to-pink-400 transition-all duration-500">
+                MONIR HOSSAIN
+              </span>
+            </div>
           </Link>
 
           {/* Desktop Navigation */}
@@ -228,7 +233,7 @@ export default function Navbar() {
                         key={item.name}
                         href={item.href}
                         onClick={() => setIsOpen(false)}
-                        className={`text-sm py-2 px-3 rounded-lg transition-all ${isActive(item.href) ? 'text-white bg-white/5' : 'text-slate-400 hover:text-white hover:bg-white/5'
+                        className={`text-[16px] font-semibold py-2 px-3 rounded-lg transition-all ${isActive(item.href) ? 'text-white bg-white/5' : 'text-slate-400 hover:text-white hover:bg-white/5'
                           }`}
                       >
                         {item.name}
