@@ -17,32 +17,25 @@ const navbarData = {
     {
       label: 'About',
       items: [
-        { name: 'Biography', href: '/biography' },
         { name: 'Profile', href: '/profile' },
         { name: 'Vision', href: '/vision' },
         { name: 'Entrepreneurial Journey', href: '/how-i-became-an-entrepreneur' },
         { name: 'Social Commitment', href: '/social-commitment' },
-        { name: 'Award & Honor', href: '/award-and-honor' }
+        { name: 'Institutions', href: '/institutions' }
       ]
     },
     {
       label: 'Achievements',
       items: [
-        { name: 'Business Activity', href: '/business-activity' },
-        { name: 'Betopia Group', href: '/betopia-group' },
+        { name: 'Award & Honor', href: '/award-and-honor' },
         { name: 'International Activities', href: '/international-activities' },
-        { name: 'Chronology', href: '/chronology' },
-        { name: 'Entrepreneurial Initiatives', href: '/entrepreneurial-initiatives' }
       ]
     },
     {
-      label: 'Institutions',
+      label: 'Publications',
       items: [
-        { name: 'Media Gallery', href: '/media' },
-        { name: 'My Video', href: '/my-video' },
-        { name: 'Podcast', href: '/podcast' },
-        { name: 'Publications', href: '/publications' },
-        { name: 'Blog', href: '/blog' }
+        { name: 'Quotes', href: '/quotes' },
+        { name: 'Blog', href: '/blog' },
       ]
     },
   ],
@@ -137,7 +130,7 @@ export default function Navbar() {
 
                 {/* Dropdown Content */}
                 <div className="absolute top-full left-1/2 -translate-x-1/2 pt-4 opacity-0 invisible group-hover/dropdown:opacity-100 group-hover/dropdown:visible transition-all duration-300 transform translate-y-4 group-hover/dropdown:translate-y-0 min-w-[260px]">
-                  <div className="bg-[#0f1535]/90 backdrop-blur-2xl border border-indigo-500/20 rounded-2xl p-2 shadow-2xl shadow-indigo-900/50 overflow-hidden ring-1 ring-white/10">
+                  <div className="bg-[#0f1535]/90 backdrop-blur border border-indigo-500/20 rounded-2xl p-2 shadow-2xl shadow-indigo-900/50 overflow-hidden ring-1 ring-white/10">
                     <div className="flex flex-col gap-1">
                       {dropdown.items.map((item) => (
                         <Link
