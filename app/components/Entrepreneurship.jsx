@@ -46,123 +46,134 @@ const credentials = [
 
 export default function Entrepreneurship() {
     return (
-        <section className="relative py-24 bg-[#0B0F19] overflow-hidden text-slate-300">
-
+        <section className="relative py-24 bg-slate-50 overflow-hidden text-slate-600">
             {/* Background Ambience */}
-            <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-indigo-900/10 rounded-full blur-[120px] pointer-events-none"></div>
+            <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-indigo-50/50 rounded-full blur-[120px] pointer-events-none"></div>
 
             <div className="container mx-auto px-6 lg:px-12 relative z-10">
 
                 {/* Header */}
-                <div className="text-center max-w-3xl mx-auto mb-20 space-y-6">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-sky-500/30 bg-sky-500/10 text-sky-400">
-                        <Lightbulb className="w-4 h-4" />
+                <div className="relative text-center max-w-3xl mx-auto mb-20 space-y-6 z-10">
+                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-sky-200 bg-sky-50 text-sky-700 shadow-sm transition-transform hover:scale-105">
+                        <Lightbulb className="w-4 h-4 text-sky-600" />
                         <span className="text-xs font-bold uppercase tracking-widest">Visionary Path</span>
                     </div>
-                    <h2 className="text-4xl lg:text-5xl font-bold text-white leading-tight">
-                        Entrepreneurial <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-400">Journey</span>
+                    <h2 className="text-4xl lg:text-5xl lg:text-6xl font-bold text-slate-900 leading-[1.1]">
+                        Entrepreneurial <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600">Journey</span>
                     </h2>
-                    <p className="text-lg leading-relaxed font-light">
+                    <p className="text-lg leading-relaxed font-light text-slate-600">
                         “Today’s challenges become tomorrow’s foundations for success.”
                     </p>
                 </div>
 
                 {/* Layout Grid */}
-                <div className="grid lg:grid-cols-12 gap-8 lg:gap-12">
+                <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 relative z-10 items-start">
 
                     {/* Left Column: Timeline (7 cols) */}
                     <div className="lg:col-span-7 space-y-12">
-                        <div className=" relative border-l border-white/10 ml-4 space-y-12">
+                        <div className="relative border-l-2 border-slate-200 ml-4 space-y-12">
                             {timeline.map((item, index) => (
                                 <div key={index} className="relative pl-12 group">
                                     {/* Dot */}
-                                    <span className="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-slate-600 border border-[#0B0F19] group-hover:bg-sky-400 group-hover:scale-125 transition-all duration-300"></span>
+                                    <span className="absolute -left-[9px] top-6 w-5 h-5 rounded-full bg-white border-4 border-slate-300 group-hover:border-sky-500 group-hover:scale-110 transition-all duration-300 z-10"></span>
 
-                                    <div className="space-y-2">
-                                        <span className="text-sm font-bold text-sky-400 tracking-wider uppercase bg-sky-400/10 px-2 py-1 rounded inline-block mb-1">{item.year}</span>
-                                        <h3 className="text-xl font-bold text-white group-hover:text-sky-200 transition-colors">
-                                            {item.role} <span className="text-slate-500 font-normal">at {item.company}</span>
-                                        </h3>
-                                        <p className="text-slate-400 leading-relaxed font-light">
-                                            {item.description}
-                                        </p>
+                                    {/* Content Card */}
+                                    <div className="relative p-8 rounded-3xl bg-white border border-slate-200 hover:border-sky-200 transition-all duration-300 group-hover:-translate-y-1">
+                                        <div className="absolute top-0 right-0 p-20 bg-gradient-to-bl from-sky-50/50 via-transparent to-transparent rounded-tr-3xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+
+                                        <div className="relative z-10 space-y-4">
+                                            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-50 border border-slate-200 text-sm font-bold text-slate-700 group-hover:bg-sky-50 group-hover:text-sky-700 group-hover:border-sky-100 transition-colors">
+                                                <Briefcase className="w-4 h-4" />
+                                                {item.year}
+                                            </div>
+
+                                            <div>
+                                                <h3 className="text-xl font-bold text-slate-900 group-hover:text-sky-700 transition-colors">
+                                                    {item.role}
+                                                </h3>
+                                                <p className="text-slate-500 font-medium">{item.company}</p>
+                                            </div>
+
+                                            <p className="text-slate-600 leading-relaxed font-light border-t border-slate-100 pt-4">
+                                                {item.description}
+                                            </p>
+                                        </div>
                                     </div>
                                 </div>
                             ))}
                         </div>
-
-                        {/* Leadership Partnership Card */}
-                        <div className="mt-12 p-8 rounded-3xl bg-gradient-to-br from-[#161a2e] to-[#0e111f] border border-white/5 relative overflow-hidden group">
-                            <div className="absolute top-0 right-0 p-32 bg-purple-500/5 rounded-full blur-3xl group-hover:bg-purple-500/10 transition-colors"></div>
-
-                            <div className="relative z-10 flex flex-col sm:flex-row gap-8 items-start">
-                                <div className="p-4 bg-white/5 rounded-2xl shrink-0">
-                                    <Users className="w-8 h-8 text-purple-400" />
-                                </div>
-                                <div className="space-y-4">
-                                    <h4 className="text-xl font-bold text-white">Leadership Partnership</h4>
-                                    <p className="leading-relaxed text-sm">
-                                        Supported by <strong className="text-white">Engineer Sabina Akter</strong> (Chairperson), forming a modern, family-driven leadership model.
-                                    </p>
-                                    <div className="p-4 rounded-xl bg-purple-900/20 border border-purple-500/20">
-                                        <p className="text-purple-200 italic text-sm">
-                                            "Success is never a solo journey, true strength lies in walking forward together."
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
                     </div>
 
                     {/* Right Column: Education & Vision (5 cols) */}
-                    <div className="lg:col-span-5 space-y-8">
+                    <div className="lg:col-span-5 space-y-8 sticky top-32">
 
                         {/* Education Card */}
-                        <div className="p-8 rounded-[2rem] bg-[#111526] border border-white/5 hover:border-sky-500/20 transition-all duration-500 group">
-                            <div className="flex items-center gap-3 mb-6">
-                                <GraduationCap className="w-6 h-6 text-sky-400" />
-                                <h3 className="text-xl font-bold text-white">Education & Development</h3>
+                        <div className="p-8 rounded-[2.5rem] bg-white border border-slate-200 hover:border-sky-200 transition-all duration-500 group">
+                            <div className="flex items-center gap-4 mb-8">
+                                <div className="p-4 bg-sky-50 rounded-2xl border border-sky-100 group-hover:scale-110 transition-transform duration-300">
+                                    <GraduationCap className="w-8 h-8 text-sky-600" />
+                                </div>
+                                <h3 className="text-2xl font-bold text-slate-900">Education & Development</h3>
                             </div>
 
-                            <ul className="space-y-4">
-                                {credentials.map((cred, i) => (
-                                    <li key={i} className="flex gap-4 items-start pb-4 border-b border-white/5 last:border-0 last:pb-0">
-                                        <div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-slate-600 shrink-0 group-hover:bg-sky-400 transition-colors"></div>
-                                        <span className="text-sm leading-relaxed">{cred}</span>
-                                    </li>
-                                ))}
-                            </ul>
+                            <div className="space-y-6">
+                                <ul className="space-y-0 relative">
+                                    {/* Connecting Line */}
+                                    <div className="absolute left-[11px] top-2 bottom-6 w-0.5 bg-slate-100"></div>
 
-                            <div className="mt-6 pt-6 border-t border-white/5">
-                                <p className="text-sky-400 text-sm font-medium italic">
-                                    “Education never ends. Continuous learning creates continuous growth.”
-                                </p>
+                                    {credentials.map((cred, i) => (
+                                        <li key={i} className="flex gap-6 items-start pb-6 group/item relative">
+                                            <div className="relative z-10 mt-1.5 w-6 h-6 rounded-full bg-white border-4 border-slate-100 group-hover/item:border-sky-500 transition-colors shrink-0"></div>
+                                            <span className="text-xl leading-relaxed text-slate-600 font-medium group-hover/item:text-slate-900 transition-colors pt-1.5">{cred}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+
+                                <div className="pt-6 border-t border-slate-100">
+                                    <p className="text-sky-700 text-sm font-semibold italic bg-sky-50 px-4 py-3 rounded-xl border border-sky-100">
+                                        “Education never ends. Continuous learning creates continuous growth.”
+                                    </p>
+                                </div>
                             </div>
                         </div>
 
                         {/* Vision Card */}
-                        <div className="relative p-8 rounded-[2rem] bg-indigo-950/20 border border-indigo-500/20 overflow-hidden">
+                        <div className="relative p-10 rounded-[2.5rem] bg-[#0F172A] overflow-hidden text-white shadow-2xl shadow-slate-900/20 group">
                             {/* Background Graphic */}
-                            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(99,102,241,0.15),transparent_70%)]"></div>
+                            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(99,102,241,0.25),transparent_70%)] opacity-70 group-hover:opacity-100 transition-opacity duration-500"></div>
 
-                            <div className="relative z-10 space-y-6">
-                                <div className="flex items-center gap-3">
-                                    <Globe className="w-6 h-6 text-indigo-400" />
-                                    <h3 className="text-xl font-bold text-white">Long-Term Vision</h3>
+                            {/* Decorative dots */}
+                            <div className="absolute bottom-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity duration-500">
+                                <div className="w-40 h-40 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                            </div>
+
+                            <div className="relative z-10 space-y-8">
+                                <div className="flex items-center gap-4 border-b border-white/10 pb-6">
+                                    <div className="p-3 bg-indigo-500/20 rounded-xl border border-indigo-500/30 group-hover:bg-indigo-500/30 transition-colors">
+                                        <Globe className="w-8 h-8 text-indigo-300" />
+                                    </div>
+                                    <h3 className="text-2xl font-bold text-white">Long-Term Vision</h3>
                                 </div>
 
-                                <div className="space-y-4">
-                                    <div className="p-4 bg-[#0B0F19]/50 rounded-xl border border-white/5 backdrop-blur-sm">
-                                        <h5 className="text-white font-semibold mb-1">Betopia City</h5>
-                                        <p className="text-xs text-slate-400">A future-ready smart city fostering innovation and entrepreneurship.</p>
+                                <div className="space-y-3">
+                                    <div className="p-4 bg-white/5 rounded-2xl border border-white/10 backdrop-blur-md hover:bg-white/10 transition-all duration-300 hover:translate-x-1">
+                                        <h5 className="text-white font-bold mb-1 flex items-center gap-3">
+                                            <div className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.5)]"></div>
+                                            Betopia City
+                                        </h5>
+                                        <p className="text-xs text-slate-300 pl-5 leading-relaxed">A future-ready smart city fostering innovation and entrepreneurship.</p>
                                     </div>
-                                    <div className="p-4 bg-[#0B0F19]/50 rounded-xl border border-white/5 backdrop-blur-sm">
-                                        <h5 className="text-white font-semibold mb-1">Global Impact</h5>
-                                        <p className="text-xs text-slate-400">Creating thousands of empowered professionals across industries.</p>
+                                    <div className="p-4 bg-white/5 rounded-2xl border border-white/10 backdrop-blur-md hover:bg-white/10 transition-all duration-300 hover:translate-x-1">
+                                        <h5 className="text-white font-bold mb-1 flex items-center gap-3">
+                                            <div className="w-2 h-2 rounded-full bg-blue-400 shadow-[0_0_10px_rgba(96,165,250,0.5)]"></div>
+                                            Global Impact
+                                        </h5>
+                                        <p className="text-xs text-slate-300 pl-5 leading-relaxed">Creating thousands of empowered professionals across industries.</p>
                                     </div>
                                 </div>
 
-                                <p className="text-center text-white font-bold text-lg pt-2">
+                                <p className="text-center text-white/90 font-bold text-lg pt-4 relative">
+                                    <Quote className="w-10 h-10 text-indigo-400/20 absolute -top-6 -left-2 -z-10 transform -scale-x-100" />
                                     “Nothing is impossible for those who dare to dream big.”
                                 </p>
                             </div>

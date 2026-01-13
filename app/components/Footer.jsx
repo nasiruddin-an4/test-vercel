@@ -64,12 +64,18 @@ export default function Footer() {
           <div className="lg:col-span-2 lg:col-start-6">
             <h3 className="text-white font-bold mb-6">Quick Links</h3>
             <ul className="space-y-4">
-              {['About Me', 'My Ventures', 'Success Stories', 'Media', 'Contact'].map((item) => (
-                <li key={item}>
-                  <Link href="#" className="text-sm text-slate-400 hover:text-amber-500 transition-colors flex items-center gap-2 group">
+              {[
+                { name: 'About Me', href: '/profile' },
+                { name: 'My Ventures', href: '/institutions' },
+                { name: 'Success Stories', href: '/award-and-honor' },
+                { name: 'Media', href: '/gallery' },
+                { name: 'Contact', href: '/contact' },
+              ].map((item) => (
+                <li key={item.name}>
+                  <Link href={item.href} className="text-sm text-slate-400 hover:text-amber-500 transition-colors flex items-center gap-2 group">
                     {/* Hover chevron could go here */}
                     <span className="w-0 group-hover:w-2 h-px bg-amber-500 transition-all duration-300"></span>
-                    {item}
+                    {item.name}
                   </Link>
                 </li>
               ))}
@@ -80,10 +86,15 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <h3 className="text-white font-bold mb-6">Legal</h3>
             <ul className="space-y-4">
-              {['Privacy Policy', 'Terms of Service', 'Cookie Policy', 'Disclaimer'].map((item) => (
-                <li key={item}>
-                  <Link href="#" className="text-sm text-slate-400 hover:text-amber-500 transition-colors">
-                    {item}
+              {[
+                { name: 'Privacy Policy', href: '#' },
+                { name: 'Terms of Service', href: '#' },
+                { name: 'Cookie Policy', href: '#' },
+                { name: 'Disclaimer', href: '#' },
+              ].map((item) => (
+                <li key={item.name}>
+                  <Link href={item.href} className="text-sm text-slate-400 hover:text-amber-500 transition-colors">
+                    {item.name}
                   </Link>
                 </li>
               ))}

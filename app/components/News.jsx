@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowRight, Calendar, ExternalLink, Newspaper } from 'lucide-react';
+import { ArrowRight, Calendar, ExternalLink, Newspaper, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -11,7 +11,7 @@ const newsItems = [
         category: "Global Expansion",
         date: "March 12, 2024",
         excerpt: "Marking a significant milestone in our global growth strategy, Betopia Group opens its new regional headquarters in Poland to serve the European market.",
-        image: "https://i.postimg.cc/v8pRnvSY/news2.webp", // Placeholder
+        image: "https://i.postimg.cc/v8pRnvSY/news2.webp",
         link: "#"
     },
     {
@@ -20,7 +20,7 @@ const newsItems = [
         category: "Awards & Recognition",
         date: "February 28, 2024",
         excerpt: "Recognized for his outstanding contribution to the IT export sector and digital transformation of Bangladesh's economy.",
-        image: "https://i.postimg.cc/nV68m1wc/news4.webp", // Placeholder
+        image: "https://i.postimg.cc/nV68m1wc/news4.webp",
         link: "#"
     },
     {
@@ -29,34 +29,33 @@ const newsItems = [
         category: "CSR Initiative",
         date: "January 15, 2024",
         excerpt: "A nationwide initiative aiming to provide free computer education to 10,000 students in rural areas over the next two years.",
-        image: "https://i.postimg.cc/WpQRZ7fs/news1.webp", // Placeholder
+        image: "https://i.postimg.cc/WpQRZ7fs/news1.webp",
         link: "#"
     }
 ];
 
 export default function News() {
     return (
-        <section className="relative py-24 bg-[#0a0e27] overflow-hidden">
-
+        <section className="relative py-24 bg-white overflow-hidden">
             {/* Background Effects */}
-            <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-blue-500/20 to-transparent"></div>
-            <div className="absolute top-1/2 left-0 w-[500px] h-[500px] bg-blue-500/5 rounded-full blur-[120px] pointer-events-none"></div>
+            <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-500/5 rounded-full blur-[100px] pointer-events-none"></div>
+            <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-indigo-500/5 rounded-full blur-[100px] pointer-events-none"></div>
 
             <div className="container mx-auto px-6 lg:px-12 relative z-10">
 
                 {/* Header */}
-                <div className="flex flex-col md:flex-row justify-between items-center md:items-end gap-6 mb-12 lg:mb-16 text-center md:text-left">
-                    <div className="max-w-2xl space-y-4 flex flex-col items-center md:items-start">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-400">
-                            <Newspaper className="w-4 h-4" />
+                <div className="flex flex-col md:flex-row justify-between items-center md:items-end gap-6 mb-12 lg:mb-16">
+                    <div className="max-w-2xl space-y-4 text-center md:text-left">
+                        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-slate-200 bg-slate-50 text-slate-700 shadow-sm transition-transform hover:scale-105">
+                            <Newspaper className="w-4 h-4 text-slate-600" />
                             <span className="text-xs font-bold uppercase tracking-widest">Latest Updates</span>
                         </div>
-                        <h2 className="text-4xl lg:text-5xl font-bold text-white leading-tight">
-                            News & <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-400">Insights</span>
+                        <h2 className="text-4xl lg:text-5xl lg:text-6xl font-bold text-slate-900 leading-[1.1]">
+                            News & <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600">Insights</span>
                         </h2>
                     </div>
 
-                    <Link href="#" className="hidden md:flex group items-center gap-2 text-slate-400 hover:text-white transition-colors border-b border-transparent hover:border-white pb-0.5">
+                    <Link href="/news" className="hidden md:flex group items-center gap-2 text-slate-600 font-semibold hover:text-blue-600 transition-colors border-b-2 border-transparent hover:border-blue-600 pb-0.5">
                         <span>View All News</span>
                         <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </Link>
@@ -65,7 +64,7 @@ export default function News() {
                 {/* News Grid */}
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {newsItems.map((item) => (
-                        <div key={item.id} className="group bg-[#111633] border border-white/5 rounded-3xl overflow-hidden hover:border-blue-500/30 transition-all duration-500 hover:shadow-2xl hover:shadow-blue-500/5 hover:-translate-y-2 flex flex-col">
+                        <div key={item.id} className="group bg-white border border-slate-200 rounded-[1rem] overflow-hidden hover:border-blue-200 hover:shadow-2xl hover:shadow-blue-500/10 transition-all duration-500 hover:-translate-y-2 flex flex-col h-full">
 
                             {/* Image Container */}
                             <div className="relative aspect-[16/10] overflow-hidden">
@@ -75,9 +74,9 @@ export default function News() {
                                     fill
                                     className="object-cover transition-transform duration-700 group-hover:scale-110"
                                 />
-                                <div className="absolute inset-0 bg-gradient-to-t from-[#111633] to-transparent opacity-60"></div>
+                                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent opacity-80 group-hover:opacity-60 transition-opacity"></div>
                                 <div className="absolute top-4 left-4">
-                                    <span className="px-3 py-1 bg-blue-600 text-white text-xs font-bold uppercase tracking-wider rounded-lg shadow-lg">
+                                    <span className="px-3 py-1.5 bg-white/90 backdrop-blur-sm text-slate-800 text-xs font-bold uppercase tracking-wider rounded-lg shadow-sm">
                                         {item.category}
                                     </span>
                                 </div>
@@ -85,24 +84,24 @@ export default function News() {
 
                             {/* Content */}
                             <div className="p-8 flex flex-col flex-1">
-                                <div className="flex items-center gap-2 text-slate-400 text-xs font-medium mb-4">
-                                    <Calendar className="w-4 h-4 text-blue-400" />
+                                <div className="flex items-center gap-2 text-slate-500 text-xs font-semibold mb-4 uppercase tracking-wide">
+                                    <Calendar className="w-4 h-4 text-blue-500" />
                                     <span>{item.date}</span>
                                 </div>
 
-                                <h3 className="text-xl font-bold text-white mb-4 line-clamp-2 group-hover:text-blue-300 transition-colors">
+                                <h3 className="text-xl font-bold text-slate-900 mb-4 line-clamp-2 leading-tight group-hover:text-blue-700 transition-colors">
                                     <Link href={item.link}>{item.title}</Link>
                                 </h3>
 
-                                <p className="text-slate-400 text-sm leading-relaxed mb-3 line-clamp-1">
+                                <p className="text-slate-600 text-sm leading-relaxed mb-6 line-clamp-3">
                                     {item.excerpt}
                                 </p>
 
-                                <div className="mt-auto pt-2 border-t border-white/5 flex items-center justify-between">
-                                    <Link href={item.link} className="inline-flex items-center gap-2 text-sm font-bold text-white hover:text-blue-400 transition-colors">
-                                        Read Story <ArrowRight className="w-4 h-4" />
+                                <div className="mt-auto pt-6 border-t border-slate-100 flex items-center justify-between">
+                                    <Link href={item.link} className="inline-flex items-center gap-2 text-sm font-bold text-slate-900 hover:text-blue-600 transition-colors group/link">
+                                        Read Story <ArrowRight className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
                                     </Link>
-                                    <button className="p-2 rounded-full hover:bg-white/5 text-slate-400 hover:text-white transition-colors">
+                                    <button className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 hover:bg-blue-50 hover:text-blue-600 transition-all duration-300 transform group-hover:rotate-45">
                                         <ExternalLink className="w-4 h-4" />
                                     </button>
                                 </div>
@@ -110,6 +109,14 @@ export default function News() {
 
                         </div>
                     ))}
+                </div>
+
+                {/* Mobile View All Button */}
+                <div className="mt-12 flex justify-center md:hidden">
+                    <Link href="#" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-slate-900 text-white font-semibold shadow-lg hover:bg-blue-700 hover:shadow-blue-500/25 transition-all duration-300 w-full max-w-xs">
+                        <span>View All News</span>
+                        <ArrowRight className="w-4 h-4" />
+                    </Link>
                 </div>
 
             </div>

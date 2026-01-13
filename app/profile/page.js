@@ -154,32 +154,7 @@ export default function ProfilePage() {
                     </div>
                  </div>
 
-                 {/* Global Expansion */}
-                 <div className="space-y-6">
-                    <h2 className="text-2xl font-bold text-white border-b border-white/10 pb-4">Global Expansion & Service Capabilities</h2>
-                    <p className="text-slate-400 leading-relaxed">
-                       Through Betopia Limited, the Group is actively expanding operations in the United States, United Kingdom, Canada, Japan, Philippines, Brazil, and Eastern Europe.
-                    </p>
-                    
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                       <div className="p-5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 transition-colors">
-                          <h4 className="text-white font-semibold mb-2">Core Service Pillars</h4>
-                          <ul className="space-y-2">
-                             {[
-                                "Cloud Modernization & Managed Services",
-                                "Cybersecurity & Compliance Solutions",
-                                "Data, AI & Analytics Engineering",
-                                "B2B White-Label Technology Services"
-                             ].map((item, i) => (
-                                <li key={i} className="text-slate-400 text-sm flex items-start gap-2">
-                                   <span className="w-1.5 h-1.5 bg-blue-500 rounded-full mt-1.5 shrink-0"></span>
-                                   {item}
-                                </li>
-                             ))}
-                          </ul>
-                       </div>
-                    </div>
-                 </div>
+                
 
                  {/* Education */}
                  <div className="space-y-6">

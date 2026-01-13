@@ -9,38 +9,24 @@ const navbarData = {
     name: 'MUHAMMAD MONIR HOSSAIN',
     href: '/'
   },
-  mainNav: [
-    { label: 'Home', href: '/' },
-    { label: 'Formal Photo', href: '/gallery' },
-  ],
-  dropdowns: [
+  navItems: [
+    { type: 'link', label: 'Home', href: '/' },
     {
+      type: 'dropdown',
       label: 'About',
       items: [
         { name: 'Profile', href: '/profile' },
         { name: 'Vision', href: '/vision' },
         { name: 'Entrepreneurial Journey', href: '/how-i-became-an-entrepreneur' },
-        { name: 'Social Commitment', href: '/social-commitment' },
-        { name: 'Institutions', href: '/institutions' }
+        { name: 'Business Units', href: '/institutions' }
       ]
     },
-    {
-      label: 'Achievements',
-      items: [
-        { name: 'Award & Honor', href: '/award-and-honor' },
-        { name: 'International Activities', href: '/international-activities' },
-      ]
-    },
-    {
-      label: 'Publications',
-      items: [
-        { name: 'Quotes', href: '/quotes' },
-        { name: 'Blog', href: '/blog' },
-      ]
-    },
+    { type: 'link', label: 'Formal Photo', href: '/gallery' },
+    { type: 'link', label: 'Quotes', href: '/quotes' },
+    { type: 'link', label: 'News', href: '/news' },
   ],
   cta: {
-    label: 'Get In Touch',
+    label: 'Book Appointment',
     href: '/book-appointment'
   }
 };
@@ -74,20 +60,19 @@ export default function Navbar() {
     return pathname?.startsWith(href);
   };
 
-  // Helper for nav link styles
-  const navLinkStyles = `text-[11px] uppercase tracking-[0.2em] font-bold transition-all duration-300 relative flex items-center gap-1`;
-  const getLinkClasses = (href) => `
-    ${navLinkStyles} 
-    ${isActive(href) ? 'text-white' : 'text-slate-300 hover:text-white'} 
-    hover:scale-105
-  `;
+  // Static White/Dark Theme helper
+  const getTextColor = (active) => {
+    return active ? 'text-blue-600' : 'text-slate-600 hover:text-black';
+  };
+
+  const getUnderlineColor = (active) => {
+    return active ? 'w-full bg-blue-600' : 'w-0 group-hover/link:w-full bg-blue-600';
+  };
 
   return (
     <>
       <nav
-        className={`fixed top-0 w-full z-[9999] transition-all duration-500 border-b ${scrolled
-          ? 'bg-[#0a0e27]/80 backdrop-blur-xl border-indigo-500/20 py-4 shadow-lg shadow-indigo-900/20'
-          : 'bg-transparent border-transparent py-5 lg:py-7'
+        className={`fixed top-0 w-full z-[9999] transition-all duration-500  bg-white/95 backdrop-blur-xl border-slate-200 ${scrolled ? 'py-4' : 'py-5 lg:py-6'
           }`}
       >
         {/* Main Navbar Content */}
@@ -98,65 +83,66 @@ export default function Navbar() {
             href="/"
             className="flex items-center group relative z-[10000]"
           >
-            <div className="flex flex-col leading-none">
-              <span className="text-[10px] lg:text-xs font-medium tracking-[0.3em] text-indigo-400 uppercase mb-1">
-                Muhammad
-              </span>
-              <span className="text-xl lg:text-2xl font-black tracking-[0.05em] text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-white group-hover:from-indigo-400 group-hover:via-purple-400 group-hover:to-pink-400 transition-all duration-500">
-                MONIR HOSSAIN
+            <div className="leading-none">
+              <span className={`text-xl lg:text-2xl font-semibold tracking-[0.05em] transition-all duration-500 text-slate-900 whitespace-nowrap`}>
+                Muhammad Monir Hossain
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
           <div className="hidden xl:flex items-center gap-10">
-            {/* Main Links */}
-            {navbarData.mainNav.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className={`text-xs uppercase tracking-[0.1em] font-bold transition-all duration-300 relative flex items-center gap-1 ${isActive(link.href) ? 'text-white' : 'text-slate-300 hover:text-white'} hover:scale-105 group/link`}
-              >
-                {link.label}
-                <span className={`absolute -bottom-2 left-0 h-0.5 bg-indigo-500 transition-all duration-300 ${isActive(link.href) ? 'w-full' : 'w-0 group-hover/link:w-full'}`}></span>
-              </Link>
-            ))}
+            {/* Unified Nav Items Loop */}
+            {navbarData.navItems.map((item) => {
+              if (item.type === 'link') {
+                return (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    className={`text-xs uppercase tracking-[0.1em] font-bold transition-all duration-300 relative flex items-center gap-1 ${getTextColor(isActive(item.href))} hover:scale-105 group/link`}
+                  >
+                    {item.label}
+                    <span className={`absolute -bottom-2 left-0 h-0.5 transition-all duration-300 ${getUnderlineColor(isActive(item.href))}`}></span>
+                  </Link>
+                );
+              } else if (item.type === 'dropdown') {
+                return (
+                  <div key={item.label} className="relative group/dropdown py-4">
+                    <button
+                      className={`text-xs uppercase tracking-[0.1em] font-bold transition-all duration-300 relative flex items-center gap-1 ${getTextColor(openDropdown === item.label)}`}
+                    >
+                      {item.label}
+                      <ChevronDown size={14} className="group-hover/dropdown:rotate-180 transition-transform duration-300" />
+                      <span className={`absolute -bottom-2 left-0 w-0 h-0.5 transition-all duration-300 bg-blue-600 group-hover/dropdown:w-full`}></span>
+                    </button>
 
-            {/* Dropdown Menus */}
-            {navbarData.dropdowns.map((dropdown) => (
-              <div key={dropdown.label} className="relative group/dropdown py-4">
-                <button
-                  className={`text-xs uppercase tracking-[0.1em] font-bold transition-all duration-300 relative flex items-center gap-1 ${openDropdown === dropdown.label ? 'text-white' : 'text-slate-300 hover:text-white'}`}
-                >
-                  {dropdown.label}
-                  <ChevronDown size={14} className="group-hover/dropdown:rotate-180 transition-transform duration-300" />
-                  <span className="absolute -bottom-2 left-0 w-0 h-0.5 bg-indigo-500 group-hover/dropdown:w-full transition-all duration-300"></span>
-                </button>
-
-                {/* Dropdown Content */}
-                <div className="absolute top-full left-1/2 -translate-x-1/2 pt-4 opacity-0 invisible group-hover/dropdown:opacity-100 group-hover/dropdown:visible transition-all duration-300 transform translate-y-4 group-hover/dropdown:translate-y-0 min-w-[260px]">
-                  <div className="bg-[#0f1535]/90 backdrop-blur border border-indigo-500/20 rounded-2xl p-2 shadow-2xl shadow-indigo-900/50 overflow-hidden ring-1 ring-white/10">
-                    <div className="flex flex-col gap-1">
-                      {dropdown.items.map((item) => (
-                        <Link
-                          key={item.name}
-                          href={item.href}
-                          className={`
-                            block px-5 py-3.5 text-[11px] font-bold uppercase tracking-widest rounded-xl transition-all duration-200
-                            ${isActive(item.href)
-                              ? 'bg-indigo-600/20 text-indigo-300'
-                              : 'text-slate-300 hover:text-white hover:bg-white/5 hover:translate-x-1'
-                            }
-                          `}
-                        >
-                          {item.name}
-                        </Link>
-                      ))}
+                    {/* Dropdown Content */}
+                    <div className="absolute top-full left-1/2 -translate-x-1/2 pt-4 opacity-0 invisible group-hover/dropdown:opacity-100 group-hover/dropdown:visible transition-all duration-300 transform translate-y-4 group-hover/dropdown:translate-y-0 min-w-[260px]">
+                      <div className={`backdrop-blur border rounded-2xl p-2 shadow-2xl overflow-hidden ring-1 bg-white border-slate-100 shadow-slate-200/50 ring-black/5`}>
+                        <div className="flex flex-col gap-1">
+                          {item.items.map((subItem) => (
+                            <Link
+                              key={subItem.name}
+                              href={subItem.href}
+                              className={`
+                                block px-5 py-3.5 text-[11px] font-bold uppercase tracking-widest rounded-xl transition-all duration-200
+                                ${isActive(subItem.href)
+                                  ? 'bg-blue-50 text-blue-600'
+                                  : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'
+                                }
+                              `}
+                            >
+                              {subItem.name}
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </div>
-            ))}
+                );
+              }
+              return null;
+            })}
 
             {/* CTA Button */}
             <Link
@@ -179,7 +165,7 @@ export default function Navbar() {
           {/* Mobile Toggle */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="xl:hidden relative z-[10000] p-2 text-white hover:text-indigo-400 transition-colors"
+            className={`xl:hidden relative z-[10000] p-2 transition-colors ${!isOpen ? 'text-slate-800' : 'text-white'} hover:text-indigo-400`}
             aria-label="Toggle menu"
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -194,55 +180,57 @@ export default function Navbar() {
       >
         <div className="flex flex-col h-full pt-28 pb-10 px-8 overflow-y-auto">
           <div className="flex flex-col space-y-6">
-            {/* Mobile Home Link */}
-            {/* Mobile Main Links */}
-            {navbarData.mainNav.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                onClick={() => setIsOpen(false)}
-                className="text-2xl font-display font-bold text-white hover:text-indigo-400 transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
-
-            <div className="h-px bg-white/10 w-full" />
-
-            {/* Mobile Dropdowns */}
-            {navbarData.dropdowns.map((dropdown) => (
-              <div key={dropdown.label} className="flex flex-col">
-                <button
-                  onClick={() => toggleDropdown(dropdown.label)}
-                  className="flex items-center justify-between text-lg font-medium text-slate-200 py-2 group"
-                >
-                  <span className="uppercase tracking-widest text-sm font-bold text-indigo-300 group-hover:text-white transition-colors">{dropdown.label}</span>
-                  <ChevronDown
-                    size={20}
-                    className={`text-indigo-400 transition-transform duration-300 ${openDropdown === dropdown.label ? 'rotate-180' : ''}`}
-                  />
-                </button>
-
-                <div
-                  className={`grid transition-all duration-300 ease-in-out ${openDropdown === dropdown.label ? 'grid-rows-[1fr] opacity-100 mt-2' : 'grid-rows-[0fr] opacity-0'
-                    }`}
-                >
-                  <div className="overflow-hidden flex flex-col gap-2 pl-4 border-l border-indigo-500/30 ml-1">
-                    {dropdown.items.map((item) => (
-                      <Link
-                        key={item.name}
-                        href={item.href}
-                        onClick={() => setIsOpen(false)}
-                        className={`text-[16px] font-semibold py-2 px-3 rounded-lg transition-all ${isActive(item.href) ? 'text-white bg-white/5' : 'text-slate-400 hover:text-white hover:bg-white/5'
+            
+            {/* Unified Mobile Nav Loop */}
+            {navbarData.navItems.map((item) => {
+               if (item.type === 'link') {
+                 return (
+                    <Link
+                      key={item.label}
+                      href={item.href}
+                      onClick={() => setIsOpen(false)}
+                      className="text-2xl font-display font-bold text-white hover:text-indigo-400 transition-colors"
+                    >
+                      {item.label}
+                    </Link>
+                 );
+               } else if (item.type === 'dropdown') {
+                 return (
+                    <div key={item.label} className="flex flex-col">
+                      <button
+                        onClick={() => toggleDropdown(item.label)}
+                        className="flex items-center justify-between text-lg font-medium text-slate-200 py-2 group"
+                      >
+                        <span className="uppercase tracking-widest text-sm font-bold text-indigo-300 group-hover:text-white transition-colors">{item.label}</span>
+                        <ChevronDown
+                          size={20}
+                          className={`text-indigo-400 transition-transform duration-300 ${openDropdown === item.label ? 'rotate-180' : ''}`}
+                        />
+                      </button>
+  
+                      <div
+                        className={`grid transition-all duration-300 ease-in-out ${openDropdown === item.label ? 'grid-rows-[1fr] opacity-100 mt-2' : 'grid-rows-[0fr] opacity-0'
                           }`}
                       >
-                        {item.name}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ))}
+                        <div className="overflow-hidden flex flex-col gap-2 pl-4 border-l border-indigo-500/30 ml-1">
+                          {item.items.map((subItem) => (
+                            <Link
+                              key={subItem.name}
+                              href={subItem.href}
+                              onClick={() => setIsOpen(false)}
+                              className={`text-[16px] font-semibold py-2 px-3 rounded-lg transition-all ${isActive(subItem.href) ? 'text-white bg-white/5' : 'text-slate-400 hover:text-white hover:bg-white/5'
+                                }`}
+                            >
+                              {subItem.name}
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                 );
+               }
+               return null;
+            })}
 
             <div className="h-px bg-white/10 w-full mt-4" />
 
