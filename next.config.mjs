@@ -10,6 +10,18 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'images.unsplash.com',
       },
+      {
+        protocol: 'https',
+        hostname: 'bdcalling.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'softvence.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'bdcallingacademy.com',
+      },
     ],
   },
 };

@@ -1,7 +1,15 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect } from 'react';
-import { Download, ZoomIn, X, Loader2, ChevronLeft, ChevronRight, ImageIcon } from 'lucide-react';
+import React, { useState, useEffect } from "react";
+import {
+  Download,
+  ZoomIn,
+  X,
+  Loader2,
+  ChevronLeft,
+  ChevronRight,
+  ImageIcon,
+} from "lucide-react";
 
 const galleryImages = [
   "https://i.postimg.cc/HLMP4GJj/ABP-7059-copy.jpg",
@@ -52,40 +60,46 @@ const galleryImages = [
   "https://i.postimg.cc/FRBd96Zx/ABP-7246-copy.jpg",
   "https://i.postimg.cc/j5Fws1c0/ABP-7256-copy.jpg",
   "https://i.postimg.cc/cHbgszhq/ABP-7259-copy.jpg",
-  "https://i.postimg.cc/wvGy6r29/ABP-7266-copy.jpg"
+  "https://i.postimg.cc/wvGy6r29/ABP-7266-copy.jpg",
 ];
 
 function Lightbox({ image, onClose, onNext, onPrev, onDownload, downloading }) {
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
-      if (e.key === 'ArrowRight') onNext();
-      if (e.key === 'ArrowLeft') onPrev();
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowRight") onNext();
+      if (e.key === "ArrowLeft") onPrev();
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [onClose, onNext, onPrev]);
 
   return (
-    <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/95 backdrop-blur-xl animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-white/95 backdrop-blur-xl animate-in fade-in duration-200">
       {/* Controls */}
-      <button 
+      <button
         onClick={onClose}
-        className="absolute top-6 right-6 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all transform hover:rotate-90 z-50"
+        className="absolute top-6 right-6 p-3 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-900 transition-all transform hover:rotate-90 z-50 border border-slate-200"
       >
         <X className="w-6 h-6" />
       </button>
 
-      <button 
-        onClick={(e) => { e.stopPropagation(); onPrev(); }}
-        className="absolute left-4 lg:left-8 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all hover:-translate-x-1 z-50 group"
+      <button
+        onClick={(e) => {
+          e.stopPropagation();
+          onPrev();
+        }}
+        className="absolute left-4 lg:left-8 p-3 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-900 transition-all hover:-translate-x-1 z-50 group border border-slate-200"
       >
         <ChevronLeft className="w-8 h-8 group-hover:scale-110 transition-transform" />
       </button>
 
-      <button 
-        onClick={(e) => { e.stopPropagation(); onNext(); }}
-        className="absolute right-4 lg:right-8 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all hover:translate-x-1 z-50 group"
+      <button
+        onClick={(e) => {
+          e.stopPropagation();
+          onNext();
+        }}
+        className="absolute right-4 lg:right-8 p-3 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-900 transition-all hover:translate-x-1 z-50 group border border-slate-200"
       >
         <ChevronRight className="w-8 h-8 group-hover:scale-110 transition-transform" />
       </button>
@@ -95,15 +109,18 @@ function Lightbox({ image, onClose, onNext, onPrev, onDownload, downloading }) {
         <img
           src={image}
           alt="Gallery Lightbox"
-          className="max-w-full max-h-full object-contain shadow-2xl rounded-sm select-none"
+          className="max-w-full max-h-full object-contain rounded-md select-none border border-slate-200"
         />
-        
+
         {/* Helper Actions */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-4 bg-black/50 backdrop-blur-md px-6 py-3 rounded-full border border-white/10">
-           <button
-            onClick={(e) => { e.stopPropagation(); onDownload(); }}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-4 bg-white/80 backdrop-blur-md px-6 py-3 rounded-full border border-slate-200">
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onDownload();
+            }}
             disabled={downloading}
-            className="flex items-center gap-2 text-sm font-medium text-white hover:text-blue-400 transition-colors"
+            className="flex items-center gap-2 text-sm font-medium text-slate-700 hover:text-blue-600 transition-colors"
           >
             {downloading ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -129,97 +146,104 @@ export default function GalleryPage() {
       const response = await fetch(url);
       const blob = await response.blob();
       const blobUrl = window.URL.createObjectURL(blob);
-      
-      const link = document.createElement('a');
+
+      const link = document.createElement("a");
       link.href = blobUrl;
-      const fileName = url.split('/').pop() || 'gallery-image.jpg';
+      const fileName = url.split("/").pop() || "gallery-image.jpg";
       link.download = fileName;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
       window.URL.revokeObjectURL(blobUrl);
     } catch (error) {
-        console.error('Download failed', error);
-        window.open(url, '_blank');
+      console.error("Download failed", error);
+      window.open(url, "_blank");
     } finally {
       setDownloading(null);
     }
   };
 
   const nextImage = () => {
-    setLightboxIndex((prev) => (prev === null || prev === galleryImages.length - 1 ? 0 : prev + 1));
+    setLightboxIndex((prev) =>
+      prev === null || prev === galleryImages.length - 1 ? 0 : prev + 1
+    );
   };
 
   const prevImage = () => {
-    setLightboxIndex((prev) => (prev === null || prev === 0 ? galleryImages.length - 1 : prev - 1));
+    setLightboxIndex((prev) =>
+      prev === null || prev === 0 ? galleryImages.length - 1 : prev - 1
+    );
   };
 
   return (
-    <div className="min-h-screen bg-[#050511] text-white">
+    <div className="min-h-screen bg-white text-slate-600 font-sans">
       {/* Hero Section */}
-      <section className="relative h-[60vh] min-h-[500px] flex items-center justify-center overflow-hidden">
-        {/* Hero Background with Parallax/Gradient */}
-        <div className="absolute inset-0 bg-blue-950/20">
-             <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_50%,rgba(79,70,229,0.15),transparent_70%)] animate-pulse-slow"></div>
-             <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/dark-matter.png')] opacity-10 mix-blend-overlay"></div>
-             {/* Grid */}
-             <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:14px_24px]"></div>
-             <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-[#050511] to-transparent"></div>
+      <section className="relative h-[50vh] min-h-[400px] flex items-center justify-center overflow-hidden border-b border-slate-100">
+        {/* Hero Background - Light & Clean */}
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-50/50 rounded-full blur-3xl opacity-60"></div>
+          <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-purple-50/50 rounded-full blur-3xl opacity-60"></div>
+          {/* Grid */}
+          <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.02)_1px,transparent_1px)] bg-[size:40px_40px]"></div>
         </div>
 
         <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-6 backdrop-blur-sm">
-             <ImageIcon className="w-4 h-4 text-blue-400" />
-             <span className="text-sm font-medium tracking-widest uppercase text-blue-200">Formal Gallery</span>
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 mb-6">
+            <ImageIcon className="w-4 h-4 text-blue-500" />
+            <span className="text-sm font-bold tracking-widest uppercase text-slate-500">
+              Formal Gallery
+            </span>
           </div>
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent drop-shadow-lg">
-            Moments in Focus
+          <h1 className="text-5xl md:text-7xl font-bold mb-6 tracking-tight text-slate-900">
+            Moments in{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600">
+              Focus
+            </span>
           </h1>
-          <p className="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
-            A curated collection of professional highlights, formal engagements, and significant milestones in the journey of excellence.
+          <p className="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
+            A curated collection of professional highlights, formal engagements,
+            and significant milestones in the journey of excellence.
           </p>
         </div>
       </section>
 
       {/* Gallery Grid */}
-      <section className="container mx-auto px-4 pb-32">
+      <section className="container mx-auto px-4 py-20">
         <div className="columns-1 md:columns-2 lg:columns-3 xl:columns-4 gap-6 space-y-6">
           {galleryImages.map((src, index) => (
             <div
               key={index}
-              className="relative group break-inside-avoid rounded-2xl overflow-hidden bg-white/5 border border-white/5 shadow-lg shadow-black/20 hover:shadow-blue-900/10 transition-all duration-500 hover:-translate-y-1 cursor-zoom-in"
+              className="relative group break-inside-avoid rounded-2xl overflow-hidden bg-white border border-slate-200 transition-all duration-300 hover:border-blue-200 cursor-zoom-in"
               onClick={() => setLightboxIndex(index)}
             >
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10"></div>
-              
               <img
                 src={src}
                 alt={`Formal Moment ${index + 1}`}
                 loading="lazy"
-                className="w-full h-auto object-cover transform transition-transform duration-700 group-hover:scale-110 brightness-90 group-hover:brightness-100"
+                className="w-full h-auto object-cover transform transition-transform duration-700 group-hover:scale-105"
               />
 
-              {/* Hover Overlay */}
-              <div className="absolute inset-0 z-20 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 bg-black/40 backdrop-blur-[2px]">
+              {/* Hover Overlay - Clean & Minimal */}
+              <div className="absolute inset-0 z-20 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 bg-white/80 backdrop-blur-[2px]">
                 <div className="flex items-center gap-4 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                    <button
-                        className="p-3 rounded-full bg-white/10 hover:bg-white text-white hover:text-black transition-all border border-white/20"
-                        title="View Fullscreen"
-                    >
-                        <ZoomIn className="w-5 h-5" />
-                    </button>
-                    <button
-                        onClick={(e) => handleDownload(src, e)}
-                        disabled={downloading === src}
-                        className="p-3 rounded-full bg-blue-600 hover:bg-blue-500 text-white transition-all shadow-lg hover:shadow-blue-500/50"
-                        title="Download Image"
-                    >
-                        {downloading === src ? (
-                            <Loader2 className="w-5 h-5 animate-spin" />
-                        ) : (
-                             <Download className="w-5 h-5" />
-                        )}
-                    </button>
+                  <button
+                    className="p-3 rounded-full bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-blue-600 transition-all"
+                    title="View Fullscreen"
+                  >
+                    <ZoomIn className="w-5 h-5" />
+                  </button>
+                  <button
+                    onClick={(e) => handleDownload(src, e)}
+                    disabled={downloading === src}
+                    className="p-3 rounded-full bg-slate-900 text-white hover:bg-blue-600 transition-all"
+                    title="Download Image"
+                  >
+                    {downloading === src ? (
+                      <Loader2 className="w-5 h-5 animate-spin" />
+                    ) : (
+                      <Download className="w-5 h-5" />
+                    )}
+                  </button>
                 </div>
               </div>
             </div>
