@@ -40,8 +40,8 @@ const navbarData = {
     },
   ],
   cta: {
-    label: 'Get in touch',
-    href: '/contact'
+    label: 'Get In Touch',
+    href: '/book-appointment'
   }
 };
 
