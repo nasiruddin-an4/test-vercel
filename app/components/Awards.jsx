@@ -72,7 +72,7 @@ export default function Awards() {
                                 <iframe
                                     width="100%"
                                     height="100%"
-                                    src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                                    src="https://www.youtube.com/embed/4epN5KOvdH0?autoplay=1"
                                     title="From Vision to Venture"
                                     frameBorder="0"
                                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -82,7 +82,7 @@ export default function Awards() {
                         ) : (
                             <div className="relative aspect-video bg-slate-200 cursor-pointer overflow-hidden" onClick={() => setIsPlaying(true)}>
                                 <Image
-                                    src="https://i.postimg.cc/GtRF0Vm3/a1.jpg" // Use a placeholder or thumbnail if available
+                                    src="https://img.youtube.com/vi/4epN5KOvdH0/maxresdefault.jpg"
                                     alt="Video Thumbnail"
                                     fill
                                     className="object-cover transition-transform duration-700 group-hover:scale-105"

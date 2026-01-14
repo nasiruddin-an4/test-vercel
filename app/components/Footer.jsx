@@ -67,9 +67,9 @@ export default function Footer() {
               {[
                 { name: 'About Me', href: '/profile' },
                 { name: 'My Ventures', href: '/institutions' },
-                { name: 'Success Stories', href: '/award-and-honor' },
+                { name: 'Vision Story', href: '/vision' },
                 { name: 'Media', href: '/gallery' },
-                { name: 'Contact', href: '/contact' },
+                { name: 'Book Appointment', href: '/book-appointment' },
               ].map((item) => (
                 <li key={item.name}>
                   <Link href={item.href} className="text-sm text-slate-400 hover:text-amber-500 transition-colors flex items-center gap-2 group">
@@ -87,10 +87,11 @@ export default function Footer() {
             <h3 className="text-white font-bold mb-6">Legal</h3>
             <ul className="space-y-4">
               {[
-                { name: 'Privacy Policy', href: '#' },
-                { name: 'Terms of Service', href: '#' },
-                { name: 'Cookie Policy', href: '#' },
-                { name: 'Disclaimer', href: '#' },
+                { name: 'Privacy Policy', href: '/privacy-policy' },
+                { name: 'Terms of Service', href: '/terms-of-service' },
+                { name: 'Cookie Policy', href: '/cookie-policy' },
+                { name: 'Quotes', href: '/quotes' },
+                { name: 'News', href: '/news' },
               ].map((item) => (
                 <li key={item.name}>
                   <Link href={item.href} className="text-sm text-slate-400 hover:text-amber-500 transition-colors">

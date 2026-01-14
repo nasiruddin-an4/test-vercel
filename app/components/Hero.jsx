@@ -25,7 +25,7 @@ export default function Hero() {
   if (!mounted) return null;
 
   return (
-    <section className="relative min-h-[100dvh] pt-24 lg:pt-32 overflow-hidden bg-white flex flex-col justify-center">
+    <section className="relative h-[85vh] pt-24 lg:pt-32 overflow-hidden bg-white flex flex-col justify-center">
 
       {/* Dynamic Background Effects */}
       <div className="absolute inset-0 z-0 pointer-events-none">
@@ -44,9 +44,9 @@ export default function Hero() {
       </div>
 
       <div className="container mx-auto px-4 relative z-10 h-full flex flex-col lg:flex-row items-center lg:items-end justify-between gap-12 lg:gap-0">
-        
+
         {/* Left Content */}
-        <div className="w-full lg:w-1/2 text-center lg:text-left lg:pb-42 z-20 order-2 lg:order-1">
+        <div className="w-full lg:w-1/2 text-center lg:text-left lg:pb-64 z-20 order-2 lg:order-1">
           {/* Main Heading */}
           <div className="relative">
             {/* Decorative Blur behind text */}
@@ -54,17 +54,17 @@ export default function Hero() {
 
             <div className="flex flex-col">
               <span className="block text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-slate-900 opacity-0 animate-slide-in-left [animation-delay:400ms] drop-shadow-sm">
-                The Architect of
+                The Architect
               </span>
-              <span className="block text-4xl sm:text-5xl lg:text-7xl xl:text-8xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 opacity-0 animate-slide-in-left [animation-delay:600ms] pb-2">
-                Branding
+              <span className="block text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-slate-900 opacity-0 animate-slide-in-left [animation-delay:400ms] pb-2">
+                of Branding
               </span>
-              <span className="block text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-br from-slate-700 via-slate-900 to-black opacity-0 animate-slide-in-left [animation-delay:800ms] leading-tight">
+              <span className="block text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-red-600 from-20% to-green-600 to-80% opacity-0 animate-slide-in-left [animation-delay:800ms] leading-tight">
                 Bangladesh
               </span>
             </div>
 
-            <p className="text-base sm:text-lg lg:text-xl text-slate-600 max-w-lg lg:max-w-xl mx-auto lg:mx-0 leading-relaxed opacity-0 animate-fade-in [animation-delay:1000ms] font-light pt-4">Founder of <span className="text-slate-900 font-semibold">19 worldwide ventures</span>, Muhammad Monir Hossain is the man bringing Bangladesh to the world stage. From industrial transformation to community empowerment, his life’s work is dedicated to holding our country uphold through sustainable growth and global leadership.
+            <p className="text-base sm:text-lg lg:text-xl text-slate-600 max-w-lg lg:max-w-xl mx-auto lg:mx-0 leading-relaxed opacity-0 animate-fade-in [animation-delay:1000ms] font-light pt-4">Founder of <span className="text-slate-900 font-semibold">22 worldwide ventures</span>, leads Bangladesh's global rise. His work champions sustainable growth through industrial innovation and community empowerment.
             </p>
           </div>
 
@@ -101,18 +101,18 @@ export default function Hero() {
 
         {/* Right Visual - Optimized Image Control */}
         <div className="w-full lg:w-1/2 relative lg:h-[90vh] flex items-end justify-center lg:justify-end order-1 lg:order-2 opacity-0 animate-scale-in [animation-delay:600ms]">
-           <div className="relative w-[300px] xs:w-[350px] sm:w-[450px] md:w-[500px] lg:w-[950px] aspect-[4/5] lg:aspect-auto lg:h-full lg:absolute lg:right-[-50px] lg:bottom-0">
-              <Image
-                src="https://i.postimg.cc/prwqDShJ/Hero-Img-2.png"
-                alt="Muhammad Monir Hossain"
-                fill
-                className="object-contain object-bottom drop-shadow-[0_15px_25px_rgba(0,0,0,0.15)]"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 40vw"
-                priority
-              />
-              {/* Gradient overlay at bottom to blend with section */}
-              <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white via-white/80 to-transparent lg:h-48"></div>
-           </div>
+          <div className="relative w-[350px] xs:w-[400px] sm:w-[500px] md:w-[600px] lg:w-[1200px] aspect-[4/5] lg:aspect-auto lg:h-full lg:absolute lg:bottom-0 lg:-right-32">
+            <Image
+              src="/Ceo Image.png"
+              alt="Muhammad Monir Hossain"
+              fill
+              className="object-contain object-bottom drop-shadow-[0_15px_25px_rgba(0,0,0,0.15)]"
+              sizes="(max-width: 768px) 100vw, (max-width: 1300px) 50vw, 40vw"
+              priority
+            />
+            {/* Gradient overlay at bottom to blend with section */}
+            <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white via-white/80 to-transparent lg:h-48"></div>
+          </div>
         </div>
 
       </div>

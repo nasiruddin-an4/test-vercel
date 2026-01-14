@@ -72,7 +72,7 @@ export default function Navbar() {
   return (
     <>
       <nav
-        className={`fixed top-0 w-full z-[9999] transition-all duration-500  bg-white/95 backdrop-blur-xl border-slate-200 ${scrolled ? 'py-4' : 'py-5 lg:py-6'
+        className={`fixed top-0 w-full z-[9999] transition-all duration-500  bg-white backdrop-blur-xl border-slate-200 ${scrolled ? 'py-4' : 'py-5 lg:py-6'
           }`}
       >
         {/* Main Navbar Content */}
