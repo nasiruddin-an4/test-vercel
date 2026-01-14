@@ -6,6 +6,7 @@ import Entrepreneurship from "./components/Entrepreneurship";
 import News from "./components/News";
 import BackToTop from "./components/BackToTop";
 import OriginStory from "./components/OriginStory";
+import Lifestyle from "./components/Lifestyle";
 
 export default function Home() {
   return (
@@ -13,6 +14,7 @@ export default function Home() {
       <Hero />
       <About />
       <Awards />
+      <Lifestyle />
       <OriginStory />
       <LogoMarquee />
       <Entrepreneurship />

@@ -4,35 +4,38 @@ import { ArrowRight, Calendar, ExternalLink, Newspaper, ChevronRight } from 'luc
 import Image from 'next/image';
 import Link from 'next/link';
 
-const newsItems = [
+const NEWS_DATA = [
     {
         id: 1,
         title: "Betopia Group Expands Operations to Eastern Europe",
         category: "Global Expansion",
         date: "March 12, 2024",
+        readTime: "5 min read",
         excerpt: "Marking a significant milestone in our global growth strategy, Betopia Group opens its new regional headquarters in Poland to serve the European market.",
         image: "https://i.postimg.cc/v8pRnvSY/news2.webp",
-        link: "#"
     },
     {
         id: 2,
         title: "Mr. Monir Hossain Receives 'Tech Entrepreneur of the Year' Award",
         category: "Awards & Recognition",
         date: "February 28, 2024",
+        readTime: "3 min read",
         excerpt: "Recognized for his outstanding contribution to the IT export sector and digital transformation of Bangladesh's economy.",
         image: "https://i.postimg.cc/nV68m1wc/news4.webp",
-        link: "#"
     },
     {
         id: 3,
         title: "Launch of Monir Foundation's Digital Literacy Program",
         category: "CSR Initiative",
         date: "January 15, 2024",
+        readTime: "4 min read",
         excerpt: "A nationwide initiative aiming to provide free computer education to 10,000 students in rural areas over the next two years.",
         image: "https://i.postimg.cc/WpQRZ7fs/news1.webp",
-        link: "#"
-    }
+    },
 ];
+
+// Get latest 3 news items
+const newsItems = NEWS_DATA.slice(0, 3);
 
 export default function News() {
     return (
@@ -90,7 +93,7 @@ export default function News() {
                                 </div>
 
                                 <h3 className="text-xl font-bold text-slate-900 mb-4 line-clamp-2 leading-tight group-hover:text-blue-700 transition-colors">
-                                    <Link href={item.link}>{item.title}</Link>
+                                    <Link href={`/news/${item.id}`}>{item.title}</Link>
                                 </h3>
 
                                 <p className="text-slate-600 text-sm leading-relaxed mb-6 line-clamp-3">
@@ -98,7 +101,7 @@ export default function News() {
                                 </p>
 
                                 <div className="mt-auto pt-6 border-t border-slate-100 flex items-center justify-between">
-                                    <Link href={item.link} className="inline-flex items-center gap-2 text-sm font-bold text-slate-900 hover:text-blue-600 transition-colors group/link">
+                                    <Link href={`/news/${item.id}`} className="inline-flex items-center gap-2 text-sm font-bold text-slate-900 hover:text-blue-600 transition-colors group/link">
                                         Read Story <ArrowRight className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
                                     </Link>
                                     <button className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 hover:bg-blue-50 hover:text-blue-600 transition-all duration-300 transform group-hover:rotate-45">

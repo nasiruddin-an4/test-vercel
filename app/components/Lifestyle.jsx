@@ -1,0 +1,189 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import Image from 'next/image';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+
+const lifestyleCards = [
+    {
+        id: 1,
+        title: "Innovation & Leadership",
+        description: "Driving transformative change in business and industry",
+        image: "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2000&auto=format&fit=crop"
+    },
+    {
+        id: 2,
+        title: "Global Vision",
+        description: "Connecting Bangladesh to the world through enterprise",
+        image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=2000&auto=format&fit=crop"
+    },
+    {
+        id: 3,
+        title: "Community Impact",
+        description: "Building sustainable growth for future generations",
+        image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=2000&auto=format&fit=crop"
+    },
+    {
+        id: 4,
+        title: "Digital Excellence",
+        description: "Leading the tech revolution in South Asia",
+        image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2000&auto=format&fit=crop"
+    },
+    {
+        id: 5,
+        title: "Global Vision",
+        description: "Connecting Bangladesh to the world through enterprise",
+        image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=2000&auto=format&fit=crop"
+    }
+];
+
+export default function Lifestyle() {
+    const [currentIndex, setCurrentIndex] = useState(0);
+    const [isDesktop, setIsDesktop] = useState(true);
+
+    useEffect(() => {
+        const handleResize = () => {
+            setIsDesktop(window.innerWidth >= 1024);
+        };
+
+        handleResize();
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
+
+    const cardsPerView = isDesktop ? 3 : 1;
+    const maxIndex = lifestyleCards.length - cardsPerView;
+
+    const handlePrev = () => {
+        if (currentIndex > 0) {
+            setCurrentIndex(currentIndex - 1);
+        }
+    };
+
+    const handleNext = () => {
+        if (currentIndex < maxIndex) {
+            setCurrentIndex(currentIndex + 1);
+        }
+    };
+
+    return (
+        <section className="relative py-24 bg-white overflow-hidden">
+            {/* Background Effects */}
+            <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-500/5 rounded-full blur-[100px] pointer-events-none"></div>
+            <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-indigo-500/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+            <div className="container mx-auto px-6 lg:px-12 relative z-10">
+
+                {/* Header */}
+                <div className="flex flex-col md:flex-row justify-between items-center md:items-end gap-6 mb-16">
+                    <div className="max-w-2xl space-y-4 text-center md:text-left">
+                        <h2 className="text-4xl md:text-6xl font-bold text-slate-900 leading-[1.1]">
+                            Life<span className="ml-2 text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600">Style</span>
+                        </h2>
+                    </div>
+
+                    {/* Navigation Arrows */}
+                    <div className="hidden md:flex items-center gap-3">
+                        <button
+                            onClick={handlePrev}
+                            disabled={currentIndex === 0}
+                            className={`w-12 h-12 rounded-full border flex items-center justify-center transition-all duration-300 ${
+                                currentIndex === 0
+                                    ? 'border-slate-100 bg-slate-50 text-slate-300 cursor-not-allowed'
+                                    : 'border-slate-200 bg-white hover:bg-slate-50 hover:border-blue-400 text-slate-600 hover:text-blue-600 shadow-sm hover:shadow-lg'
+                            }`}
+                            aria-label="Previous"
+                        >
+                            <ChevronLeft className="w-6 h-6" />
+                        </button>
+                        <button
+                            onClick={handleNext}
+                            disabled={currentIndex === maxIndex}
+                            className={`w-12 h-12 rounded-full border flex items-center justify-center transition-all duration-300 ${
+                                currentIndex === maxIndex
+                                    ? 'border-slate-100 bg-slate-50 text-slate-300 cursor-not-allowed'
+                                    : 'border-slate-200 bg-white hover:bg-slate-50 hover:border-blue-400 text-slate-600 hover:text-blue-600 shadow-sm hover:shadow-lg'
+                            }`}
+                            aria-label="Next"
+                        >
+                            <ChevronRight className="w-6 h-6" />
+                        </button>
+                    </div>
+                </div>
+
+                {/* Cards Grid */}
+                <div className="relative overflow-hidden pr-0 lg:pr-8">
+                    <div 
+                        className="flex gap-8 transition-transform duration-700 ease-out"
+                        style={{
+                            transform: `translateX(-${currentIndex * (isDesktop ? (100 / 3) + 2.67 : 100)}%)`
+                        }}
+                    >
+                        {lifestyleCards.map((card) => (
+                            <div
+                                key={card.id}
+                                className="group relative rounded-md overflow-hidden h-[600px] cursor-pointer flex-shrink-0 w-full lg:w-[calc(33.333%-0.67rem)]"
+                            >
+                                {/* Image Container */}
+                                <Image
+                                    src={card.image}
+                                    alt={card.title}
+                                    fill
+                                    className="object-cover transition-transform duration-700 group-hover:scale-120"
+                                />
+
+                                {/* Black Gradient Overlay */}
+                                <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-300"></div>
+
+                                {/* Content */}
+                                <div className="absolute inset-0 flex flex-col justify-end p-8 text-white">
+                                    <h3 className="text-2xl lg:text-3xl font-bold mb-2 leading-wide">
+                                        {card.title}
+                                    </h3>
+                                    <p className="text-base text-slate-100 line-clamp-2">
+                                        {card.description}
+                                    </p>
+                                    <button className="mt-6 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-white relative">
+                                        <span className="relative">
+                                            Read More
+                                            <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full"></span>
+                                        </span>
+                                        <ChevronRight className="w-4 h-4" />
+                                    </button>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+
+                {/* Mobile Navigation */}
+                <div className="flex md:hidden items-center justify-center gap-3 mt-12">
+                    <button
+                        onClick={handlePrev}
+                        disabled={currentIndex === 0}
+                        className={`w-12 h-12 rounded-full border flex items-center justify-center transition-all duration-300 ${
+                            currentIndex === 0
+                                ? 'border-slate-100 bg-slate-50 text-slate-300 cursor-not-allowed'
+                                : 'border-slate-200 bg-white hover:bg-slate-50 hover:border-blue-400 text-slate-600 hover:text-blue-600'
+                        }`}
+                        aria-label="Previous"
+                    >
+                        <ChevronLeft className="w-6 h-6" />
+                    </button>
+                    <button
+                        onClick={handleNext}
+                        disabled={currentIndex === maxIndex}
+                        className={`w-12 h-12 rounded-full border flex items-center justify-center transition-all duration-300 ${
+                            currentIndex === maxIndex
+                                ? 'border-slate-100 bg-slate-50 text-slate-300 cursor-not-allowed'
+                                : 'border-slate-200 bg-white hover:bg-slate-50 hover:border-blue-400 text-slate-600 hover:text-blue-600'
+                        }`}
+                        aria-label="Next"
+                    >
+                        <ChevronRight className="w-6 h-6" />
+                    </button>
+                </div>
+            </div>
+        </section>
+    );
+}
