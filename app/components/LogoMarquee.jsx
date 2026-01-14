@@ -10,7 +10,6 @@ const logos = [
     { name: 'Bdcalling IT Ltd', src: '/logo/backbencher.webp' },
     { name: 'Softvence', src: '/logo/bdcalling.png' },
     { name: 'SM Technology', src: '/logo/download.png' },
-    { name: 'JVAI', src: '/logo/softvance' },
 ];
 
 export default function LogoMarquee() {
