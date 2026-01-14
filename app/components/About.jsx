@@ -72,7 +72,7 @@ export default function About() {
                 { label: "Global Team", value: "5000+", icon: Users, color: "text-blue-600" },
                 { label: "Countries", value: "48+", icon: Globe, color: "text-indigo-600" },
                 { label: "Global Office", value: "5+", icon: CheckCircle2, color: "text-emerald-600" },
-                { label: "Years of Experience", value: "13+", icon: Award, color: "text-amber-600" },
+                { label: "Years of Excellence", value: "14+", icon: Award, color: "text-amber-600" },
               ].map((stat, i) => (
                 <div key={i} className="bg-white border border-slate-200 rounded-[1rem] p-5 flex flex-col justify-center hover:bg-slate-50 transition-colors group">
                   <stat.icon className={`w-5 h-5 ${stat.color} mb-2 group-hover:scale-110 transition-transform`} />

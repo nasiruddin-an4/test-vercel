@@ -45,7 +45,7 @@ export default function Institution() {
                                         <span className="block text-4xl font-bold text-amber-500 group-hover:scale-105 transition-transform origin-left">22+</span>
                                         <div className="flex items-center gap-2 text-slate-500 text-sm font-medium uppercase tracking-wide">
                                             <Briefcase className="w-4 h-4" />
-                                            <span>Ventures</span>
+                                            <span>Global Ventures</span>
                                         </div>
                                     </div>
                                 </div>
@@ -54,7 +54,7 @@ export default function Institution() {
                                         <span className="block text-4xl font-bold text-blue-600 group-hover:scale-105 transition-transform origin-left">5+</span>
                                         <div className="flex items-center gap-2 text-slate-500 text-sm font-medium uppercase tracking-wide">
                                             <Globe className="w-4 h-4" />
-                                            <span>Countries</span>
+                                            <span>Global Offices</span>
                                         </div>
                                     </div>
                                 </div>
