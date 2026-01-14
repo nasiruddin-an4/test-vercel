@@ -43,10 +43,10 @@ export default function Hero() {
         />
       </div>
 
-      <div className="container mx-auto px-4 relative z-10 h-full flex flex-col lg:flex-row items-center lg:items-end justify-between gap-12 lg:gap-0">
+      <div className="container mx-auto px-4 relative z-10 h-full flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-0">
 
         {/* Left Content */}
-        <div className="w-full lg:w-1/2 text-center lg:text-left lg:pb-64 z-20 order-2 lg:order-1">
+        <div className="w-full lg:w-1/2 text-center lg:text-left z-20 order-2 lg:order-1">
           {/* Main Heading */}
           <div className="relative">
             {/* Decorative Blur behind text */}
@@ -101,7 +101,7 @@ export default function Hero() {
 
         {/* Right Visual - Optimized Image Control */}
         <div className="w-full lg:w-1/2 relative lg:h-[90vh] flex items-end justify-center lg:justify-end order-1 lg:order-2 opacity-0 animate-scale-in [animation-delay:600ms]">
-          <div className="relative w-[350px] xs:w-[400px] sm:w-[500px] md:w-[600px] lg:w-[1200px] aspect-[4/5] lg:aspect-auto lg:h-full lg:absolute lg:bottom-0 lg:-right-32">
+          <div className="relative w-[450px] xs:w-[400px] sm:w-[500px] md:w-[600px] lg:w-[1200px] aspect-[4/5] lg:aspect-auto lg:h-full lg:absolute lg:bottom-10 lg:-right-48">
             <Image
               src="/Ceo Image.png"
               alt="Muhammad Monir Hossain"

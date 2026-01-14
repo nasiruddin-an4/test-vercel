@@ -165,7 +165,7 @@ export default function Navbar() {
           {/* Mobile Toggle */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className={`xl:hidden relative z-[10000] p-2 transition-colors ${!isOpen ? 'text-slate-800' : 'text-white'} hover:text-indigo-400`}
+            className={`xl:hidden relative z-[10000] p-2 transition-colors ${!isOpen ? 'text-slate-800' : 'text-slate-900'} hover:text-indigo-400`}
             aria-label="Toggle menu"
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
