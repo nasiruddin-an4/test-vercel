@@ -133,7 +133,7 @@ export default function Lifestyle() {
                                 />
 
                                 {/* Black Gradient Overlay */}
-                                <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-300"></div>
+                                <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent opacity-70 group-hover:opacity-100 transition-opacity duration-300"></div>
 
                                 {/* Content */}
                                 <div className="absolute inset-0 flex flex-col justify-end p-8 text-white">
