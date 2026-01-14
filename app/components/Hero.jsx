@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import { ArrowRight, Play, TrendingUp, Globe, Award, Facebook, Linkedin, Youtube } from "lucide-react";
+import { ArrowRight, Play, TrendingUp, Globe, Award, Facebook, Linkedin, Youtube, Target } from "lucide-react";
 import Image from "next/image";
 
 export default function Hero() {
@@ -25,7 +25,7 @@ export default function Hero() {
   if (!mounted) return null;
 
   return (
-    <section className="relative h-[85vh] pt-24 lg:pt-32 overflow-hidden bg-white flex flex-col justify-center">
+    <section className="relative h-[95vh] md:h-[85vh] pt-24 lg:pt-32 overflow-hidden bg-white flex flex-col justify-center">
 
       {/* Dynamic Background Effects */}
       <div className="absolute inset-0 z-0 pointer-events-none">
@@ -82,13 +82,14 @@ export default function Hero() {
             {/* Social Icons */}
             <div className="flex items-center gap-4">
               {[
-                { Icon: Facebook, href: '#' },
-                { Icon: Linkedin, href: '#' },
-                { Icon: Youtube, href: '#' }
+                { Icon: Facebook, href: 'https://www.facebook.com/muhammad.bdcalling', Target: '_blank' },
+                { Icon: Linkedin, href: 'https://www.linkedin.com/in/muhammad-monir-hossain/', Target: '_blank' },
+                { Icon: Youtube, href: 'https://www.youtube.com/@BetopiaGroup', Target: '_blank' }
               ].map(({ Icon, href }, index) => (
                 <Link
                   key={index}
                   href={href}
+                  target={Target}
                   className="p-3 rounded-full border border-slate-200 bg-slate-50 hover:bg-white hover:border-blue-400 text-slate-500 hover:text-blue-600 hover:shadow-lg hover:shadow-blue-500/20 transition-all duration-300 group"
                   aria-label="Social Link"
                 >
@@ -100,7 +101,7 @@ export default function Hero() {
         </div>
 
         {/* Right Visual - Optimized Image Control */}
-        <div className="w-full lg:w-1/2 relative lg:h-[90vh] flex items-end justify-center lg:justify-end order-1 lg:order-2 opacity-0 animate-scale-in [animation-delay:600ms]">
+        <div className="w-full lg:w-1/2 relative h-[25vh] lg:h-[90vh] flex items-end justify-center lg:justify-end order-1 lg:order-2 opacity-0 animate-scale-in [animation-delay:600ms]">
           <div className="relative w-[450px] xs:w-[400px] sm:w-[500px] md:w-[600px] lg:w-[1200px] aspect-[4/5] lg:aspect-auto lg:h-full lg:absolute lg:bottom-10 lg:-right-48">
             <Image
               src="/Ceo Image.png"

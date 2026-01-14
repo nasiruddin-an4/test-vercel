@@ -6,7 +6,7 @@ import Link from 'next/link';
 
 export default function Institution() {
     return (
-        <section className="relative py-24 bg-white overflow-hidden">
+        <section className="relative py-24 bg-white overflow-hidden min-h-screen">
 
 
             {/* Background Ambience */}
@@ -86,17 +86,6 @@ export default function Institution() {
                                     className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent"></div>
-                            </div>
-
-                            {/* Floating Elements on Image */}
-                            <div className="absolute bottom-8 left-1/2 -translate-x-1/2 w-[90%] p-4 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200 shadow-xl flex items-center gap-4 animate-float">
-                                <div className="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center shrink-0">
-                                    <Globe className="w-6 h-6 text-blue-600" />
-                                </div>
-                                <div>
-                                    <span className="block text-slate-900 font-bold text-sm">Global Enterprise</span>
-                                    <span className="block text-xs text-slate-500 font-medium mt-0.5">Expanding Horizons Daily</span>
-                                </div>
                             </div>
                         </div>
                     </div>

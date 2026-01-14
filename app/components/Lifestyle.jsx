@@ -116,7 +116,7 @@ export default function Lifestyle() {
                     <div 
                         className="flex gap-8 transition-transform duration-700 ease-out"
                         style={{
-                            transform: `translateX(-${currentIndex * (isDesktop ? (100 / 3) + 2.67 : 100)}%)`
+                            transform: `translateX(-${currentIndex * (isDesktop ? (100 / 3) + 2.67 : 100 + 2.67)}%)`
                         }}
                     >
                         {lifestyleCards.map((card) => (

@@ -34,8 +34,8 @@ export default function Footer() {
           {/* Brand Column (4 cols) */}
           <div className="lg:col-span-4 space-y-8">
             <Link href="/" className="block">
-              <h2 className="text-3xl font-bold tracking-tighter text-white">
-                Muhammad<span className="text-amber-500">.</span>
+              <h2 className="text-3xl font-bold tracking-wide text-white">
+                Muhammad Monir Hossain
               </h2>
               <p className="text-xs text-amber-500 font-medium tracking-[0.2em] uppercase mt-1">
                 Visionary . Leader . Entrepreneur
@@ -126,23 +126,14 @@ export default function Footer() {
         </div>
 
         {/* Contact Info Row (Optional, adding for utility) */}
-        <div className="grid md:grid-cols-3 gap-6 py-8 border-t border-white/5">
+        <div className="flex justify-between gap-6 py-8 border-t border-white/5 flex-col md:flex-row items-center">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-full bg-blue-500/10 text-blue-400">
               <MapPin className="w-4 h-4" />
             </div>
             <div>
               <p className="text-xs text-slate-500">Location</p>
-              <p className="text-sm text-white font-medium">Dhaka, Bangladesh</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <div className="p-2 rounded-full bg-emerald-500/10 text-emerald-400">
-              <Phone className="w-4 h-4" />
-            </div>
-            <div>
-              <p className="text-xs text-slate-500">Phone</p>
-              <p className="text-sm text-white font-medium">+880 1234 567890</p>
+              <p className="text-sm text-white font-medium">Level 6, 59 & 61, South Avenue, Lotus Kamal Tower-2, Gulshan Ave, Dhaka 1212.</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
