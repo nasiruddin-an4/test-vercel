@@ -66,25 +66,25 @@ const JOURNEY_DATA = {
   stats: [
     {
       label: "Global Ventures",
-      value: "19+",
+      value: "22+",
       icon: Building,
       color: "text-blue-600",
     },
     {
-      label: "Professionals",
-      value: "4000+",
+      label: "Global Team",
+      value: "5000+",
       icon: Users,
       color: "text-purple-600",
     },
     {
-      label: "Projects Delivered",
-      value: "50k+",
+      label: "Countries Served",
+      value: "48+",
       icon: CheckCircle2,
       color: "text-emerald-600",
     },
     {
-      label: "Countries Served",
-      value: "47+",
+      label: "Global Offices",
+      value: "5+",
       icon: Globe,
       color: "text-amber-600",
     },

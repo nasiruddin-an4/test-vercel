@@ -161,7 +161,7 @@ export default function VisionPage() {
                 <Target className="w-8 h-8 text-indigo-600" />
               </div>
 
-              <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold text-slate-900 leading-tight font-display italic">
+              <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold text-slate-900 leading-tight font-display">
                 "{VISION_DATA.mission.quote_start}{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">
                   {VISION_DATA.mission.quote_highlight}
@@ -343,7 +343,7 @@ export default function VisionPage() {
           <div className="flex flex-col items-center gap-6 animate-fade-in-up">
             <div className="w-20 h-20 relative rounded-full overflow-hidden ring-4 ring-slate-100 shadow-xl">
               <Image
-                src="https://i.postimg.cc/KvyL46bC/hero_Img.png"
+                src="https://i.postimg.cc/vHSPJ8fJ/ABP_7094_copy.jpg"
                 alt="Monir Hossain"
                 fill
                 className="object-cover"

@@ -11,35 +11,35 @@ const lifestyleCards = [
         title: "Tech Enthusiast",
         description: "Embracing future technologies to solve today's problems.",
         image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2000&auto=format&fit=crop",
-        link: "/vision" // Exploring future tech
+        link: "/lifestyle/tech-enthusiast"
     },
     {
         id: 2,
         title: "Health Ingenious",
         description: "Championing wellness and sustainable healthy living.",
         image: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=2000&auto=format&fit=crop",
-        link: "/profile" // Personal lifestyle
+        link: "/lifestyle/health-ingenious"
     },
     {
         id: 3,
         title: "Family Man",
         description: "Building a legacy of love, support, and family values.",
         image: "https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80&w=2000&auto=format&fit=crop",
-        link: "/profile" // Personal life
+        link: "/lifestyle/family-man"
     },
     {
         id: 4,
         title: "Business Vision",
         description: "Foreseeing market trends and driving economic growth.",
         image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=2000&auto=format&fit=crop",
-        link: "/institutions" // Business activities
+        link: "/lifestyle/business-vision"
     },
     {
         id: 5,
         title: "Philanthropist",
         description: "Empowering communities and driving positive social change.",
         image: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2000&auto=format&fit=crop",
-        link: "/vision" // Social commitment
+        link: "/lifestyle/philanthropist"
     }
 ];
 

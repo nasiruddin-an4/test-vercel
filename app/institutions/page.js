@@ -275,7 +275,7 @@ export default function InstitutionsPage() {
           </div>
 
           {/* Title */}
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-slate-900 tracking-tight mb-8 leading-[1.1] animate-fade-in">
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-slate-900 tracking-tight mb-8 leading-[1.1] animate-fade-in">
             <span className="inline-block">
               {INSTITUTIONS_DATA.hero.title_start}
             </span>
@@ -293,24 +293,24 @@ export default function InstitutionsPage() {
           {/* Stats Row */}
           <div className="flex flex-wrap justify-center gap-8 md:gap-16 animate-fade-in">
             <div className="text-center group p-4 rounded-2xl hover:bg-white border border-transparent hover:border-slate-200 transition-all">
-              <div className="text-4xl md:text-5xl font-black text-slate-900 mb-2">
-                19+
+              <div className="text-4xl md:text-5xl font-bold text-slate-900 mb-2">
+                22+
               </div>
               <div className="text-xs font-bold text-slate-500 uppercase tracking-widest">
                 Companies
               </div>
             </div>
             <div className="text-center group p-4 rounded-2xl hover:bg-white border border-transparent hover:border-slate-200 transition-all">
-              <div className="text-4xl md:text-5xl font-black text-slate-900 mb-2">
-                4
+              <div className="text-4xl md:text-5xl font-bold text-slate-900 mb-2">
+                5+
               </div>
               <div className="text-xs font-bold text-slate-500 uppercase tracking-widest">
                 Industries
               </div>
             </div>
             <div className="text-center group p-4 rounded-2xl hover:bg-white border border-transparent hover:border-slate-200 transition-all">
-              <div className="text-4xl md:text-5xl font-black text-slate-900 mb-2">
-                4000+
+              <div className="text-4xl md:text-5xl font-bold text-slate-900 mb-2">
+                5000+
               </div>
               <div className="text-xs font-bold text-slate-500 uppercase tracking-widest">
                 Employees
