@@ -15,25 +15,25 @@ const lifestyleCards = [
     },
     {
         id: 2,
-        title: "Family Values",
-        description: "Building a legacy of love, support, and family values.",
-        image: "https://i.postimg.cc/9QM8jCcr/family_Values.jpg",
-        link: "/lifestyle/family-values"
-    },
-    {
-        id: 3,
         title: "Tech Enthusiast",
         description: "Embracing future technologies to solve today's problems.",
         image: "https://i.postimg.cc/3NtLJY6Q/ABP_7075_copy.jpg",
         link: "/lifestyle/tech-enthusiast"
     },
     {
-        id: 4,
+        id: 3,
         title: "Business Philosopher",
         description: "Foreseeing market trends and driving economic growth.",
         image: "https://i.postimg.cc/KcsDCzGZ/business-Img.webp",
         link: "/lifestyle/business-philosopher"
-    }
+    },
+    {
+        id: 4,
+        title: "Family Values",
+        description: "Building a legacy of love, support, and family values.",
+        image: "https://i.postimg.cc/9QM8jCcr/family_Values.jpg",
+        link: "/lifestyle/family-values"
+    },
 ];
 
 export default function Lifestyle() {

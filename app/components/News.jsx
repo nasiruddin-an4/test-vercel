@@ -3,39 +3,10 @@
 import { ArrowRight, Calendar, ExternalLink, Newspaper, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-
-const NEWS_DATA = [
-    {
-        id: 1,
-        title: "Betopia Group Expands Operations to Eastern Europe",
-        category: "Global Expansion",
-        date: "March 12, 2024",
-        readTime: "5 min read",
-        excerpt: "Marking a significant milestone in our global growth strategy, Betopia Group opens its new regional headquarters in Poland to serve the European market.",
-        image: "https://i.postimg.cc/v8pRnvSY/news2.webp",
-    },
-    {
-        id: 2,
-        title: "Mr. Monir Hossain Receives 'Tech Entrepreneur of the Year' Award",
-        category: "Awards & Recognition",
-        date: "February 28, 2024",
-        readTime: "3 min read",
-        excerpt: "Recognized for his outstanding contribution to the IT export sector and digital transformation of Bangladesh's economy.",
-        image: "https://i.postimg.cc/nV68m1wc/news4.webp",
-    },
-    {
-        id: 3,
-        title: "Launch of Monir Foundation's Digital Literacy Program",
-        category: "CSR Initiative",
-        date: "January 15, 2024",
-        readTime: "4 min read",
-        excerpt: "A nationwide initiative aiming to provide free computer education to 10,000 students in rural areas over the next two years.",
-        image: "https://i.postimg.cc/WpQRZ7fs/news1.webp",
-    },
-];
+import newsData from '@/app/data/NewsData.json';
 
 // Get latest 3 news items
-const newsItems = NEWS_DATA.slice(0, 3);
+const newsItems = newsData.newsItems.slice(0, 3);
 
 export default function News() {
     return (
@@ -97,16 +68,19 @@ export default function News() {
                                 </h3>
 
                                 <p className="text-slate-600 text-sm leading-relaxed mb-6 line-clamp-3">
-                                    {item.excerpt}
+                                    {item.summary}
                                 </p>
 
                                 <div className="mt-auto pt-6 border-t border-slate-100 flex items-center justify-between">
                                     <Link href={`/news/${item.id}`} className="inline-flex items-center gap-2 text-sm font-bold text-slate-900 hover:text-blue-600 transition-colors group/link">
                                         Read Story <ArrowRight className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
                                     </Link>
-                                    <button className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 hover:bg-blue-50 hover:text-blue-600 transition-all duration-300 transform group-hover:rotate-45">
-                                        <ExternalLink className="w-4 h-4" />
-                                    </button>
+                                    <Link
+                                        href={`/news/${item.id}`}
+                                        className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 hover:bg-blue-50 hover:text-blue-600 transition-all duration-300 transform group-hover:rotate-45"
+                                    >
+                                        <ArrowRight className="w-4 h-4" />
+                                    </Link>
                                 </div>
                             </div>
 
@@ -116,7 +90,7 @@ export default function News() {
 
                 {/* Mobile View All Button */}
                 <div className="mt-12 flex justify-center md:hidden">
-                    <Link href="#" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-slate-900 text-white font-semibold shadow-lg hover:bg-blue-700 hover:shadow-blue-500/25 transition-all duration-300 w-full max-w-xs">
+                    <Link href="/news" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-slate-900 text-white font-semibold shadow-lg hover:bg-blue-700 hover:shadow-blue-500/25 transition-all duration-300 w-full max-w-xs">
                         <span>View All News</span>
                         <ArrowRight className="w-4 h-4" />
                     </Link>
