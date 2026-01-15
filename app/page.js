@@ -3,6 +3,7 @@ import About from "./components/About";
 import Awards from "./components/Awards";
 import LogoMarquee from "./components/LogoMarquee";
 import Entrepreneurship from "./components/Entrepreneurship";
+import BetopiaCity from "./components/BetopiaCity";
 import News from "./components/News";
 import BackToTop from "./components/BackToTop";
 import OriginStory from "./components/OriginStory";
@@ -18,6 +19,7 @@ export default function Home() {
       <OriginStory />
       <LogoMarquee />
       <Entrepreneurship />
+      <BetopiaCity />
       <News />
       <BackToTop />
     </>
