@@ -191,7 +191,7 @@ export default function Lifestyle() {
                         {cards.map((card) => (
                             <div
                                 key={card._id}
-                                onClick={() => handleCardClick(card.link)}
+                                onClick={() => handleCardClick(`/lifestyle/${card._id}`)}
                                 className="group relative rounded-md overflow-hidden h-[600px] flex-shrink-0 w-full lg:w-[calc(33.333%-0.67rem)] select-none cursor-pointer"
                             >
                                 {/* Image Container */}

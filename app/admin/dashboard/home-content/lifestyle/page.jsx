@@ -13,8 +13,10 @@ import {
   Loader2,
   ArrowLeft,
   Heart,
-  ExternalLink
+  ExternalLink,
+  Search
 } from 'lucide-react';
+import Link from 'next/link';
 import Image from 'next/image';
 import Swal from 'sweetalert2';
 
@@ -39,7 +41,6 @@ export default function LifestyleManager() {
     title: '',
     description: '',
     image: '',
-    link: '',
     order: 0
   });
 
@@ -151,7 +152,6 @@ export default function LifestyleManager() {
         title: item.title,
         description: item.description,
         image: item.image,
-        link: item.link,
         order: item.order || 0
       });
     } else {
@@ -160,7 +160,6 @@ export default function LifestyleManager() {
         title: '',
         description: '',
         image: '',
-        link: '',
         order: items.length
       });
     }
@@ -234,9 +233,9 @@ export default function LifestyleManager() {
                 {item.description}
               </p>
               <div className="pt-4 mt-auto">
-                <a href={item.link} target="_blank" className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-blue-600 hover:underline">
+                <Link href={`/lifestyle/${item._id}`} className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-blue-600 hover:underline">
                   <ExternalLink className="w-3 h-3" /> View Detail Page
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -265,26 +264,14 @@ export default function LifestyleManager() {
             </div>
 
             <form onSubmit={handleSubmit} className="p-8 space-y-6">
-              <div className="grid grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label className="text-[10px] font-bold uppercase tracking-widest text-slate-400 pl-1">Card Title</label>
-                  <input
-                    required
-                    value={formData.title}
-                    onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                    className="w-full px-5 py-3.5 bg-white border border-slate-200 rounded-md focus:ring-4 focus:ring-blue-500/5 focus:border-blue-600 outline-none transition-all text-sm font-bold text-slate-900"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-[10px] font-bold uppercase tracking-widest text-slate-400 pl-1">Route Link</label>
-                  <input
-                    required
-                    value={formData.link}
-                    onChange={(e) => setFormData({ ...formData, link: e.target.value })}
-                    placeholder="/lifestyle/..."
-                    className="w-full px-5 py-3.5 bg-white border border-slate-200 rounded-md focus:ring-4 focus:ring-blue-500/5 focus:border-blue-600 outline-none transition-all text-sm font-bold text-slate-900"
-                  />
-                </div>
+              <div className="space-y-2 col-span-2">
+                <label className="text-[10px] font-bold uppercase tracking-widest text-slate-400 pl-1">Card Title</label>
+                <input
+                  required
+                  value={formData.title}
+                  onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                  className="w-full px-5 py-3.5 bg-white border border-slate-200 rounded-md focus:ring-4 focus:ring-blue-500/5 focus:border-blue-600 outline-none transition-all text-sm font-bold text-slate-900"
+                />
               </div>
 
               <div className="space-y-2">

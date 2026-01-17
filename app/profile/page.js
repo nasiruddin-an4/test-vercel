@@ -135,7 +135,7 @@ export default function ProfilePage() {
               </div>
 
               {/* Contact Quick Info */}
-              <div className="p-6 rounded-[2rem] bg-slate-50 border border-slate-100 space-y-4">
+              <div className="p-6 rounded-4xl bg-slate-50 border border-slate-100 space-y-4">
                 <div className="flex items-center gap-3 text-sm text-slate-600">
                   <MapPin className="w-4 h-4 text-blue-600" />
                   {profile.location || "Dhaka, Bangladesh"}
@@ -264,7 +264,7 @@ export default function ProfilePage() {
                 <div className="space-y-6 pt-6 border-t border-slate-100">
                   <div className="flex flex-col sm:flex-row items-start gap-8 bg-pink-50/40 p-10 rounded-[3rem] border border-pink-100 relative overflow-hidden group">
                     <div className="absolute top-0 right-0 w-32 h-32 bg-pink-100/50 rounded-full blur-3xl -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-1000"></div>
-                    <div className="p-4 bg-pink-100 rounded-[2rem] shrink-0 shadow-lg shadow-pink-200/50">
+                    <div className="p-4 bg-pink-100 rounded-4xl shrink-0 shadow-lg shadow-pink-200/50">
                       <Heart className="w-10 h-10 text-pink-500" />
                     </div>
                     <div className="relative z-10">

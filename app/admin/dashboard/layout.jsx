@@ -55,7 +55,7 @@ export default function AdminDashboardLayout({ children }) {
         { name: 'Awards & Honors', href: '/admin/dashboard/home-content/awards', icon: Award },
         { name: 'Lifestyle Explorer', href: '/admin/dashboard/home-content/lifestyle', icon: Heart },
         { name: 'Entrepreneurial Journey', href: '/admin/dashboard/home-content/journey', icon: Lightbulb },
-        { name: 'Origin Story', href: '/admin/dashboard/home-content/origin', icon: FileText },
+        { name: 'Global Impact', href: '/admin/dashboard/home-content/origin', icon: FileText },
         { name: 'Hero Visuals', href: '/admin/dashboard/home-content/hero', icon: Sparkles },
       ]
     },

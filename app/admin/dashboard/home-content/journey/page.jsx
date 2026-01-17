@@ -153,19 +153,19 @@ export default function JourneyManager() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto pb-20 p-4 space-y-10">
+    <div className="pb-20 px-16 py-2 space-y-10">
       {/* Header Bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-white p-8 rounded-md border border-slate-100">
         <div className="flex items-center gap-4">
-          <button onClick={() => router.back()} className="p-3 bg-white hover:bg-slate-50 border border-slate-200 rounded-2xl transition-all shadow-sm active:scale-95">
+          <button onClick={() => router.back()} className="p-3 bg-white hover:bg-slate-50 border border-slate-200 rounded-md cursor-pointer transition-all active:scale-95">
             <ArrowLeft className="w-5 h-5 text-slate-600" />
           </button>
           <div>
-            <h1 className="text-2xl font-black text-slate-900 tracking-tight">Entrepreneurial Journey</h1>
+            <h1 className="text-2xl font-bold text-slate-900">Entrepreneurial Journey</h1>
             <p className="text-slate-500 text-sm font-medium">Manage your career timeline and future vision</p>
           </div>
         </div>
-        <button onClick={handleSave} disabled={saving} className="flex items-center gap-2 px-10 py-4 bg-slate-900 hover:bg-blue-600 disabled:bg-slate-400 text-white rounded-2xl shadow-xl transition-all active:scale-95 font-black uppercase text-[10px] tracking-widest">
+        <button onClick={handleSave} disabled={saving} className="flex items-center gap-2 px-10 py-4 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-400 text-white rounded-md cursor-pointer transition-all active:scale-95 font-black uppercase text-[10px] tracking-widest">
           {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
           <span>{saving ? "Synchronizing..." : "Publish Journey"}</span>
         </button>
@@ -175,7 +175,7 @@ export default function JourneyManager() {
 
         {/* Section 1: Header & Quote */}
         <div className="space-y-8">
-          <div className="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm space-y-6">
+          <div className="bg-white p-8 rounded-md border border-slate-100 space-y-6">
             <div className="flex items-center gap-3">
               <div className="p-2 bg-sky-50 rounded-xl"><Layout className="w-5 h-5 text-sky-600" /></div>
               <h2 className="text-lg font-black text-slate-900 uppercase tracking-widest">Section Header</h2>
@@ -201,7 +201,7 @@ export default function JourneyManager() {
           </div>
 
           {/* Section 2: Timeline */}
-          <div className="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm space-y-6">
+          <div className="bg-white p-8 rounded-md border border-slate-100 space-y-6">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="p-2 bg-blue-50 rounded-xl"><Briefcase className="w-5 h-5 text-blue-600" /></div>
@@ -242,19 +242,19 @@ export default function JourneyManager() {
         <div className="space-y-8">
 
           {/* Section 3: Education */}
-          <div className="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm space-y-6">
+          <div className="bg-white p-8 rounded-md border border-slate-100 space-y-6">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="p-2 bg-amber-50 rounded-xl"><GraduationCap className="w-5 h-5 text-amber-600" /></div>
                 <h2 className="text-lg font-black text-slate-900 uppercase tracking-widest">Academic Portfolio</h2>
               </div>
-              <button onClick={addCredential} className="p-2 bg-amber-50 text-amber-600 rounded-lg hover:bg-amber-100 transition-all"><Plus className="w-5 h-5" /></button>
+              <button onClick={addCredential} className="p-2 bg-amber-50 text-amber-600 rounded-md hover:bg-amber-100 transition-all"><Plus className="w-5 h-5" /></button>
             </div>
 
             <div className="space-y-4">
               <div className="space-y-2">
                 <label className="text-[10px] font-black tracking-widest text-slate-400 uppercase">Education Legend Quote</label>
-                <textarea rows={2} value={data.education.quote} onChange={(e) => setData({ ...data, education: { ...data.education, quote: e.target.value } })} className="w-full px-5 py-3.5 bg-white border border-slate-200 rounded-2xl text-xs font-medium italic text-slate-600 focus:ring-4 focus:ring-blue-500/5 focus:border-blue-600 transition-all outline-none" />
+                <textarea rows={2} value={data.education.quote} onChange={(e) => setData({ ...data, education: { ...data.education, quote: e.target.value } })} className="w-full px-5 py-3.5 bg-white border border-slate-200 rounded-md text-xs font-medium italic text-slate-600 focus:ring-4 focus:ring-blue-500/5 focus:border-blue-600 transition-all outline-none" />
               </div>
 
               <div className="space-y-3">
@@ -270,13 +270,13 @@ export default function JourneyManager() {
           </div>
 
           {/* Section 4: Vision */}
-          <div className="bg-slate-900 p-8 rounded-[2.5rem] shadow-2xl space-y-6">
+          <div className="bg-slate-900 p-8 rounded-md space-y-6">
             <div className="flex items-center justify-between border-b border-white/10 pb-6">
               <div className="flex items-center gap-3">
                 <div className="p-2 bg-white/5 rounded-xl border border-white/10"><Globe className="w-5 h-5 text-indigo-400" /></div>
                 <h2 className="text-lg font-black text-white uppercase tracking-widest italic">Long Term Vision</h2>
               </div>
-              <button onClick={addVisionItem} className="p-2 bg-white/5 text-indigo-400 rounded-lg border border-white/10 hover:bg-white/10 transition-all"><Plus className="w-5 h-5" /></button>
+              <button onClick={addVisionItem} className="p-2 bg-white/5 text-indigo-400 rounded-md border border-white/10 hover:bg-white/10 transition-all"><Plus className="w-5 h-5" /></button>
             </div>
 
             <div className="space-y-4">
