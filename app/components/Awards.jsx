@@ -37,6 +37,37 @@ const awardsData = [
 
 export default function Awards() {
     const [isPlaying, setIsPlaying] = useState(false);
+    const [loading, setLoading] = useState(true);
+    const [data, setData] = useState(null);
+
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const res = await fetch('/api/admin/awards');
+                const result = await res.json();
+                if (result.success) {
+                    setData(result.data);
+                }
+            } catch (error) {
+                console.error('Failed to fetch awards section data:', error);
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchData();
+    }, []);
+
+    if (loading) return null;
+    if (!data) return null;
+
+    // Helper to get YouTube ID
+    const getYouTubeId = (url) => {
+        const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+        const match = url?.match(regExp);
+        return (match && match[2].length === 11) ? match[2] : null;
+    };
+
+    const videoId = getYouTubeId(data.videoUrl) || "4epN5KOvdH0";
 
     return (
         <section className="relative py-24 bg-white overflow-hidden">
@@ -48,19 +79,19 @@ export default function Awards() {
                     <div className="lg:max-w-xl space-y-8 relative z-10">
                         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-200 bg-amber-50 text-amber-700 shadow-sm transition-transform hover:scale-105">
                             <Trophy className="w-4 h-4 text-amber-600" />
-                            <span className="text-xs font-bold uppercase tracking-widest">The Origin Story</span>
+                            <span className="text-xs font-bold uppercase tracking-widest">{data.badge}</span>
                         </div>
 
                         <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 leading-[1.1]">
-                            From Vision to <span className="relative inline-block">
-                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 relative z-10">Venture</span>
+                            {data.titleLine1} <span className="relative inline-block">
+                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 relative z-10">{data.titleLine2}</span>
                                 <span className="absolute bottom-2 left-0 w-full h-3 bg-amber-200/50 z-0 -rotate-1 rounded-full"></span>
                             </span>
                         </h2>
 
                         <div className="pl-6 border-l-4 border-amber-500/30">
                             <p className="text-lg lg:text-xl text-slate-600 leading-relaxed font-light">
-                                <strong className="text-slate-900 font-semibold">Muhammad Monir Hossain</strong> is a firm believer that a disciplined life is the ultimate competitive advantage. He treats his health with the same strategic precision as his business—prioritizing physical fitness and mental clarity to sustain the high-pressure demands of global leadership.
+                                {data.description}
                             </p>
                         </div>
                     </div>
@@ -72,8 +103,8 @@ export default function Awards() {
                                 <iframe
                                     width="100%"
                                     height="100%"
-                                    src="https://www.youtube.com/embed/4epN5KOvdH0?autoplay=1"
-                                    title="From Vision to Venture"
+                                    src={`https://www.youtube.com/embed/${videoId}?autoplay=1`}
+                                    title={data.titleLine1}
                                     frameBorder="0"
                                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                     allowFullScreen
@@ -82,7 +113,7 @@ export default function Awards() {
                         ) : (
                             <div className="relative aspect-video bg-slate-200 cursor-pointer overflow-hidden" onClick={() => setIsPlaying(true)}>
                                 <Image
-                                    src="https://img.youtube.com/vi/4epN5KOvdH0/maxresdefault.jpg"
+                                    src={`https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`}
                                     alt="Video Thumbnail"
                                     fill
                                     className="object-cover transition-transform duration-700 group-hover:scale-105"

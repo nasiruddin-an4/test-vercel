@@ -1,10 +1,45 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import { ArrowRight, Globe, Layers, Zap, Building, Briefcase, ShieldCheck, Database, Cloud } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
+const ICON_MAP = {
+    Briefcase: Briefcase,
+    Globe: Globe,
+    Building: Building,
+    Zap: Zap,
+    ShieldCheck: ShieldCheck,
+    Database: Database,
+    Cloud: Cloud,
+    Layers: Layers
+};
+
 export default function Institution() {
+    const [data, setData] = useState(null);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const res = await fetch('/api/admin/origin');
+                const result = await res.json();
+                if (result.success) {
+                    setData(result.data);
+                }
+            } catch (error) {
+                console.error("Failed to fetch origin story:", error);
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchData();
+    }, []);
+
+    if (loading) return null;
+    if (!data) return null;
+
     return (
         <section className="relative py-24 bg-white overflow-hidden min-h-screen">
 
@@ -23,41 +58,36 @@ export default function Institution() {
                         <div className="space-y-4">
                             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-blue-200 bg-blue-50 text-blue-700 shadow-sm">
                                 <Globe className="w-4 h-4 text-blue-600" />
-                                <span className="text-xs font-bold uppercase tracking-widest">Global Impact</span>
+                                <span className="text-xs font-bold uppercase tracking-widest">{data.badge}</span>
                             </div>
 
                             <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 leading-[1.1]">
-                                From <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600">Bangladesh</span> to <br />
-                                the World
+                                {data.titlePart1} <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600">{data.titlePart2}</span>
                             </h2>
                         </div>
 
                         {/* Detailed Content */}
                         <div className="space-y-6">
                             <p className="text-lg lg:text-xl text-slate-600 leading-relaxed font-light border-l-4 border-amber-500/30 pl-6">
-                                Betopia Group has grown into a powerhouse of specialized ventures across technology, fintech, energy, and education. Each unit contributes to a unified global vision with domain-specific excellence.
+                                {data.description}
                             </p>
 
                             {/* Stats Grid */}
                             <div className="grid grid-cols-2 gap-6 pt-4">
-                                <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow group">
-                                    <div className="space-y-2">
-                                        <span className="block text-4xl font-bold text-amber-500 group-hover:scale-105 transition-transform origin-left">22+</span>
-                                        <div className="flex items-center gap-2 text-slate-500 text-sm font-medium uppercase tracking-wide">
-                                            <Briefcase className="w-4 h-4" />
-                                            <span>Global Ventures</span>
+                                {data.stats?.map((stat, index) => {
+                                    const IconComponent = ICON_MAP[stat.icon] || Briefcase;
+                                    return (
+                                        <div key={index} className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow group">
+                                            <div className="space-y-2">
+                                                <span className="block text-4xl font-bold text-amber-500 group-hover:scale-105 transition-transform origin-left">{stat.value}</span>
+                                                <div className="flex items-center gap-2 text-slate-500 text-sm font-medium uppercase tracking-wide">
+                                                    <IconComponent className="w-4 h-4 text-blue-600" />
+                                                    <span>{stat.label}</span>
+                                                </div>
+                                            </div>
                                         </div>
-                                    </div>
-                                </div>
-                                <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow group">
-                                    <div className="space-y-2">
-                                        <span className="block text-4xl font-bold text-blue-600 group-hover:scale-105 transition-transform origin-left">5+</span>
-                                        <div className="flex items-center gap-2 text-slate-500 text-sm font-medium uppercase tracking-wide">
-                                            <Globe className="w-4 h-4" />
-                                            <span>Global Offices</span>
-                                        </div>
-                                    </div>
-                                </div>
+                                    );
+                                })}
                             </div>
                         </div>
 
@@ -74,17 +104,19 @@ export default function Institution() {
                         </div>
 
                         {/* Image Frame */}
-                        <div className="relative z-10 w-full max-w-sm lg:max-w-md aspect-[3/4] group">
+                        <div className="relative z-10 w-full max-w-sm lg:max-w-md aspect-3/4 group">
                             {/* Decorative Frame Border */}
                             <div className="absolute -inset-4 border-2 border-slate-200 rounded-[2rem] z-0 transform rotate-2 transition-transform duration-500 group-hover:rotate-1"></div>
 
                             <div className="relative h-full w-full rounded-3xl overflow-hidden shadow-2xl">
-                                <Image
-                                    src="https://i.postimg.cc/2ySwtg5G/ABP_7119_copy2.jpg"
-                                    alt="Mr. Monir Hossain"
-                                    fill
-                                    className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                                />
+                                {data.image && (
+                                    <Image
+                                        src={data.image}
+                                        alt="Origin Visual"
+                                        fill
+                                        className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                                    />
+                                )}
                                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent"></div>
                             </div>
                         </div>

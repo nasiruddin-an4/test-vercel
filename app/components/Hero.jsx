@@ -8,9 +8,13 @@ import Image from "next/image";
 export default function Hero() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [mounted, setMounted] = useState(false);
+  const [slides, setSlides] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     setMounted(true);
+    fetchHeroData();
+
     const handleMouseMove = (e) => {
       setMousePosition({
         x: (e.clientX / window.innerWidth) * 100,
@@ -22,7 +26,32 @@ export default function Hero() {
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
 
+  const fetchHeroData = async () => {
+    try {
+      const res = await fetch('/api/admin/hero');
+      const data = await res.json();
+      if (data.success && data.data.length > 0) {
+        setSlides(data.data);
+      }
+    } catch (error) {
+      console.error('Failed to fetch hero data:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   if (!mounted) return null;
+
+  // Default slide data if none in database
+  const defaultSlide = {
+    titleLine1: "The Architect",
+    titleLine2: "of Branding",
+    highlightText: "Bangladesh",
+    description: "Founder of 22 worldwide ventures, leads Bangladesh's global rise. His work champions sustainable growth through industrial innovation and community empowerment.",
+    imageUrl: "/Ceo Image.png"
+  };
+
+  const activeSlide = slides.length > 0 ? slides[0] : defaultSlide;
 
   return (
     <section className="relative h-[95vh] md:h-[85vh] pt-24 lg:pt-32 overflow-hidden bg-white flex flex-col justify-center">
@@ -46,7 +75,7 @@ export default function Hero() {
       <div className="container mx-auto px-4 relative z-10 h-full flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-0">
 
         {/* Left Content */}
-        <div className="w-full lg:w-1/2 text-center lg:text-left z-20 order-2 lg:order-1">
+        <div key={activeSlide._id || 'default'} className="w-full lg:w-1/2 text-center lg:text-left z-20 order-2 lg:order-1 transition-all duration-700">
           {/* Main Heading */}
           <div className="relative">
             {/* Decorative Blur behind text */}
@@ -54,17 +83,18 @@ export default function Hero() {
 
             <div className="flex flex-col">
               <span className="block text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-slate-900 opacity-0 animate-slide-in-left [animation-delay:400ms] drop-shadow-sm">
-                The Architect
+                {activeSlide.titleLine1}
               </span>
               <span className="block text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-slate-900 opacity-0 animate-slide-in-left [animation-delay:400ms] pb-2">
-                of Branding
+                {activeSlide.titleLine2}
               </span>
               <span className="block text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-red-600 from-20% to-green-600 to-80% opacity-0 animate-slide-in-left [animation-delay:800ms] leading-tight">
-                Bangladesh
+                {activeSlide.highlightText}
               </span>
             </div>
 
-            <p className="text-base sm:text-lg lg:text-xl text-slate-600 max-w-lg lg:max-w-xl mx-auto lg:mx-0 leading-relaxed opacity-0 animate-fade-in [animation-delay:1000ms] font-light pt-4">Founder of <span className="text-slate-900 font-semibold">22 worldwide ventures</span>, leads Bangladesh's global rise. His work champions sustainable growth through industrial innovation and community empowerment.
+            <p className="text-base sm:text-lg lg:text-xl text-slate-600 max-w-lg lg:max-w-xl mx-auto lg:mx-0 leading-relaxed opacity-0 animate-fade-in [animation-delay:1000ms] font-light pt-4">
+              {activeSlide.description}
             </p>
           </div>
 
@@ -82,14 +112,14 @@ export default function Hero() {
             {/* Social Icons */}
             <div className="flex items-center gap-4">
               {[
-                { Icon: Facebook, href: 'https://www.facebook.com/muhammad.bdcalling', Target: '_blank' },
-                { Icon: Linkedin, href: 'https://www.linkedin.com/in/muhammad-monir-hossain/', Target: '_blank' },
-                { Icon: Youtube, href: 'https://www.youtube.com/@BetopiaGroup', Target: '_blank' }
+                { Icon: Facebook, href: 'https://www.facebook.com/muhammad.bdcalling' },
+                { Icon: Linkedin, href: 'https://www.linkedin.com/in/muhammad-monir-hossain/' },
+                { Icon: Youtube, href: 'https://www.youtube.com/@BetopiaGroup' }
               ].map(({ Icon, href }, index) => (
                 <Link
                   key={index}
                   href={href}
-                  target={Target}
+                  target="_blank"
                   className="p-3 rounded-full border border-slate-200 bg-slate-50 hover:bg-white hover:border-blue-400 text-slate-500 hover:text-blue-600 hover:shadow-lg hover:shadow-blue-500/20 transition-all duration-300 group"
                   aria-label="Social Link"
                 >
@@ -101,11 +131,11 @@ export default function Hero() {
         </div>
 
         {/* Right Visual - Optimized Image Control */}
-        <div className="w-full lg:w-1/2 relative h-[25vh] lg:h-[90vh] flex items-end justify-center lg:justify-end order-1 lg:order-2 opacity-0 animate-scale-in [animation-delay:600ms]">
-          <div className="relative w-[450px] xs:w-[400px] sm:w-[500px] md:w-[600px] lg:w-[1200px] aspect-[4/5] lg:aspect-auto lg:h-full lg:absolute lg:bottom-10 lg:-right-48">
+        <div className="w-full lg:w-1/2 relative h-[25vh] lg:h-[90vh] flex items-end justify-center lg:justify-end order-1 lg:order-2">
+          <div key={activeSlide.imageUrl} className="relative w-[450px] xs:w-[400px] sm:w-[500px] md:w-[600px] lg:w-[1200px] aspect-[4/5] lg:aspect-auto lg:h-full lg:absolute lg:bottom-10 lg:-right-48 opacity-0 animate-scale-in [animation-delay:600ms]">
             <Image
-              src="/Ceo Image.png"
-              alt="Muhammad Monir Hossain"
+              src={activeSlide.imageUrl}
+              alt={activeSlide.titleLine1}
               fill
               className="object-contain object-bottom drop-shadow-[0_15px_25px_rgba(0,0,0,0.15)]"
               sizes="(max-width: 768px) 100vw, (max-width: 1300px) 50vw, 40vw"
@@ -117,6 +147,7 @@ export default function Hero() {
         </div>
 
       </div>
-    </section>
+    </section >
   );
 }
+

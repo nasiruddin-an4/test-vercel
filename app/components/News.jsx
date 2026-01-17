@@ -1,14 +1,35 @@
 'use client';
 
-import { ArrowRight, Calendar, ExternalLink, Newspaper, ChevronRight } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { ArrowRight, Calendar, Newspaper } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import newsData from '@/app/data/NewsData.json';
-
-// Get latest 3 news items
-const newsItems = newsData.newsItems.slice(0, 3);
 
 export default function News() {
+    const [newsItems, setNewsItems] = useState([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const fetchNews = async () => {
+            try {
+                const res = await fetch('/api/admin/news');
+                const result = await res.json();
+                if (result.success) {
+                    // Get latest 3
+                    setNewsItems(result.data.slice(0, 3));
+                }
+            } catch (error) {
+                console.error("Failed to fetch news:", error);
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchNews();
+    }, []);
+
+    if (loading) return null;
+    if (newsItems.length === 0) return null;
+
     return (
         <section className="relative py-24 bg-white overflow-hidden">
             {/* Background Effects */}
@@ -24,8 +45,8 @@ export default function News() {
                             <Newspaper className="w-4 h-4 text-slate-600" />
                             <span className="text-xs font-bold uppercase tracking-widest">Latest Updates</span>
                         </div>
-                        <h2 className="text-4xl lg:text-5xl lg:text-6xl font-bold text-slate-900 leading-[1.1]">
-                            News & <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600">Insights</span>
+                        <h2 className="text-4xl lg:text-6xl font-bold text-slate-900 leading-[1.1]">
+                            News & <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-600 via-indigo-600 to-purple-600">Insights</span>
                         </h2>
                     </div>
 
@@ -37,55 +58,60 @@ export default function News() {
 
                 {/* News Grid */}
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {newsItems.map((item) => (
-                        <div key={item.id} className="group bg-white border border-slate-200 rounded-[1rem] overflow-hidden hover:border-blue-200 hover:shadow-2xl hover:shadow-blue-500/10 transition-all duration-500 hover:-translate-y-2 flex flex-col h-full">
+                    {newsItems.map((item) => {
+                        const detailLink = (item.externalLink && (item.externalLink.startsWith('http') || item.externalLink.startsWith('https')))
+                            ? item.externalLink
+                            : `/news/${item._id}`;
 
-                            {/* Image Container */}
-                            <div className="relative aspect-[16/10] overflow-hidden">
-                                <Image
-                                    src={item.image}
-                                    alt={item.title}
-                                    fill
-                                    className="object-cover transition-transform duration-700 group-hover:scale-110"
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent opacity-80 group-hover:opacity-60 transition-opacity"></div>
-                                <div className="absolute top-4 left-4">
-                                    <span className="px-3 py-1.5 bg-white/90 backdrop-blur-sm text-slate-800 text-xs font-bold uppercase tracking-wider rounded-lg shadow-sm">
-                                        {item.category}
-                                    </span>
+                        return (
+                            <Link
+                                key={item._id}
+                                href={detailLink}
+                                className="group bg-white border border-slate-200 rounded-[1rem] overflow-hidden hover:border-blue-200 hover:shadow-2xl hover:shadow-blue-500/10 transition-all duration-500 hover:-translate-y-2 flex flex-col h-full cursor-pointer"
+                            >
+                                {/* Image Container */}
+                                <div className="relative aspect-16/10 overflow-hidden">
+                                    <Image
+                                        src={item.image}
+                                        alt={item.title}
+                                        fill
+                                        className="object-cover transition-transform duration-700 group-hover:scale-110"
+                                    />
+                                    <div className="absolute inset-0 bg-linear-to-t from-slate-900/60 to-transparent opacity-80 group-hover:opacity-60 transition-opacity"></div>
+                                    <div className="absolute top-4 left-4">
+                                        <span className="px-3 py-1.5 bg-white/90 backdrop-blur-sm text-slate-800 text-xs font-bold uppercase tracking-wider rounded-lg shadow-sm">
+                                            {item.category}
+                                        </span>
+                                    </div>
                                 </div>
-                            </div>
 
-                            {/* Content */}
-                            <div className="p-8 flex flex-col flex-1">
-                                <div className="flex items-center gap-2 text-slate-500 text-xs font-semibold mb-4 uppercase tracking-wide">
-                                    <Calendar className="w-4 h-4 text-blue-500" />
-                                    <span>{item.date}</span>
+                                {/* Content */}
+                                <div className="p-8 flex flex-col flex-1">
+                                    <div className="flex items-center gap-2 text-slate-500 text-xs font-semibold mb-4 uppercase tracking-wide">
+                                        <Calendar className="w-4 h-4 text-blue-500" />
+                                        <span>{item.date}</span>
+                                    </div>
+
+                                    <h3 className="text-xl font-bold text-slate-900 mb-4 line-clamp-2 leading-tight group-hover:text-blue-700 transition-colors">
+                                        {item.title}
+                                    </h3>
+
+                                    <p className="text-slate-600 text-sm leading-relaxed mb-6 line-clamp-3">
+                                        {item.summary}
+                                    </p>
+
+                                    <div className="mt-auto pt-6 border-t border-slate-100 flex items-center justify-between">
+                                        <span className="inline-flex items-center gap-2 text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors group/link">
+                                            Read Story <ArrowRight className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
+                                        </span>
+                                        <div className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-blue-50 group-hover:text-blue-600 transition-all duration-300 transform group-hover:rotate-45">
+                                            <ArrowRight className="w-4 h-4" />
+                                        </div>
+                                    </div>
                                 </div>
-
-                                <h3 className="text-xl font-bold text-slate-900 mb-4 line-clamp-2 leading-tight group-hover:text-blue-700 transition-colors">
-                                    <Link href={`/news/${item.id}`}>{item.title}</Link>
-                                </h3>
-
-                                <p className="text-slate-600 text-sm leading-relaxed mb-6 line-clamp-3">
-                                    {item.summary}
-                                </p>
-
-                                <div className="mt-auto pt-6 border-t border-slate-100 flex items-center justify-between">
-                                    <Link href={`/news/${item.id}`} className="inline-flex items-center gap-2 text-sm font-bold text-slate-900 hover:text-blue-600 transition-colors group/link">
-                                        Read Story <ArrowRight className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
-                                    </Link>
-                                    <Link
-                                        href={`/news/${item.id}`}
-                                        className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 hover:bg-blue-50 hover:text-blue-600 transition-all duration-300 transform group-hover:rotate-45"
-                                    >
-                                        <ArrowRight className="w-4 h-4" />
-                                    </Link>
-                                </div>
-                            </div>
-
-                        </div>
-                    ))}
+                            </Link>
+                        );
+                    })}
                 </div>
 
                 {/* Mobile View All Button */}

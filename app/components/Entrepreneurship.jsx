@@ -6,45 +6,53 @@ import {
     Users,
     Lightbulb,
     Quote,
-    Globe
+    Globe,
+    Building,
+    Zap,
+    ShieldCheck,
+    Database,
+    Cloud,
+    Layers
 } from 'lucide-react';
 import Image from 'next/image';
+import { useState, useEffect } from 'react';
 
-const timeline = [
-    {
-        year: '2008 – 2013',
-        role: 'Project Manager',
-        company: 'NSE Corporation',
-        description: 'Gained foundational experience in project management and corporate operations.'
-    },
-    {
-        year: '2013',
-        role: 'Freelancer',
-        company: 'oDesk / Elance',
-        description: 'Started the entrepreneurial journey. Despite account suspensions and challenges, persevered with continuous learning.'
-    },
-    {
-        year: '2014',
-        role: 'Founder',
-        company: 'Bdcalling IT Ltd.',
-        description: 'Founded the first major venture, delivering 50,000+ projects across 47 countries.'
-    },
-    {
-        year: 'Present',
-        role: 'Founder & CEO',
-        company: 'Betopia Group',
-        description: 'Leading a global conglomerate of 19+ ventures and 4,000+ professionals worldwide.'
-    }
-];
-
-const credentials = [
-    'Senior Executive Leadership Program (SELP) – Cornell University',
-    'CXO Strategy Conclave – IBA, University of Dhaka',
-    'B.Sc. in CSE – DUET',
-    'Diploma in Computer Technology – Dhaka Polytechnic Institute'
-];
+const ICON_MAP = {
+    Briefcase: Briefcase,
+    Globe: Globe,
+    Building: Building,
+    Zap: Zap,
+    ShieldCheck: ShieldCheck,
+    Database: Database,
+    Cloud: Cloud,
+    Layers: Layers,
+    GraduationCap: GraduationCap
+};
 
 export default function Entrepreneurship() {
+    const [data, setData] = useState(null);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const res = await fetch('/api/admin/journey');
+                const result = await res.json();
+                if (result.success) {
+                    setData(result.data);
+                }
+            } catch (error) {
+                console.error("Failed to fetch journey data:", error);
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchData();
+    }, []);
+
+    if (loading) return null;
+    if (!data) return null;
+
     return (
         <section className="relative py-24 bg-slate-50 overflow-hidden text-slate-600">
             {/* Background Ambience */}
@@ -56,13 +64,13 @@ export default function Entrepreneurship() {
                 <div className="relative text-center max-w-3xl mx-auto mb-20 space-y-6 z-10">
                     <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-sky-200 bg-sky-50 text-sky-700 shadow-sm transition-transform hover:scale-105">
                         <Lightbulb className="w-4 h-4 text-sky-600" />
-                        <span className="text-xs font-bold uppercase tracking-widest">Visionary Path</span>
+                        <span className="text-xs font-bold uppercase tracking-widest">{data.header.badge}</span>
                     </div>
-                    <h2 className="text-4xl lg:text-5xl lg:text-6xl font-bold text-slate-900 leading-[1.1]">
-                        Entrepreneurial <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600">Journey</span>
+                    <h2 className="text-4xl lg:text-6xl font-bold text-slate-900 leading-[1.1]">
+                        {data.header.titlePart1} <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-600 via-indigo-600 to-purple-600">{data.header.titlePart2}</span>
                     </h2>
                     <p className="text-lg leading-relaxed font-light text-slate-600">
-                        “Today’s challenges become tomorrow’s foundations for success.”
+                        {data.header.subtitle}
                     </p>
                 </div>
 
@@ -72,14 +80,14 @@ export default function Entrepreneurship() {
                     {/* Left Column: Timeline (7 cols) */}
                     <div className="lg:col-span-7 space-y-12">
                         <div className="relative border-l-2 border-slate-200 ml-4 space-y-12">
-                            {timeline.map((item, index) => (
+                            {data.timeline.map((item, index) => (
                                 <div key={index} className="relative pl-12 group">
                                     {/* Dot */}
                                     <span className="absolute -left-[9px] top-6 w-5 h-5 rounded-full bg-white border-4 border-slate-300 group-hover:border-sky-500 group-hover:scale-110 transition-all duration-300 z-10"></span>
 
                                     {/* Content Card */}
                                     <div className="relative p-8 rounded-3xl bg-white border border-slate-200 hover:border-sky-200 transition-all duration-300 group-hover:-translate-y-1">
-                                        <div className="absolute top-0 right-0 p-20 bg-gradient-to-bl from-sky-50/50 via-transparent to-transparent rounded-tr-3xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                        <div className="absolute top-0 right-0 p-20 bg-linear-to-bl from-sky-50/50 via-transparent to-transparent rounded-tr-3xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
 
                                         <div className="relative z-10 space-y-4">
                                             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-50 border border-slate-200 text-sm font-bold text-slate-700 group-hover:bg-sky-50 group-hover:text-sky-700 group-hover:border-sky-100 transition-colors">
@@ -113,7 +121,7 @@ export default function Entrepreneurship() {
                                 <div className="p-4 bg-sky-50 rounded-2xl border border-sky-100 group-hover:scale-110 transition-transform duration-300">
                                     <GraduationCap className="w-8 h-8 text-sky-600" />
                                 </div>
-                                <h3 className="text-2xl font-bold text-slate-900">Education & Development</h3>
+                                <h3 className="text-2xl font-bold text-slate-900">{data.education.title}</h3>
                             </div>
 
                             <div className="space-y-6">
@@ -121,7 +129,7 @@ export default function Entrepreneurship() {
                                     {/* Connecting Line */}
                                     <div className="absolute left-[11px] top-2 bottom-6 w-0.5 bg-slate-100"></div>
 
-                                    {credentials.map((cred, i) => (
+                                    {data.education.credentials.map((cred, i) => (
                                         <li key={i} className="flex gap-6 items-start pb-6 group/item relative">
                                             <div className="relative z-10 mt-1.5 w-6 h-6 rounded-full bg-white border-4 border-slate-100 group-hover/item:border-sky-500 transition-colors shrink-0"></div>
                                             <span className="text-xl leading-relaxed text-slate-600 font-medium group-hover/item:text-slate-900 transition-colors pt-1.5">{cred}</span>
@@ -131,7 +139,7 @@ export default function Entrepreneurship() {
 
                                 <div className="pt-6 border-t border-slate-100">
                                     <p className="text-sky-700 text-sm font-semibold italic bg-sky-50 px-4 py-3 rounded-xl border border-sky-100">
-                                        “Education never ends. Continuous learning creates continuous growth.”
+                                        {data.education.quote}
                                     </p>
                                 </div>
                             </div>
@@ -144,7 +152,7 @@ export default function Entrepreneurship() {
 
                             {/* Decorative dots */}
                             <div className="absolute bottom-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity duration-500">
-                                <div className="w-40 h-40 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                                <div className="w-40 h-40 bg-[radial-gradient(#fff_1px,transparent_1px)] bg-size-[16px_16px]"></div>
                             </div>
 
                             <div className="relative z-10 space-y-8">
@@ -152,29 +160,24 @@ export default function Entrepreneurship() {
                                     <div className="p-3 bg-indigo-500/20 rounded-xl border border-indigo-500/30 group-hover:bg-indigo-500/30 transition-colors">
                                         <Globe className="w-8 h-8 text-indigo-300" />
                                     </div>
-                                    <h3 className="text-2xl font-bold text-white">Long-Term Vision</h3>
+                                    <h3 className="text-2xl font-bold text-white">{data.vision.title}</h3>
                                 </div>
 
                                 <div className="space-y-3">
-                                    <div className="p-4 bg-white/5 rounded-2xl border border-white/10 backdrop-blur-md hover:bg-white/10 transition-all duration-300 hover:translate-x-1">
-                                        <h5 className="text-white font-bold mb-1 flex items-center gap-3">
-                                            <div className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.5)]"></div>
-                                            Betopia City
-                                        </h5>
-                                        <p className="text-xs text-slate-300 pl-5 leading-relaxed">A future-ready smart city fostering innovation and entrepreneurship.</p>
-                                    </div>
-                                    <div className="p-4 bg-white/5 rounded-2xl border border-white/10 backdrop-blur-md hover:bg-white/10 transition-all duration-300 hover:translate-x-1">
-                                        <h5 className="text-white font-bold mb-1 flex items-center gap-3">
-                                            <div className="w-2 h-2 rounded-full bg-blue-400 shadow-[0_0_10px_rgba(96,165,250,0.5)]"></div>
-                                            Global Impact
-                                        </h5>
-                                        <p className="text-xs text-slate-300 pl-5 leading-relaxed">Creating thousands of empowered professionals across industries.</p>
-                                    </div>
+                                    {data.vision.items.map((item, index) => (
+                                        <div key={index} className="p-4 bg-white/5 rounded-2xl border border-white/10 backdrop-blur-md hover:bg-white/10 transition-all duration-300 hover:translate-x-1">
+                                            <h5 className="text-white font-bold mb-1 flex items-center gap-3">
+                                                <div className={`w-2 h-2 rounded-full ${item.color === 'emerald' ? 'bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.5)]' : item.color === 'blue' ? 'bg-blue-400 shadow-[0_0_10px_rgba(96,165,250,0.5)]' : item.color === 'amber' ? 'bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.5)]' : 'bg-rose-400 shadow-[0_0_10px_rgba(251,113,133,0.5)]'}`}></div>
+                                                {item.title}
+                                            </h5>
+                                            <p className="text-xs text-slate-300 pl-5 leading-relaxed">{item.description}</p>
+                                        </div>
+                                    ))}
                                 </div>
 
                                 <p className="text-center text-white/90 font-bold text-lg pt-4 relative">
                                     <Quote className="w-10 h-10 text-indigo-400/20 absolute -top-6 -left-2 -z-10 transform -scale-x-100" />
-                                    “Nothing is impossible for those who dare to dream big.”
+                                    {data.vision.quote}
                                 </p>
                             </div>
                         </div>

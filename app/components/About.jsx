@@ -1,7 +1,42 @@
 'use client';
+import { useState, useEffect } from 'react';
 import { Quote, Users, Globe, Briefcase, Award, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 
+const ICON_MAP = {
+  Users,
+  Globe,
+  Briefcase,
+  Award,
+  CheckCircle2
+};
+
 export default function About() {
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch('/api/about')
+      .then(res => res.json())
+      .then(result => {
+        if (result.success) {
+          setData(result.data);
+        }
+      })
+      .catch(err => console.error("Error fetching about data:", err))
+      .finally(() => setLoading(false));
+  }, []);
+
+  if (loading || !data) {
+    return (
+      <section className="py-24 bg-slate-50 flex items-center justify-center min-h-[400px]">
+        <div className="flex flex-col items-center gap-4">
+          <div className="w-12 h-12 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+          <p className="text-slate-500 font-medium animate-pulse">Loading journey...</p>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="relative py-24 bg-slate-50 overflow-hidden">
 
@@ -15,7 +50,7 @@ export default function About() {
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-indigo-200 bg-indigo-50 text-indigo-600">
               <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse"></span>
-              <span className="text-xs font-bold uppercase tracking-widest">About Muhammad Monir Hossain’s</span>
+              <span className="text-xs font-bold uppercase tracking-widest">{data.badge}</span>
             </div>
           </div>
         </div>
@@ -31,18 +66,21 @@ export default function About() {
             <div className="relative z-10 space-y-8">
 
               <div className="space-y-6 text-xl text-slate-600 leading-relaxed font-light">
+                <div
+                  className="prose prose-slate prose-xl max-w-none"
+                  dangerouslySetInnerHTML={{
+                    __html: `<p><strong class="text-slate-900 font-semibold">${data.name}</strong> is the ${data.description.replace(data.name, '').trim()}</p>`
+                  }}
+                />
                 <p>
-                  <strong className="text-slate-900 font-semibold">Muhammad Monir Hossain</strong> is the Founder & CEO of <span className="text-indigo-600">Betopia Group</span>, a global conglomerate redefining industries across IT, FinTech, and Energy, Real Estate, Import – Export, Manufacturing, Supply Chain, and Education.
-                </p>
-                <p>
-                  From humble beginnings as a freelancer in 2013 to leading a workforce of <strong className="text-slate-900">5,000+ professionals</strong>, his journey is a testament to resilience and vision.
+                  {data.journeyIntro}
                 </p>
               </div>
 
               <div className="p-6 rounded-2xl bg-white border border-slate-200 relative">
                 <Quote className="absolute top-4 right-4 w-6 h-6 text-indigo-100 transform rotate-180" />
                 <p className="text-indigo-900 italic text-4xl font-medium relative z-10 leading-relaxed">
-                  "To empower people and organizations to reach their highest potential."
+                  "{data.quote}"
                 </p>
               </div>
             </div>
@@ -58,28 +96,26 @@ export default function About() {
               <div className="relative z-10">
                 <div className="flex items-center gap-3 mb-4">
                   <Briefcase className="w-5 h-5 text-purple-600" />
-                  <h4 className="text-lg font-bold text-slate-900">Entrepreneurial Journey</h4>
+                  <h4 className="text-lg font-bold text-slate-900">{data.journeyTitle}</h4>
                 </div>
                 <p className="text-slate-600 text-md leading-relaxed mb-4">
-                  Starting in 2014 with <strong className="text-slate-900">Betopia Group</strong>, he has successfully delivered over <strong className="text-slate-900">85,000 projects</strong> across 80 countries.
+                  {data.journeyDescription}
                 </p>
               </div>
             </div>
 
             {/* Stats Grid */}
             <div className="grid grid-cols-2 gap-4">
-              {[
-                { label: "Global Team", value: "5000+", icon: Users, color: "text-blue-600" },
-                { label: "Countries", value: "48+", icon: Globe, color: "text-indigo-600" },
-                { label: "Global Office", value: "5+", icon: CheckCircle2, color: "text-emerald-600" },
-                { label: "Years of Excellence", value: "14+", icon: Award, color: "text-amber-600" },
-              ].map((stat, i) => (
-                <div key={i} className="bg-white border border-slate-200 rounded-[1rem] p-5 flex flex-col justify-center hover:bg-slate-50 transition-colors group">
-                  <stat.icon className={`w-5 h-5 ${stat.color} mb-2 group-hover:scale-110 transition-transform`} />
-                  <p className="text-2xl font-bold text-indigo-900">{stat.value}</p>
-                  <p className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">{stat.label}</p>
-                </div>
-              ))}
+              {data.stats.map((stat, i) => {
+                const StatIcon = ICON_MAP[stat.icon] || Users;
+                return (
+                  <div key={i} className="bg-white border border-slate-200 rounded-[1rem] p-5 flex flex-col justify-center hover:bg-slate-50 transition-colors group">
+                    <StatIcon className={`w-5 h-5 ${stat.color} mb-2 group-hover:scale-110 transition-transform`} />
+                    <p className="text-2xl font-bold text-indigo-900">{stat.value}</p>
+                    <p className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">{stat.label}</p>
+                  </div>
+                );
+              })}
             </div>
           </div>
 

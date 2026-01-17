@@ -40,6 +40,8 @@ export default function Lifestyle() {
     const router = useRouter();
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isDesktop, setIsDesktop] = useState(true);
+    const [loading, setLoading] = useState(true);
+    const [cards, setCards] = useState([]);
 
     // Drag/Swipe State
     const [isDragging, setIsDragging] = useState(false);
@@ -49,17 +51,35 @@ export default function Lifestyle() {
     const sliderRef = useRef(null);
 
     useEffect(() => {
+        const fetchCards = async () => {
+            try {
+                const res = await fetch('/api/admin/lifestyle');
+                const result = await res.json();
+                if (result.success) {
+                    setCards(result.data);
+                }
+            } catch (error) {
+                console.error("Failed to fetch lifestyle cards:", error);
+            } finally {
+                setLoading(false);
+            }
+        };
+
         const handleResize = () => {
             setIsDesktop(window.innerWidth >= 1024);
         };
 
+        fetchCards();
         handleResize();
         window.addEventListener('resize', handleResize);
         return () => window.removeEventListener('resize', handleResize);
     }, []);
 
+    if (loading) return null;
+    if (cards.length === 0) return null;
+
     const cardsPerView = isDesktop ? 3 : 1;
-    const maxIndex = lifestyleCards.length - cardsPerView;
+    const maxIndex = Math.max(0, cards.length - cardsPerView);
 
     const handlePrev = () => {
         if (currentIndex > 0) {
@@ -91,7 +111,7 @@ export default function Lifestyle() {
 
     const handleDragEnd = () => {
         setIsDragging(false);
-        const threshold = 50; // Minimum drag capability to trigger slide change
+        const threshold = 50;
 
         if (currentTranslateX < -threshold && currentIndex < maxIndex) {
             handleNext();
@@ -103,7 +123,6 @@ export default function Lifestyle() {
     };
 
     const handleCardClick = (link) => {
-        // Only navigate if it wasn't a drag (tolerance of 5px)
         if (dragDistance < 5) {
             router.push(link);
         }
@@ -169,9 +188,9 @@ export default function Lifestyle() {
                         onTouchMove={handleDragMove}
                         onTouchEnd={handleDragEnd}
                     >
-                        {lifestyleCards.map((card) => (
+                        {cards.map((card) => (
                             <div
-                                key={card.id}
+                                key={card._id}
                                 onClick={() => handleCardClick(card.link)}
                                 className="group relative rounded-md overflow-hidden h-[600px] flex-shrink-0 w-full lg:w-[calc(33.333%-0.67rem)] select-none cursor-pointer"
                             >
