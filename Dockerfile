@@ -1,48 +1,19 @@
-# ===============================
-# Stage 1: Dependencies
-# ===============================
-FROM node:20-alpine AS deps
+FROM node:20-alpine
+
 WORKDIR /app
 
+# Install dependencies
 COPY package.json package-lock.json ./
 RUN npm ci
 
-# ===============================
-# Stage 2: Build
-# ===============================
-FROM node:20-alpine AS builder
-WORKDIR /app
-
-COPY --from=deps /app/node_modules ./node_modules
+# Copy source code
 COPY . .
 
-ENV NEXT_TELEMETRY_DISABLED=1
-ENV NODE_ENV=production
-
+# Build the application
 RUN npm run build
 
-# ===============================
-# Stage 3: Runner
-# ===============================
-FROM node:20-alpine AS runner
-WORKDIR /app
-
-ENV NODE_ENV=production
-ENV NEXT_TELEMETRY_DISABLED=1
-
-# Add non-root user
-RUN addgroup -g 1001 -S nodejs \
-    && adduser -S nextjs -u 1001
-
-# Install CA certificates (needed for HTTPS)
-RUN apk add --no-cache ca-certificates
-
-COPY --from=builder --chown=nextjs:nodejs /app/.next ./.next
-COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/public ./public
-COPY --from=builder /app/package.json ./package.json
-
-USER nextjs
+# Expose port
 EXPOSE 4000
 
+# Start the application
 CMD ["npm", "start"]
