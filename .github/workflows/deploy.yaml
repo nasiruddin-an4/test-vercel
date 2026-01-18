@@ -16,9 +16,7 @@ jobs:
             - name: Build Docker image
               run: |
                   echo "Building Docker image..."
-                  docker build --progress=plain --no-cache -t monir-hossain:v1 -f Dockerfile .
-                  echo "Build complete. Images:"
-                  docker images | grep monir-hossain
+                  docker build -t monir-hossain:v1 -f Dockerfile.non-standalone .
 
             - name: Test Docker image locally
               run: |
