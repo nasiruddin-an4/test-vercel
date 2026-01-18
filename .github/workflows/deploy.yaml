@@ -15,10 +15,8 @@ jobs:
 
             - name: Build Docker image
               run: |
-                  echo "Building Docker image using Dockerfile..."
-                  ls -la
-                  docker build -t monir-hossain:v1 .
-                  docker images | grep monir-hossain
+                  docker build -t sabina-akter:v1 -f Dockerfile .
+                  echo "Docker image built successfully"
 
             - name: Test Docker image locally
               run: |
