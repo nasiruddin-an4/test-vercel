@@ -15,22 +15,9 @@ jobs:
 
             - name: Build Docker image
               run: |
-                  echo "Checking available Dockerfiles..."
-                  ls -la Dockerfile* || echo "No Dockerfiles found"
-
-                  # Try to build with available Dockerfile
-                  if [ -f "Dockerfile.non-standalone" ]; then
-                  echo "Building with Dockerfile.non-standalone..."
-                  docker build -t monir-hossain:v1 -f Dockerfile.non-standalone .
-                  elif [ -f "Dockerfile" ]; then
-                  echo "Building with Dockerfile..."
-                  docker build -t monir-hossain:v1 -f Dockerfile .
-                  else
-                  echo "ERROR: No Dockerfile found!"
-                  exit 1
-                  fi
-
-                  echo "Build complete. Images:"
+                  echo "Building Docker image using Dockerfile..."
+                  ls -la
+                  docker build -t monir-hossain:v1 .
                   docker images | grep monir-hossain
 
             - name: Test Docker image locally
