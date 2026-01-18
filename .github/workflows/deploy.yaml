@@ -1,131 +1,131 @@
 name: Deploy Monir Hossain Portfolio
 
 on:
-  push:
-    branches:
-      - "main"
+    push:
+        branches:
+            - "main"
 
 jobs:
-  build-and-deploy:
-    runs-on: ubuntu-latest
+    build-and-deploy:
+        runs-on: ubuntu-latest
 
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
 
-      - name: Build Docker image
-        run: |
-          echo "Building Docker image..."
-          docker build -t monir-hossain:v1 -f Dockerfile .
-          echo "Build complete. Images:"
-          docker images | grep monir-hossain
+            - name: Build Docker image
+              run: |
+                  echo "Building Docker image..."
+                  docker build --progress=plain --no-cache -t monir-hossain:v1 -f Dockerfile .
+                  echo "Build complete. Images:"
+                  docker images | grep monir-hossain
 
-      - name: Test Docker image locally
-        run: |
-          echo "Testing Docker image locally..."
-          docker run --rm -d -p 4000:4000 --name test-container monir-hossain:v1
-          sleep 5
-          echo "Testing container..."
-          docker ps
-          curl -f http://localhost:4000 || echo "Local test failed (might be OK)"
-          docker stop test-container
+            - name: Test Docker image locally
+              run: |
+                  echo "Testing Docker image locally..."
+                  docker run --rm -d -p 4000:4000 --name test-container monir-hossain:v1
+                  sleep 5
+                  echo "Testing container..."
+                  docker ps
+                  curl -f http://localhost:4000 || echo "Local test failed (might be OK)"
+                  docker stop test-container
 
-      - name: Setup SSH
-        env:
-          SSH_PRIVATE_KEY: ${{ secrets.SSH_KEY_MONIR_PORTFOLIO }}
-        run: |
-          mkdir -p ~/.ssh
-          echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
-          chmod 600 ~/.ssh/id_rsa
+            - name: Setup SSH
+              env:
+                  SSH_PRIVATE_KEY: ${{ secrets.SSH_KEY_MONIR_PORTFOLIO }}
+              run: |
+                  mkdir -p ~/.ssh
+                  echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
+                  chmod 600 ~/.ssh/id_rsa
 
-          # Test connection
-          ssh -o StrictHostKeyChecking=no \
-              ${{ secrets.USER_MONIR_PORTFOLIO }}@${{ secrets.HOST_MONIR_PORTFOLIO }} \
-              "echo 'SSH connection successful'; whoami; pwd"
+                  # Test connection
+                  ssh -o StrictHostKeyChecking=no \
+                      ${{ secrets.USER_MONIR_PORTFOLIO }}@${{ secrets.HOST_MONIR_PORTFOLIO }} \
+                      "echo 'SSH connection successful'; whoami; pwd"
 
-      - name: Save and transfer Docker image
-        run: |
-          # Save image
-          docker save monir-hossain:v1 -o monir-hossain-v1.tar
-          ls -lh *.tar
+            - name: Save and transfer Docker image
+              run: |
+                  # Save image
+                  docker save monir-hossain:v1 -o monir-hossain-v1.tar
+                  ls -lh *.tar
 
-          # Transfer to EC2
-          scp -o StrictHostKeyChecking=no \
-              monir-hossain-v1.tar \
-              ${{ secrets.USER_MONIR_PORTFOLIO }}@${{ secrets.HOST_MONIR_PORTFOLIO }}:/tmp/
+                  # Transfer to EC2
+                  scp -o StrictHostKeyChecking=no \
+                      monir-hossain-v1.tar \
+                      ${{ secrets.USER_MONIR_PORTFOLIO }}@${{ secrets.HOST_MONIR_PORTFOLIO }}:/tmp/
 
-      - name: Deploy and Debug on EC2
-        run: |
-          ssh -o StrictHostKeyChecking=no \
-            ${{ secrets.USER_MONIR_PORTFOLIO }}@${{ secrets.HOST_MONIR_PORTFOLIO }} "
-            
-            echo '=== EC2 System Info ==='
-            echo 'Hostname:' \$(hostname)
-            echo 'User:' \$(whoami)
-            echo 'Working directory:' \$(pwd)
-            
-            echo '=== Docker Status ==='
-            sudo docker --version
-            sudo systemctl status docker --no-pager || true
-            
-            echo '=== Current Containers ==='
-            sudo docker ps -a
-            
-            echo '=== Current Images ==='
-            sudo docker images
-            
-            echo '=== Network Status ==='
-            sudo netstat -tlnp | grep :4000 || echo 'Port 4000 not in use'
-            
-            # Stop and clean up old container
-            echo '=== Cleaning up old container ==='
-            sudo docker stop monir-hossain 2>/dev/null || echo 'No running container to stop'
-            sudo docker rm monir-hossain 2>/dev/null || echo 'No container to remove'
-            
-            # Load new image
-            echo '=== Loading new image ==='
-            sudo docker load -i /tmp/monir-hossain-v1.tar
-            
-            # Verify image loaded
-            echo '=== Verifying image ==='
-            sudo docker images | grep monir-hossain
-            
-            # Run container with more verbose settings
-            echo '=== Starting new container ==='
-            sudo docker run -d \
-              --name monir-hossain \
-              --restart unless-stopped \
-              -p 4000:4000 \
-              -p 4000:4000 \
-              -e NODE_ENV=production \
-              -e PORT=4000 \
-              -e HOSTNAME=0.0.0.0 \
-              monir-hossain:v1
-            
-            # Wait a bit
-            sleep 5
-            
-            echo '=== Container Status ==='
-            sudo docker ps
-            
-            echo '=== Container Logs ==='
-            sudo docker logs monir-hossain --tail 30
-            
-            echo '=== Checking container health ==='
-            sudo docker exec monir-hossain ps aux || echo 'Cannot exec into container'
-            
-            echo '=== Testing from inside EC2 ==='
-            curl -f http://localhost:4000 && echo '✅ Application is running internally' || \
-              echo '❌ Application not responding internally'
-            
-            echo '=== Checking firewall ==='
-            sudo ufw status || echo 'UFW not installed'
-            
-            echo '=== Checking EC2 public access ==='
-            PUBLIC_IP=\$(curl -s ifconfig.me)
-            echo 'Public IP:' \$PUBLIC_IP
-            echo 'Try accessing: http://'\$PUBLIC_IP':4000'
-            
-            # Clean up
-            rm /tmp/monir-hossain-v1.tar
-          "
+            - name: Deploy and Debug on EC2
+              run: |
+                  ssh -o StrictHostKeyChecking=no \
+                    ${{ secrets.USER_MONIR_PORTFOLIO }}@${{ secrets.HOST_MONIR_PORTFOLIO }} "
+                    
+                    echo '=== EC2 System Info ==='
+                    echo 'Hostname:' \$(hostname)
+                    echo 'User:' \$(whoami)
+                    echo 'Working directory:' \$(pwd)
+                    
+                    echo '=== Docker Status ==='
+                    sudo docker --version
+                    sudo systemctl status docker --no-pager || true
+                    
+                    echo '=== Current Containers ==='
+                    sudo docker ps -a
+                    
+                    echo '=== Current Images ==='
+                    sudo docker images
+                    
+                    echo '=== Network Status ==='
+                    sudo netstat -tlnp | grep :4000 || echo 'Port 4000 not in use'
+                    
+                    # Stop and clean up old container
+                    echo '=== Cleaning up old container ==='
+                    sudo docker stop monir-hossain 2>/dev/null || echo 'No running container to stop'
+                    sudo docker rm monir-hossain 2>/dev/null || echo 'No container to remove'
+                    
+                    # Load new image
+                    echo '=== Loading new image ==='
+                    sudo docker load -i /tmp/monir-hossain-v1.tar
+                    
+                    # Verify image loaded
+                    echo '=== Verifying image ==='
+                    sudo docker images | grep monir-hossain
+                    
+                    # Run container with more verbose settings
+                    echo '=== Starting new container ==='
+                    sudo docker run -d \
+                      --name monir-hossain \
+                      --restart unless-stopped \
+                      -p 4000:4000 \
+                      -p 4000:4000 \
+                      -e NODE_ENV=production \
+                      -e PORT=4000 \
+                      -e HOSTNAME=0.0.0.0 \
+                      monir-hossain:v1
+                    
+                    # Wait a bit
+                    sleep 5
+                    
+                    echo '=== Container Status ==='
+                    sudo docker ps
+                    
+                    echo '=== Container Logs ==='
+                    sudo docker logs monir-hossain --tail 30
+                    
+                    echo '=== Checking container health ==='
+                    sudo docker exec monir-hossain ps aux || echo 'Cannot exec into container'
+                    
+                    echo '=== Testing from inside EC2 ==='
+                    curl -f http://localhost:4000 && echo '✅ Application is running internally' || \
+                      echo '❌ Application not responding internally'
+                    
+                    echo '=== Checking firewall ==='
+                    sudo ufw status || echo 'UFW not installed'
+                    
+                    echo '=== Checking EC2 public access ==='
+                    PUBLIC_IP=\$(curl -s ifconfig.me)
+                    echo 'Public IP:' \$PUBLIC_IP
+                    echo 'Try accessing: http://'\$PUBLIC_IP':4000'
+                    
+                    # Clean up
+                    rm /tmp/monir-hossain-v1.tar
+                  "
