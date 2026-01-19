@@ -71,12 +71,12 @@ jobs:
               --name monir-hossain \
               --restart unless-stopped \
               -p 4000:4000 \
-              -e MONGODB_URI='mongodb+srv://monirdb:h8KdbG05eytA0uKH@monirdb.jf2f8kh.mongodb.net/?appName=monirdb' \
-              -e NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME='ddrkjoecv' \
-              -e CLOUDINARY_API_KEY='638586169667177' \
-              -e CLOUDINARY_API_SECRET='K3bdW_3Ey3WGLxJIX2yNsNNlJ84' \
-              -e ADMIN_EMAIL='ceo@betopia.com' \
-              -e ADMIN_PASSWORD='ceo@betopia123' \
+              -e MONGODB_URI='${{ secrets.MONGODB_URI }}' \
+              -e NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME='${{ secrets.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME }}' \
+              -e CLOUDINARY_API_KEY='${{ secrets.CLOUDINARY_API_KEY }}' \
+              -e CLOUDINARY_API_SECRET='${{ secrets.CLOUDINARY_API_SECRET }}' \
+              -e ADMIN_EMAIL='${{ secrets.ADMIN_EMAIL }}' \
+              -e ADMIN_PASSWORD='${{ secrets.ADMIN_PASSWORD }}' \
               monir-hossain:v1
 
             echo '=== Container status ==='
