@@ -8,13 +8,12 @@ on:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
-
     steps:
       # Step 1: Checkout repository
-      - name: Checkout repository
+      - name: Checkout code
         uses: actions/checkout@v4
 
-      # Step 2: Create .env.production for Docker build
+      # Step 2: Create .env.production
       - name: Create .env.production
         run: |
           echo "MONGODB_URI=${{ secrets.MONGODB_URI }}" >> .env.production
@@ -39,34 +38,20 @@ jobs:
           chmod 600 ~/.ssh/id_rsa
           ssh-keyscan -H ${{ secrets.HOST_MONIR_PORTFOLIO }} >> ~/.ssh/known_hosts
 
-      # Step 5: Save & transfer Docker image
-      - name: Transfer Docker image to EC2
-        run: |
-          docker save monir-hossain:v1 -o monir-hossain-v1.tar
-          scp -o StrictHostKeyChecking=no monir-hossain-v1.tar \
-            ${{ secrets.USER_MONIR_PORTFOLIO }}@${{ secrets.HOST_MONIR_PORTFOLIO }}:/tmp/
-
-      # Step 6: Deploy on EC2
+      # Step 5: Deploy to EC2
       - name: Deploy on EC2
         run: |
+          scp -o StrictHostKeyChecking=no monir-hossain-v1.tar \
+            ${{ secrets.USER_MONIR_PORTFOLIO }}@${{ secrets.HOST_MONIR_PORTFOLIO }}:/tmp/
           ssh -o StrictHostKeyChecking=no ${{ secrets.USER_MONIR_PORTFOLIO }}@${{ secrets.HOST_MONIR_PORTFOLIO }} "
-            echo 'Stopping old container...'
             sudo docker stop monir-hossain 2>/dev/null || true
             sudo docker rm monir-hossain 2>/dev/null || true
-
-            echo 'Loading new Docker image...'
             sudo docker load -i /tmp/monir-hossain-v1.tar
-
-            echo 'Running container...'
             sudo docker run -d \
               --name monir-hossain \
               --restart unless-stopped \
               --env-file /home/ubuntu/monir-hossain.env \
               -p 4000:4000 \
               monir-hossain:v1
-
-            echo 'Cleaning up...'
             rm /tmp/monir-hossain-v1.tar
-
-            echo '✅ Deployment finished'
           "
