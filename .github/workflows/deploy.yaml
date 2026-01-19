@@ -1,4 +1,4 @@
-name: Test SSH Connection
+name: Deploy Monir Hossain Portfolio
 
 on:
   push:
@@ -6,13 +6,32 @@ on:
       - main
 
 jobs:
-  ssh-test:
+  build-and-deploy:
     runs-on: ubuntu-latest
 
     steps:
+      # Step 1: Checkout repo
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # Step 2: Build Docker image
+      - name: Build Docker image
+        run: |
+          echo "=== Building Docker image ==="
+          docker build -t monir-hossain:v1 -f Dockerfile .
+          echo "✅ Docker image built successfully"
+
+      # Step 3: Test Docker image locally (optional)
+      - name: Test Docker image locally
+        run: |
+          echo "=== Testing Docker image locally ==="
+          docker run --rm -d -p 4000:4000 --name test-container monir-hossain:v1
+          sleep 5
+          docker ps
+          curl -f http://localhost:4000 || echo "⚠ Local test failed (might be OK)"
+          docker stop test-container
+
+      # Step 4: Setup SSH
       - name: Setup SSH
         env:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_KEY_MONIR_PORTFOLIO }}
@@ -21,8 +40,57 @@ jobs:
           echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
           chmod 600 ~/.ssh/id_rsa
           ssh-keyscan -H ${{ secrets.HOST_MONIR_PORTFOLIO }} >> ~/.ssh/known_hosts
+          echo "✅ SSH setup complete"
 
-          echo "=== Testing SSH Connection ==="
-          ssh -o StrictHostKeyChecking=no \
-              ${{ secrets.USER_MONIR_PORTFOLIO }}@${{ secrets.HOST_MONIR_PORTFOLIO }} \
-              "echo '✅ SSH connection successful'; whoami; hostname; pwd"
+      # Step 5: Save and transfer Docker image to EC2
+      - name: Save and transfer Docker image
+        run: |
+          echo "=== Saving Docker image ==="
+          docker save monir-hossain:v1 -o monir-hossain-v1.tar
+          ls -lh *.tar
+
+          echo "=== Transferring Docker image to EC2 ==="
+          scp -o StrictHostKeyChecking=no monir-hossain-v1.tar \
+            ${{ secrets.USER_MONIR_PORTFOLIO }}@${{ secrets.HOST_MONIR_PORTFOLIO }}:/tmp/
+
+      # Step 6: Deploy on EC2
+      - name: Deploy on EC2
+        run: |
+          ssh -o StrictHostKeyChecking=no ${{ secrets.USER_MONIR_PORTFOLIO }}@${{ secrets.HOST_MONIR_PORTFOLIO }} "
+            echo '=== EC2 System Info ==='
+            whoami
+            hostname
+            pwd
+
+            echo '=== Docker Status ==='
+            sudo docker --version
+            sudo systemctl status docker --no-pager || true
+
+            echo '=== Stopping old container ==='
+            sudo docker stop monir-hossain 2>/dev/null || echo 'No running container'
+            sudo docker rm monir-hossain 2>/dev/null || echo 'No container to remove'
+
+            echo '=== Loading new Docker image ==='
+            sudo docker load -i /tmp/monir-hossain-v1.tar
+
+            echo '=== Running new container ==='
+            sudo docker run -d \
+              --name monir-hossain \
+              --restart unless-stopped \
+              -p 4000:4000 \
+              -e NODE_ENV=production \
+              -e PORT=4000 \
+              monir-hossain:v1
+
+            echo '=== Container status ==='
+            sudo docker ps
+
+            echo '=== Container logs (last 30 lines) ==='
+            sudo docker logs monir-hossain --tail 30
+
+            echo '=== Testing internally ==='
+            curl -f http://localhost:4000 && echo '✅ App running internally' || echo '❌ App not responding'
+
+            echo '=== Cleaning up ==='
+            rm /tmp/monir-hossain-v1.tar
+          "
