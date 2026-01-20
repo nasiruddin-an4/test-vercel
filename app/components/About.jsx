@@ -59,13 +59,13 @@ export default function About() {
         <div className="grid lg:grid-cols-12 gap-20">
 
           {/* Main Profile Card - Spans 7 cols */}
-          <div className="lg:col-span-7 py-4 relative overflow-hidden group transition-colors duration-500">
+          <div className="lg:col-span-7 pt-4 relative overflow-hidden group transition-colors duration-500">
             {/* Gradient Overlay */}
             <div className="absolute top-0 right-0 w-full h-full transition-opacity duration-500"></div>
 
-            <div className="relative z-10 space-y-8">
+            <div className="relative z-10 space-y-6">
 
-              <div className="space-y-6 text-xl text-slate-600 leading-relaxed font-light">
+              <div className="space-y-2 text-xl text-slate-600 leading-relaxed font-light">
                 <div
                   className="prose prose-slate prose-xl max-w-none"
                   dangerouslySetInnerHTML={{
@@ -79,7 +79,7 @@ export default function About() {
 
               <div className="p-6 rounded-2xl bg-white border border-slate-200 relative">
                 <Quote className="absolute top-4 right-4 w-6 h-6 text-indigo-100 transform rotate-180" />
-                <p className="text-indigo-900 italic text-4xl font-medium relative z-10 leading-relaxed">
+                <p className="text-indigo-900 italic text-xl md:text-4xl font-medium relative z-10 leading-relaxed">
                   "{data.quote}"
                 </p>
               </div>

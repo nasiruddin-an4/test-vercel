@@ -4,7 +4,7 @@ import { Globe, Users } from 'lucide-react';
 
 export default function BetopiaCity() {
   return (
-    <section className="relative h-[80vh] min-h-[650px] flex items-center overflow-hidden">
+    <section className="relative h-[85vh] md:h-[65vh] min-h-[800px] py-10 flex items-center overflow-hidden">
       {/* Video Background */}
       <div className="absolute inset-0 z-0">
         <video

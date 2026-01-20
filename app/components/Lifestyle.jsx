@@ -129,7 +129,7 @@ export default function Lifestyle() {
     };
 
     return (
-        <section className="relative py-24 bg-white overflow-hidden" id="lifestyle">
+        <section className="relative py-6 md:py-10 bg-white overflow-hidden" id="lifestyle">
             {/* Background Effects */}
             <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-500/5 rounded-full blur-[100px] pointer-events-none"></div>
             <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-indigo-500/5 rounded-full blur-[100px] pointer-events-none"></div>
@@ -137,7 +137,7 @@ export default function Lifestyle() {
             <div className="container mx-auto px-6 lg:px-12 relative z-10">
 
                 {/* Header */}
-                <div className="flex flex-col md:flex-row justify-between items-center md:items-end gap-6 mb-16">
+                <div className="flex flex-col md:flex-row justify-between items-center md:items-end gap-6 mb-6 md:mb-10">
                     <div className="max-w-2xl space-y-4 text-center md:text-left">
                         <h2 className="text-4xl md:text-6xl font-bold text-slate-900 leading-[1.1]">
                             Life<span className="ml-2 text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600">Style</span>

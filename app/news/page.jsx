@@ -17,7 +17,8 @@ export default function NewsPage() {
         const res = await fetch('/api/admin/news');
         const result = await res.json();
         if (result.success) {
-          setNewsData(result.data);
+          const sortedData = result.data.sort((a, b) => new Date(b.date) - new Date(a.date));
+          setNewsData(sortedData);
         }
       } catch (error) {
         console.error("Failed to fetch news:", error);

@@ -1,6 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
 @import "tailwindcss";
-
 
 /* ========================================
    Modern Design System - Custom Properties
@@ -36,7 +35,7 @@
 
   /* Typography */
   --font-display: "Outfit", serif;
-  --font-body: "Outfit", 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Outfit", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 @theme inline {
@@ -140,7 +139,6 @@ body {
 }
 
 @keyframes pulse-slow {
-
   0%,
   100% {
     opacity: 1;
@@ -166,7 +164,6 @@ body {
 }
 
 @keyframes float {
-
   0%,
   100% {
     transform: translateY(0px);
@@ -178,7 +175,6 @@ body {
 }
 
 @keyframes glow {
-
   0%,
   100% {
     box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
@@ -288,18 +284,22 @@ body {
 
 /* Premium Shadows */
 .shadow-premium {
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1),
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.1),
     0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
 .shadow-premium-lg {
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15),
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.15),
     0 5px 15px rgba(0, 0, 0, 0.1);
 }
 
 /* Hover Effects */
 .hover-lift {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .hover-lift:hover {
@@ -336,4 +336,14 @@ body {
 ::-moz-selection {
   background: rgba(102, 126, 234, 0.3);
   color: var(--foreground);
+}
+
+/* Utility for hiding scrollbar */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none !important;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none !important; /* IE and Edge */
+  scrollbar-width: none !important; /* Firefox */
 }

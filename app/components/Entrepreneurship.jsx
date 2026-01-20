@@ -54,7 +54,7 @@ export default function Entrepreneurship() {
     if (!data) return null;
 
     return (
-        <section className="relative py-24 bg-slate-50 overflow-hidden text-slate-600">
+        <section className="relative hidden md:flex py-10 md:py-20 bg-slate-50 overflow-hidden text-slate-600">
             {/* Background Ambience */}
             <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-indigo-50/50 rounded-full blur-[120px] pointer-events-none"></div>
 

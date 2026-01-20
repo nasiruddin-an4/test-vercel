@@ -70,11 +70,11 @@ export default function Awards() {
     const videoId = getYouTubeId(data.videoUrl) || "4epN5KOvdH0";
 
     return (
-        <section className="relative py-24 bg-white overflow-hidden">
+        <section className="relative py-14 md:py-16 bg-white overflow-hidden">
             <div className="container mx-auto px-6 lg:px-12 relative z-10">
 
                 {/* Header Section */}
-                <div className="flex flex-col lg:flex-row justify-between items-start gap-12 mb-20">
+                <div className="flex flex-col lg:flex-row justify-between items-start gap-12">
 
                     <div className="lg:max-w-xl space-y-8 relative z-10">
                         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-200 bg-amber-50 text-amber-700 shadow-sm transition-transform hover:scale-105">

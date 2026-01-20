@@ -1,13 +1,24 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { ArrowRight, Calendar, Newspaper } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { ArrowRight, Calendar, Newspaper, ChevronLeft, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
 export default function News() {
     const [newsItems, setNewsItems] = useState([]);
     const [loading, setLoading] = useState(true);
+    const sliderRef = useRef(null);
+
+    const scrollSlider = (direction) => {
+        if (sliderRef.current) {
+            const scrollAmount = window.innerWidth * 0.85; // Scroll by roughly one card width
+            sliderRef.current.scrollBy({
+                left: direction === 'left' ? -scrollAmount : scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+    };
 
     useEffect(() => {
         const fetchNews = async () => {
@@ -15,8 +26,12 @@ export default function News() {
                 const res = await fetch('/api/admin/news');
                 const result = await res.json();
                 if (result.success) {
+                    // Sort by date descending (latest first)
+                    const sortedNews = result.data.sort((a, b) => {
+                        return new Date(b.date) - new Date(a.date);
+                    });
                     // Get latest 3
-                    setNewsItems(result.data.slice(0, 3));
+                    setNewsItems(sortedNews.slice(0, 3));
                 }
             } catch (error) {
                 console.error("Failed to fetch news:", error);
@@ -57,7 +72,7 @@ export default function News() {
                 </div>
 
                 {/* News Grid */}
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div ref={sliderRef} className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory scrollbar-hide pb-8 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0">
                     {newsItems.map((item) => {
                         const detailLink = (item.externalLink && (item.externalLink.startsWith('http') || item.externalLink.startsWith('https')))
                             ? item.externalLink
@@ -67,7 +82,7 @@ export default function News() {
                             <Link
                                 key={item._id}
                                 href={detailLink}
-                                className="group bg-white border border-slate-200 rounded-[1rem] overflow-hidden hover:border-blue-200 hover:shadow-2xl hover:shadow-blue-500/10 transition-all duration-500 hover:-translate-y-2 flex flex-col h-full cursor-pointer"
+                                className="min-w-[85vw] md:min-w-0 snap-center group bg-white border border-slate-200 rounded-[1rem] overflow-hidden hover:border-blue-200 hover:shadow-2xl hover:shadow-blue-500/10 transition-all duration-500 hover:-translate-y-2 flex flex-col h-full cursor-pointer"
                             >
                                 {/* Image Container */}
                                 <div className="relative aspect-16/10 overflow-hidden">
@@ -108,14 +123,34 @@ export default function News() {
                                             <ArrowRight className="w-4 h-4" />
                                         </div>
                                     </div>
+
                                 </div>
                             </Link>
                         );
                     })}
                 </div>
 
+                {/* Mobile Slider Controls */}
+                <div className="flex md:hidden items-center justify-center gap-4 mt-2">
+                    <button
+                        onClick={() => scrollSlider('left')}
+                        className="group p-3 rounded-full bg-slate-100 hover:bg-blue-600 text-slate-600 hover:text-white transition-all duration-300 shadow-sm active:scale-95"
+                        aria-label="Previous slide"
+                    >
+                        <ChevronLeft className="w-5 h-5 transition-transform group-hover:-translate-x-0.5" />
+                    </button>
+
+                    <button
+                        onClick={() => scrollSlider('right')}
+                        className="group p-3 rounded-full bg-slate-100 hover:bg-blue-600 text-slate-600 hover:text-white transition-all duration-300 shadow-sm active:scale-95"
+                        aria-label="Next slide"
+                    >
+                        <ChevronRight className="w-5 h-5 transition-transform group-hover:translate-x-0.5" />
+                    </button>
+                </div>
+
                 {/* Mobile View All Button */}
-                <div className="mt-12 flex justify-center md:hidden">
+                <div className="mt-4 flex justify-center md:hidden">
                     <Link href="/news" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-slate-900 text-white font-semibold shadow-lg hover:bg-blue-700 hover:shadow-blue-500/25 transition-all duration-300 w-full max-w-xs">
                         <span>View All News</span>
                         <ArrowRight className="w-4 h-4" />
