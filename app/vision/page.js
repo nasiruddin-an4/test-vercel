@@ -180,9 +180,9 @@ export default function VisionPage() {
             <h2 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight">
               {VISION_DATA.pillars.title}
             </h2>
-            <p className="text-slate-600 max-w-md text-right md:text-sm font-medium leading-relaxed">
+            {/* <p className="text-slate-600 max-w-md text-right md:text-sm font-medium leading-relaxed">
               {VISION_DATA.pillars.description}
-            </p>
+            </p> */}
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -263,7 +263,7 @@ export default function VisionPage() {
               <Building className="w-3 h-3" /> {VISION_DATA.flagship.badge}
             </div>
 
-            <h2 className="text-5xl md:text-7xl font-bold text-slate-900 leading-[0.9] tracking-tighter">
+            <h2 className="text-5xl md:text-7xl font-bold text-slate-900 leading-[0.9]">
               {VISION_DATA.flagship.title_start}
               <span className="ml-2 text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600">
                 {VISION_DATA.flagship.title_end}
@@ -291,35 +291,23 @@ export default function VisionPage() {
           <div className="relative perspective-1000">
             {/* Advanced Card Effect - Light */}
             <div className="relative aspect-square rounded-[3rem] bg-white border border-slate-200 shadow-2xl shadow-indigo-100 overflow-hidden group transform hover:rotate-y-12 transition-transform duration-700">
-              <div className="absolute inset-0 bg-gradient-to-br from-indigo-50/50 to-purple-50/50 mix-blend-normal opacity-50"></div>
-
-              {/* Grid Animation */}
-              <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.03)_1px,transparent_1px)] bg-[size:40px_40px] [transform:perspective(500px)_rotateX(60deg)] origin-bottom opacity-50 group-hover:opacity-80 transition-opacity duration-700"></div>
-
-              {/* Glowing Center */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-indigo-100/50 rounded-full blur-[80px] animate-pulse-slow"></div>
-
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-12 space-y-6">
-                <div className="w-20 h-20 bg-white border border-white/50 rounded-2xl flex items-center justify-center backdrop-blur-md shadow-lg group-hover:scale-110 transition-transform duration-500">
-                  <Cpu className="w-10 h-10 text-cyan-500" />
-                </div>
-
-                <div className="space-y-2">
-                  <h3 className="text-3xl font-bold text-slate-900">
-                    Innovation Hub
-                  </h3>
-                  <p className="text-slate-500">
-                    Where ideas transform into reality.
-                  </p>
-                </div>
-
-                <div className="flex gap-2">
-                  <span className="w-2 h-2 rounded-full bg-cyan-500 animate-ping"></span>
-                  <span className="text-xs text-cyan-600 uppercase tracking-widest font-bold">
-                    System Active
-                  </span>
-                </div>
+              {/* Video Background */}
+              <div className="absolute inset-0 z-0">
+                <video
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className="w-full h-full object-cover"
+                >
+                  <source src="/betopiacity.mp4" type="video/mp4" />
+                </video>
+                {/* <div className="absolute inset-0 bg-slate-900/60 z-10"></div>{" "} */}
+                {/* Overlay for text readability */}
               </div>
+
+              {/* Grid Animation layer on top of video */}
+              <div className="absolute inset-0 z-20 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:40px_40px] [transform:perspective(500px)_rotateX(60deg)] origin-bottom opacity-30 group-hover:opacity-50 transition-opacity duration-700"></div>
             </div>
 
             {/* Background Elements */}

@@ -132,7 +132,7 @@ export default function Footer() {
               <MapPin className="w-4 h-4" />
             </div>
             <div>
-              <p className="text-xs text-slate-500">Location</p>
+              <p className="text-xs text-slate-500">Corporate Office</p>
               <p className="text-sm text-white font-medium">Level 6, 59 & 61, South Avenue, Lotus Kamal Tower-2, Gulshan Ave, Dhaka 1212.</p>
             </div>
           </div>

@@ -17,7 +17,7 @@ const navbarData = {
       items: [
         { name: 'Profile', href: '/profile' },
         { name: 'Vision', href: '/vision' },
-        { name: 'Entrepreneurial Journey', href: '/how-i-became-an-entrepreneur' },
+        { name: 'Entrepreneur Journey', href: '/how-i-became-an-entrepreneur' },
         { name: 'Business Units', href: '/institutions' }
       ]
     },
@@ -180,56 +180,56 @@ export default function Navbar() {
       >
         <div className="flex flex-col h-full pt-28 pb-10 px-8 overflow-y-auto">
           <div className="flex flex-col space-y-6">
-            
+
             {/* Unified Mobile Nav Loop */}
             {navbarData.navItems.map((item) => {
-               if (item.type === 'link') {
-                 return (
-                    <Link
-                      key={item.label}
-                      href={item.href}
-                      onClick={() => setIsOpen(false)}
-                      className="text-2xl font-display font-bold text-white hover:text-indigo-400 transition-colors"
+              if (item.type === 'link') {
+                return (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    onClick={() => setIsOpen(false)}
+                    className="text-2xl font-display font-bold text-white hover:text-indigo-400 transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                );
+              } else if (item.type === 'dropdown') {
+                return (
+                  <div key={item.label} className="flex flex-col">
+                    <button
+                      onClick={() => toggleDropdown(item.label)}
+                      className="flex items-center justify-between text-lg font-medium text-slate-200 py-2 group"
                     >
-                      {item.label}
-                    </Link>
-                 );
-               } else if (item.type === 'dropdown') {
-                 return (
-                    <div key={item.label} className="flex flex-col">
-                      <button
-                        onClick={() => toggleDropdown(item.label)}
-                        className="flex items-center justify-between text-lg font-medium text-slate-200 py-2 group"
-                      >
-                        <span className="uppercase tracking-widest text-sm font-bold text-indigo-300 group-hover:text-white transition-colors">{item.label}</span>
-                        <ChevronDown
-                          size={20}
-                          className={`text-indigo-400 transition-transform duration-300 ${openDropdown === item.label ? 'rotate-180' : ''}`}
-                        />
-                      </button>
-  
-                      <div
-                        className={`grid transition-all duration-300 ease-in-out ${openDropdown === item.label ? 'grid-rows-[1fr] opacity-100 mt-2' : 'grid-rows-[0fr] opacity-0'
-                          }`}
-                      >
-                        <div className="overflow-hidden flex flex-col gap-2 pl-4 border-l border-indigo-500/30 ml-1">
-                          {item.items.map((subItem) => (
-                            <Link
-                              key={subItem.name}
-                              href={subItem.href}
-                              onClick={() => setIsOpen(false)}
-                              className={`text-[16px] font-semibold py-2 px-3 rounded-lg transition-all ${isActive(subItem.href) ? 'text-white bg-white/5' : 'text-slate-400 hover:text-white hover:bg-white/5'
-                                }`}
-                            >
-                              {subItem.name}
-                            </Link>
-                          ))}
-                        </div>
+                      <span className="uppercase tracking-widest text-sm font-bold text-indigo-300 group-hover:text-white transition-colors">{item.label}</span>
+                      <ChevronDown
+                        size={20}
+                        className={`text-indigo-400 transition-transform duration-300 ${openDropdown === item.label ? 'rotate-180' : ''}`}
+                      />
+                    </button>
+
+                    <div
+                      className={`grid transition-all duration-300 ease-in-out ${openDropdown === item.label ? 'grid-rows-[1fr] opacity-100 mt-2' : 'grid-rows-[0fr] opacity-0'
+                        }`}
+                    >
+                      <div className="overflow-hidden flex flex-col gap-2 pl-4 border-l border-indigo-500/30 ml-1">
+                        {item.items.map((subItem) => (
+                          <Link
+                            key={subItem.name}
+                            href={subItem.href}
+                            onClick={() => setIsOpen(false)}
+                            className={`text-[16px] font-semibold py-2 px-3 rounded-lg transition-all ${isActive(subItem.href) ? 'text-white bg-white/5' : 'text-slate-400 hover:text-white hover:bg-white/5'
+                              }`}
+                          >
+                            {subItem.name}
+                          </Link>
+                        ))}
                       </div>
                     </div>
-                 );
-               }
-               return null;
+                  </div>
+                );
+              }
+              return null;
             })}
 
             <div className="h-px bg-white/10 w-full mt-4" />

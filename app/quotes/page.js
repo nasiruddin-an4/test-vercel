@@ -204,7 +204,7 @@ function QuoteCard({ quote, index }) {
           <div className="text-slate-900 font-bold text-sm">
             Muhammad Monir Hossain
           </div>
-          <div className="text-slate-500 text-xs">Entrepreneur & Visionary</div>
+          <div className="text-slate-500 text-xs">Founder Betopia Group</div>
         </div>
       </div>
 
