@@ -15,6 +15,11 @@ import {
   Cloud,
   Palette,
   TrendingUp,
+  Database,
+  Flame,
+  Home,
+  Sprout,
+  Rocket,
 } from "lucide-react";
 
 /* ------------------- DATA DEFINITION ------------------- */
@@ -35,86 +40,121 @@ const INSTITUTION_DATA = {
         {
           name: "Betopia Limited",
           desc: "Global Conglomerate HQ managing investments and strategic partnerships worldwide.",
-          url: "https://betopia.com",
-          logo: null,
+          url: "https://betopiagroup.com/",
+          logo: "/logo/GroupLogo@4x.png",
           icon: Building2,
-        },
-        {
-          name: "Bdcalling IT Ltd.",
-          desc: "Premier IT Service Provider delivering end-to-end digital solutions globally.",
-          url: "https://bdcalling.com",
-          logo: "/logo/bdcalling.png",
-          icon: Globe,
         },
         {
           name: "Softvence",
           desc: "Custom Software Development crafting enterprise-grade applications.",
-          url: "https://softvence.com",
-          logo: null,
+          url: "https://softvence.agency/",
+          logo: "/logo/softvence@4x.png",
           icon: Code2,
         },
         {
           name: "Sparktech",
           desc: "Innovative Tech Solutions pioneering IoT and hardware innovations.",
-          url: "https://sparktech.com",
-          logo: null,
+          url: "https://www.sparktech.agency/",
+          logo: "/logo/sparktechAgency@4x.png",
           icon: Zap,
         },
         {
           name: "SM Technology",
           desc: "System Integration experts ensuring seamless network infrastructure.",
-          url: "https://smtechnology.com",
-          logo: null,
+          url: "https://smtech24.com/",
+          logo: "/logo/smTechonology@4x.png",
           icon: Layers,
         },
         {
           name: "JVAI",
           desc: "Artificial Intelligence Lab pushing boundaries in ML and AI research.",
-          url: "https://jvai.com",
-          logo: null,
+          url: "https://joinventureai.com/",
+          logo: "/logo/JVai@4x.png",
           icon: Cpu,
         },
         {
           name: "ZenexCloud",
           desc: "Cloud Infrastructure providing scalable hosting and DevOps solutions.",
-          url: "https://zenexcloud.com",
-          logo: null,
+          url: "https://zenexcloud.com/",
+          logo: "/logo/zenexcloud@4x.png",
           icon: Cloud,
         },
         {
           name: "Back Bencher Studio",
           desc: "Creative Design Agency crafting stunning visual experiences.",
-          url: "https://backbencherstudio.com",
-          logo: "/logo/backbencher.webp",
+          url: "https://backbencher.studio/",
+          logo: "/logo/backBencherStudio@4x.png",
           icon: Palette,
         },
         {
           name: "ScaleUp",
           desc: "Business Growth Solutions accelerating startups and enterprises.",
-          url: "https://scaleup.com",
-          logo: null,
+          url: "https://scaleupadsagency.com/",
+          logo: "/logo/scaleUp@4x.png",
           icon: TrendingUp,
         },
         {
           name: "Bdcalling Academy",
           desc: "Professional IT Training Institute offering world-class certifications.",
-          url: "https://bdcallingacademy.com",
-          logo: "/logo/bdcalling.png",
+          url: "https://bdcalling.com/",
+          logo: "/logo/BDcallingAcademy@4x.png",
           icon: GraduationCap,
         },
         {
           name: "Betopia PulseGrid",
           desc: "Renewable Energy Solutions providing sustainable power infrastructure.",
-          url: "https://betopiapulsegrid.com",
-          logo: null,
+          url: "https://betopiapulsegrid.com/",
+          logo: "/logo/pulseGrid@4x.png",
           icon: Zap,
         },
         {
           name: "Bdcalling Enterprise",
           desc: "Global Trade & Logistics ensuring seamless supply chain solutions.",
-          url: "https://bdcallingenterprise.com",
-          logo: "/logo/bdcalling.png",
+          url: "https://bdcallingenterprise.com/",
+          logo: "/logo/bdcallingEnterprise@4x.png",
           icon: Truck,
+        },
+        {
+          name: "Data Insight",
+          desc: "Turning core data into actionable business intelligence and strategy.",
+          url: "#",
+          logo: "/logo/dataInsight@4x.png",
+          icon: Database,
+        },
+        {
+          name: "Fire AI",
+          desc: "Next-gen AI solutions ensuring safety and intelligent automation.",
+          url: "#",
+          logo: "/logo/fireAi@4x.png",
+          icon: Flame,
+        },
+        {
+          name: "Clay Stone",
+          desc: "Real Estate & Construction building foundations for the future.",
+          url: "https://claystonebd.com/",
+          logo: "/logo/clayStone@4x.png",
+          icon: Home,
+        },
+        {
+          name: "Opsoriegro",
+          desc: "Modern agricultural solutions and sustainable food supply chains.",
+          url: "#",
+          logo: "/logo/opsoriegro@4x.png",
+          icon: Sprout,
+        },
+        {
+          name: "Pixelors Studio",
+          desc: "Visual storytelling and animation studio bringing ideas to life.",
+          url: "https://pixelora.studio/",
+          logo: "/logo/pixelorsStudio@4x.png",
+          icon: Palette,
+        },
+        {
+          name: "BeUp",
+          desc: "Lifestyle & Motivation platform empowering personal growth.",
+          url: "#",
+          logo: "/logo/beUp@4x.png",
+          icon: Rocket,
         },
       ],
     },
@@ -129,40 +169,36 @@ function InstitutionCard({ company }) {
       rel="noopener noreferrer"
       className="group relative block h-full"
     >
-      <div className="relative h-full bg-white border border-slate-200 rounded-3xl p-8 transition-all duration-300 hover:border-indigo-200 hover:shadow-xl hover:-translate-y-1 flex flex-col">
+      <div className="relative h-full bg-white border border-slate-200 rounded-3xl p-8 transition-all duration-300 hover:border-indigo-200 hover:shadow-xl hover:-translate-y-1 flex flex-col items-center text-center">
         {/* Logo / Icon Area */}
-        <div className="flex justify-between items-start mb-6">
-          <div className="w-16 h-16 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center group-hover:bg-indigo-50 group-hover:border-indigo-100 transition-colors overflow-hidden">
-            {company.logo ? (
-              <div className="relative w-12 h-12">
-                <Image
-                  src={company.logo}
-                  alt={company.name}
-                  fill
-                  className="object-contain"
-                />
-              </div>
-            ) : (
-              <company.icon className="w-8 h-8 text-slate-500 group-hover:text-indigo-600 transition-colors" />
-            )}
-          </div>
-          <div className="w-8 h-8 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity">
-            <ArrowUpRight className="w-4 h-4" />
-          </div>
+        <div className="w-full h-24 mb-6 relative flex items-center justify-center p-2">
+          {company.logo ? (
+            <div className="relative w-full h-full">
+              <Image
+                src={company.logo}
+                alt={company.name}
+                fill
+                className="object-contain transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+          ) : (
+            <div className="w-20 h-20 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center group-hover:bg-indigo-50 group-hover:border-indigo-100 transition-colors mx-auto">
+              <company.icon className="w-10 h-10 text-slate-500 group-hover:text-indigo-600 transition-colors" />
+            </div>
+          )}
         </div>
 
         <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-indigo-600 transition-colors">
           {company.name}
         </h3>
 
-        <p className="text-slate-600 text-sm leading-relaxed mb-4 line-clamp-2">
+        <p className="text-slate-600 text-sm leading-relaxed mb-4 line-clamp-3">
           {company.desc}
         </p>
 
-        <div className="mt-auto pt-4 border-t border-slate-100">
-          <span className="text-xs font-bold uppercase tracking-wider text-slate-400 group-hover:text-indigo-500 transition-colors">
-            Visit Website
-          </span>
+        <div className="mt-auto pt-4 border-t border-slate-100 w-full flex justify-between items-center text-xs font-bold uppercase tracking-wider text-slate-400 group-hover:text-indigo-500 transition-colors">
+          <span>Visit Website</span>
+          <ArrowUpRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
         </div>
       </div>
     </a>

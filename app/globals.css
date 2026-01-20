@@ -234,13 +234,17 @@ body {
 }
 
 .animate-scroll {
-  animation: scroll 30s linear infinite;
-  display: flex;
-  /* Ensure flex for children */
+  animation: scroll 80s linear infinite !important;
+  display: flex; /* Ensure flex for children */
 }
 
-.hover\:pause-animation:hover {
-  animation-play-state: paused;
+/* Pause animation on hover for parent group */
+.group:hover .animate-scroll {
+  animation-play-state: paused !important;
+}
+
+.pause-on-hover:hover {
+  animation-play-state: paused !important;
 }
 
 /* Glass Morphism */
