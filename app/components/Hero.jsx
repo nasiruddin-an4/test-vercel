@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import { ArrowRight, Play, TrendingUp, Globe, Award, Facebook, Linkedin, Youtube, Target } from "lucide-react";
+import { ArrowRight, Play, TrendingUp, Globe, Award, Facebook, Linkedin, Youtube, Target, Twitter } from "lucide-react";
 import Image from "next/image";
 
 export default function Hero() {
@@ -54,7 +54,7 @@ export default function Hero() {
   const activeSlide = slides.length > 0 ? slides[0] : defaultSlide;
 
   return (
-    <section className="relative h-[95vh] md:h-[85vh] pt-24 lg:pt-32 overflow-hidden bg-white flex flex-col justify-center">
+    <section className="relative min-h-dvh lg:min-h-[85vh] lg:h-[85vh] h-auto pt-10 pb-12 lg:pt-32 lg:pb-0 overflow-hidden bg-white flex flex-col justify-center">
 
       {/* Dynamic Background Effects */}
       <div className="absolute inset-0 z-0 pointer-events-none">
@@ -72,7 +72,7 @@ export default function Hero() {
         />
       </div>
 
-      <div className="container mx-auto px-4 relative z-10 h-full flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-0">
+      <div className="container mx-auto px-4 relative z-10 h-full flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-0">
 
         {/* Left Content */}
         <div key={activeSlide._id || 'default'} className="w-full lg:w-1/2 text-center lg:text-left z-20 order-2 lg:order-1 transition-all duration-700">
@@ -82,13 +82,13 @@ export default function Hero() {
             <div className="absolute -inset-10 bg-indigo-500/5 blur-[80px] lg:blur-[100px] -z-10 rounded-full opacity-50"></div>
 
             <div className="flex flex-col">
-              <span className="block text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-slate-900 opacity-0 animate-slide-in-left [animation-delay:400ms] drop-shadow-sm">
+              <span className="block text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-slate-900 opacity-0 animate-slide-in-left [animation-delay:400ms] drop-shadow-sm">
                 {activeSlide.titleLine1}
               </span>
-              <span className="block text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-slate-900 opacity-0 animate-slide-in-left [animation-delay:400ms] pb-2">
+              <span className="block text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-slate-900 opacity-0 animate-slide-in-left [animation-delay:400ms] pb-2">
                 {activeSlide.titleLine2}
               </span>
-              <span className="block text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-red-600 from-20% to-green-600 to-80% opacity-0 animate-slide-in-left [animation-delay:800ms] leading-tight">
+              <span className="block text-4xl sm:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-red-600 from-20% to-green-600 to-80% opacity-0 animate-slide-in-left [animation-delay:800ms] leading-tight">
                 {activeSlide.highlightText}
               </span>
             </div>
@@ -114,7 +114,8 @@ export default function Hero() {
               {[
                 { Icon: Facebook, href: 'https://www.facebook.com/muhammad.bdcalling' },
                 { Icon: Linkedin, href: 'https://www.linkedin.com/in/muhammad-monir-hossain/' },
-                { Icon: Youtube, href: 'https://www.youtube.com/@BetopiaGroup' }
+                { Icon: Youtube, href: 'https://www.youtube.com/@BetopiaGroup' },
+                { Icon: Twitter, href: 'https://x.com/BetopiaGroup' }
               ].map(({ Icon, href }, index) => (
                 <Link
                   key={index}
@@ -131,8 +132,8 @@ export default function Hero() {
         </div>
 
         {/* Right Visual - Optimized Image Control */}
-        <div className="w-full lg:w-1/2 relative h-[25vh] lg:h-[90vh] flex items-end justify-center lg:justify-end order-1 lg:order-2">
-          <div key={activeSlide.imageUrl} className="relative w-[450px] xs:w-[400px] sm:w-[500px] md:w-[600px] lg:w-[1200px] aspect-[4/5] lg:aspect-auto lg:h-full lg:absolute lg:bottom-10 lg:-right-48 opacity-0 animate-scale-in [animation-delay:600ms]">
+        <div className="w-full lg:w-1/2 relative h-[40vh] sm:h-[50vh] lg:h-[90vh] flex items-end justify-center lg:justify-end order-1 lg:order-2">
+          <div key={activeSlide.imageUrl} className="relative w-[85%] max-w-[400px] sm:w-[500px] md:w-[600px] lg:w-[1200px] lg:max-w-none aspect-[4/5] lg:aspect-auto lg:h-full lg:absolute lg:bottom-10 lg:-right-48 opacity-0 animate-scale-in [animation-delay:600ms]">
             <Image
               src={activeSlide.imageUrl}
               alt={activeSlide.titleLine1}

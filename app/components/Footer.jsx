@@ -152,10 +152,6 @@ export default function Footer() {
           <p className="text-xs text-slate-500">
             &copy; {currentYear} Betopia Group. All rights reserved.
           </p>
-          <div className="flex items-center gap-1 text-xs text-slate-600">
-            <span>Designed </span>
-            <span>by <a className="hover:text-white hover:underline transition-colors duration-300" href="https://www.linkedin.com/in/nasiruddna4/">Nasir Uddin</a></span>
-          </div>
         </div>
 
       </div>
