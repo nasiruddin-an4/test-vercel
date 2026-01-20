@@ -13,54 +13,16 @@ import {
 
 const galleryImages = [
   "https://i.postimg.cc/HLMP4GJj/ABP-7059-copy.jpg",
-  "https://i.postimg.cc/GpDSJ0B7/ABP-7060-copy.jpg",
-  "https://i.postimg.cc/cJ35MqKw/ABP-7063-copy.jpg",
-  "https://i.postimg.cc/V6cZK7M4/ABP-7069-copy.jpg",
-  "https://i.postimg.cc/3NtLJY6Q/ABP-7075-copy.jpg",
-  "https://i.postimg.cc/8cZyPN3S/ABP-7079-copy.jpg",
-  "https://i.postimg.cc/59gKmS0d/ABP-7084-copy.jpg",
-  "https://i.postimg.cc/Wp8Y7w3s/ABP-7087-copy.jpg",
-  "https://i.postimg.cc/Qxn62N1z/ABP-7090-copy.jpg",
-  "https://i.postimg.cc/vHSPJ8fJ/ABP-7094-copy.jpg",
-  "https://i.postimg.cc/t4Zrp0zG/ABP-7100-copy.jpg",
-  "https://i.postimg.cc/bwD6pXRh/ABP-7104-copy.jpg",
-  "https://i.postimg.cc/nLq09v56/ABP-7109-copy.jpg",
-  "https://i.postimg.cc/hGVpQ9ws/ABP-7113-copy.jpg",
-  "https://i.postimg.cc/k5WfRxZH/ABP-7115-copy.jpg",
-  "https://i.postimg.cc/V614qJPm/ABP-7119-copy.jpg",
-  "https://i.postimg.cc/2ySwtg5G/ABP-7119-copy2.jpg",
-  "https://i.postimg.cc/QCYbZS9s/ABP-7122-copy.jpg",
-  "https://i.postimg.cc/MHpDLgTS/ABP-7128-copy.jpg",
-  "https://i.postimg.cc/d3VBfg1v/ABP-7131-copy.jpg",
-  "https://i.postimg.cc/vZVvCrQg/ABP-7136-copy.jpg",
-  "https://i.postimg.cc/25NxY16H/ABP-7140-copy.jpg",
-  "https://i.postimg.cc/mr3ygT1R/ABP-7142-copy.jpg",
-  "https://i.postimg.cc/yxxmj9Q1/ABP-7143-copy.jpg",
-  "https://i.postimg.cc/NGC7MJFt/ABP-7148-copy.jpg",
-  "https://i.postimg.cc/DfpdZj0G/ABP-7151-copy.jpg",
-  "https://i.postimg.cc/J49N3sbw/ABP-7155-copy.jpg",
-  "https://i.postimg.cc/52Lwsf3f/ABP-7158-copy.jpg",
-  "https://i.postimg.cc/bvP1M4Cb/ABP-7160-copy.jpg",
-  "https://i.postimg.cc/k5CWZL1p/ABP-7162-copy.jpg",
-  "https://i.postimg.cc/x8XmMQ8J/ABP-7164-copy.jpg",
-  "https://i.postimg.cc/LsSj7GCc/ABP-7164-copy-2.jpg",
-  "https://i.postimg.cc/qqW3GF6y/ABP-7174-copy.jpg",
-  "https://i.postimg.cc/1XbqKdVD/ABP-7187-copy.jpg",
-  "https://i.postimg.cc/02JmN9ht/ABP-7194-copy.jpg",
-  "https://i.postimg.cc/QCvTqzKp/ABP-7194-copy-2.jpg",
-  "https://i.postimg.cc/bvq2LkrQ/ABP-7202-copy.jpg",
-  "https://i.postimg.cc/25CBThyx/ABP-7205-copy.jpg",
-  "https://i.postimg.cc/0N9JZDjt/ABP-7218-copy.jpg",
-  "https://i.postimg.cc/FHyLjDry/ABP-7218-copy-2.jpg",
-  "https://i.postimg.cc/HLT73Xjg/ABP-7222-copy.jpg",
-  "https://i.postimg.cc/YS8LP0m7/ABP-7224-copy.jpg",
-  "https://i.postimg.cc/CKJn25f8/ABP-7227-copy.jpg",
-  "https://i.postimg.cc/0NZK4jJ6/ABP-7233-copy.jpg",
-  "https://i.postimg.cc/tTTnGbhr/ABP-7243-copy.jpg",
-  "https://i.postimg.cc/FRBd96Zx/ABP-7246-copy.jpg",
-  "https://i.postimg.cc/j5Fws1c0/ABP-7256-copy.jpg",
-  "https://i.postimg.cc/cHbgszhq/ABP-7259-copy.jpg",
-  "https://i.postimg.cc/wvGy6r29/ABP-7266-copy.jpg",
+  "https://i.postimg.cc/3NtLJY6Q/ABP_7075_copy.jpg",
+  "https://i.postimg.cc/k5WfRxZH/ABP_7115_copy.jpg",
+  "https://i.postimg.cc/vHSPJ8fJ/ABP_7094_copy.jpg",
+  "https://i.postimg.cc/25NxY16H/ABP_7140_copy.jpg",
+  "https://i.postimg.cc/WpQRZ7fs/news1.webp",
+  "https://i.postimg.cc/7YGtWTTB/DSC01288.jpg",
+  "https://i.postimg.cc/D0YDbr4P/DSC01711.jpg",
+  "https://i.postimg.cc/SR0YQ5Dv/DSC01589_Edit_copy.jpg",
+  "https://i.postimg.cc/FsTFD83y/DSC01522_Edit.jpg",
+  "https://i.postimg.cc/N07zxqr4/DSC01363_Edit.jpg",
 ];
 
 function Lightbox({ image, onClose, onNext, onPrev, onDownload, downloading }) {
@@ -165,13 +127,13 @@ export default function GalleryPage() {
 
   const nextImage = () => {
     setLightboxIndex((prev) =>
-      prev === null || prev === galleryImages.length - 1 ? 0 : prev + 1
+      prev === null || prev === galleryImages.length - 1 ? 0 : prev + 1,
     );
   };
 
   const prevImage = () => {
     setLightboxIndex((prev) =>
-      prev === null || prev === 0 ? galleryImages.length - 1 : prev - 1
+      prev === null || prev === 0 ? galleryImages.length - 1 : prev - 1,
     );
   };
 
