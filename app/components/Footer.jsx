@@ -7,11 +7,10 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   const socialLinks = [
-    { name: 'Facebook', href: '#', icon: Facebook },
-    { name: 'Twitter', href: '#', icon: Twitter },
-    { name: 'LinkedIn', href: '#', icon: Linkedin },
-    { name: 'Instagram', href: '#', icon: Instagram },
-    { name: 'YouTube', href: '#', icon: Youtube },
+    { name: 'Facebook', href: 'https://www.facebook.com/muhammad.bdcalling', icon: Facebook },
+    { name: 'Twitter', href: 'https://x.com/BetopiaGroup', icon: Twitter },
+    { name: 'LinkedIn', href: 'https://www.linkedin.com/in/muhammad-monir-hossain/', icon: Linkedin },
+    { name: 'YouTube', href: 'https://www.youtube.com/@BetopiaGroup', icon: Youtube },
   ];
 
   return (
@@ -51,6 +50,8 @@ export default function Footer() {
                 <a
                   key={social.name}
                   href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-white/5 border border-white/5 flex items-center justify-center text-slate-400 hover:bg-amber-500 hover:text-[#050810] hover:border-amber-500 transition-all duration-300"
                   aria-label={social.name}
                 >

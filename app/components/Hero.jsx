@@ -121,6 +121,7 @@ export default function Hero() {
                   key={index}
                   href={href}
                   target="_blank"
+                  rel="noopener noreferrer"
                   className="p-3 rounded-full border border-slate-200 bg-slate-50 hover:bg-white hover:border-blue-400 text-slate-500 hover:text-blue-600 hover:shadow-lg hover:shadow-blue-500/20 transition-all duration-300 group"
                   aria-label="Social Link"
                 >

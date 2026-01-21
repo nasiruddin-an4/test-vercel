@@ -26,7 +26,9 @@ import {
   Briefcase,
   Heart,
   Lightbulb,
-  ShieldCheck
+  ShieldCheck,
+  GalleryHorizontalEnd,
+  Download
 } from 'lucide-react';
 
 export default function AdminDashboardLayout({ children }) {
@@ -64,6 +66,7 @@ export default function AdminDashboardLayout({ children }) {
       isHeader: true,
       subItems: [
         { name: 'News & Insights', href: '/admin/dashboard/news', icon: Newspaper },
+        { name: 'Photo Gallery', href: '/admin/dashboard/gallery', icon: GalleryHorizontalEnd },
         { name: 'Media Library', href: '/admin/dashboard/media', icon: ImageIcon },
         { name: 'User Access', href: '/admin/dashboard/users', icon: Users },
         { name: 'System Settings', href: '/admin/dashboard/settings', icon: Settings },

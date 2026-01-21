@@ -173,9 +173,8 @@ function QuoteCard({ quote, index }) {
 
   return (
     <div
-      className={`group relative bg-white border rounded-3xl p-8 transition-all duration-300 hover:border-slate-300 h-full flex flex-col ${
-        accent.split(" ")[0]
-      }`}
+      className={`group relative bg-white border rounded-3xl p-8 transition-all duration-300 hover:border-slate-300 h-full flex flex-col ${accent.split(" ")[0]
+        }`}
     >
       {/* Quote Number */}
       <div className="flex justify-end mb-4">
@@ -194,9 +193,8 @@ function QuoteCard({ quote, index }) {
       {/* Author */}
       <div className="flex items-center gap-3 mb-6 pb-6 border-b border-slate-100">
         <div
-          className={`w-10 h-10 rounded-full flex items-center justify-center font-bold ${
-            accent.split(" ")[2]
-          } ${accent.split(" ")[1]}`}
+          className={`w-10 h-10 rounded-full flex items-center justify-center font-bold ${accent.split(" ")[2]
+            } ${accent.split(" ")[1]}`}
         >
           M
         </div>
@@ -204,7 +202,7 @@ function QuoteCard({ quote, index }) {
           <div className="text-slate-900 font-bold text-sm">
             Muhammad Monir Hossain
           </div>
-          <div className="text-slate-500 text-xs">Founder Betopia Group</div>
+          <div className="text-slate-500 text-xs">Founder, Betopia Group</div>
         </div>
       </div>
 
@@ -213,9 +211,8 @@ function QuoteCard({ quote, index }) {
         <div className="flex items-center gap-4">
           <button
             onClick={() => setLiked(!liked)}
-            className={`flex items-center gap-2 text-sm transition-colors duration-300 ${
-              liked ? "text-pink-500" : "text-slate-400 hover:text-pink-500"
-            }`}
+            className={`flex items-center gap-2 text-sm transition-colors duration-300 ${liked ? "text-pink-500" : "text-slate-400 hover:text-pink-500"
+              }`}
           >
             <Heart className={`w-5 h-5 ${liked ? "fill-pink-500" : ""}`} />
             <span className="font-medium">
@@ -271,11 +268,10 @@ function Pagination({ currentPage, totalPages, onPageChange }) {
       <button
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
-        className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 border ${
-          currentPage === 1
-            ? "bg-slate-50 text-slate-300 border-slate-100 cursor-not-allowed"
-            : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:border-slate-300"
-        }`}
+        className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 border ${currentPage === 1
+          ? "bg-slate-50 text-slate-300 border-slate-100 cursor-not-allowed"
+          : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:border-slate-300"
+          }`}
       >
         <ChevronLeft className="w-5 h-5" />
       </button>
@@ -298,11 +294,10 @@ function Pagination({ currentPage, totalPages, onPageChange }) {
         <button
           key={page}
           onClick={() => onPageChange(page)}
-          className={`w-12 h-12 rounded-xl font-bold transition-all duration-300 border ${
-            currentPage === page
-              ? "bg-slate-900 border-slate-900 text-white"
-              : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:border-slate-300"
-          }`}
+          className={`w-12 h-12 rounded-xl font-bold transition-all duration-300 border ${currentPage === page
+            ? "bg-slate-900 border-slate-900 text-white"
+            : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:border-slate-300"
+            }`}
         >
           {page}
         </button>
@@ -327,11 +322,10 @@ function Pagination({ currentPage, totalPages, onPageChange }) {
       <button
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
-        className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 border ${
-          currentPage === totalPages
-            ? "bg-slate-50 text-slate-300 border-slate-100 cursor-not-allowed"
-            : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:border-slate-300"
-        }`}
+        className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 border ${currentPage === totalPages
+          ? "bg-slate-50 text-slate-300 border-slate-100 cursor-not-allowed"
+          : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:border-slate-300"
+          }`}
       >
         <ChevronRight className="w-5 h-5" />
       </button>

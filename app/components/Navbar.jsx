@@ -87,6 +87,9 @@ export default function Navbar() {
               <span className={`text-xl lg:text-2xl font-semibold tracking-[0.05em] transition-all duration-500 text-slate-900 whitespace-nowrap`}>
                 Muhammad Monir Hossain
               </span>
+              <p className="text-xs text-blue-700 font-medium tracking-[0.2em] uppercase mt-1">
+                Visionary . Leader . Entrepreneur
+              </p>
             </div>
           </Link>
 
