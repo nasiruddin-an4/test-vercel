@@ -28,7 +28,8 @@ import {
   Lightbulb,
   ShieldCheck,
   GalleryHorizontalEnd,
-  Download
+  Download,
+  Building2
 } from 'lucide-react';
 
 export default function AdminDashboardLayout({ children }) {
@@ -65,6 +66,7 @@ export default function AdminDashboardLayout({ children }) {
       name: 'System Content',
       isHeader: true,
       subItems: [
+        { name: 'Institutions', href: '/admin/dashboard/institutions', icon: Building2 },
         { name: 'News & Insights', href: '/admin/dashboard/news', icon: Newspaper },
         { name: 'Photo Gallery', href: '/admin/dashboard/gallery', icon: GalleryHorizontalEnd },
         { name: 'Media Library', href: '/admin/dashboard/media', icon: ImageIcon },
