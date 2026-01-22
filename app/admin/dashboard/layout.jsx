@@ -74,7 +74,6 @@ export default function AdminDashboardLayout({ children }) {
         { name: 'Photo Gallery', href: '/admin/dashboard/gallery', icon: GalleryHorizontalEnd },
         { name: 'Media Library', href: '/admin/dashboard/media', icon: ImageIcon },
         { name: 'User Access', href: '/admin/dashboard/users', icon: Users },
-        { name: 'System Settings', href: '/admin/dashboard/settings', icon: Settings },
       ]
     },
   ];
