@@ -14,6 +14,7 @@ import {
   ArrowLeft,
   Calendar,
   ExternalLink,
+  ChevronDown,
   Link as LinkIcon
 } from 'lucide-react';
 import Image from 'next/image';
@@ -35,6 +36,7 @@ export default function NewsManager() {
   const [editingItem, setEditingItem] = useState(null);
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [isAddingCategory, setIsAddingCategory] = useState(false);
 
   const [formData, setFormData] = useState({
     title: '',
@@ -178,11 +180,13 @@ export default function NewsManager() {
       });
     }
     setIsModalOpen(true);
+    setIsAddingCategory(false);
   };
 
   const closeModal = () => {
     setIsModalOpen(false);
     setEditingItem(null);
+    setIsAddingCategory(false);
   };
 
   if (loading) {
@@ -193,6 +197,8 @@ export default function NewsManager() {
       </div>
     );
   }
+
+  const categories = [...new Set(items.map(item => item.category))].filter(Boolean).sort();
 
   return (
     <div className="max-w-7xl mx-auto p-4 space-y-8 pb-20">
@@ -225,7 +231,7 @@ export default function NewsManager() {
           <div key={item._id} className="group bg-white rounded-[2.5rem] overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col h-full">
             <div className="relative h-56 overflow-hidden">
               <Image src={item.image} alt={item.title} fill className="object-cover transition-transform duration-700 group-hover:scale-110" />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent"></div>
+              <div className="absolute inset-0 bg-linear-to-t from-slate-900/60 to-transparent"></div>
               <div className="absolute top-4 left-4">
                 <span className="px-3 py-1 bg-white/90 backdrop-blur-md rounded-lg text-[10px] font-black uppercase tracking-widest text-slate-900 shadow-sm">
                   {item.category}
@@ -307,13 +313,53 @@ export default function NewsManager() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Category (e.g. News, Impact)</label>
-                  <input
-                    required
-                    value={formData.category}
-                    onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    className="w-full px-5 py-3.5 bg-white border border-slate-200 rounded-2xl focus:ring-4 focus:ring-blue-500/5 focus:border-blue-600 outline-none transition-all text-sm font-bold text-slate-900"
-                  />
+                  <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">
+                    Category {isAddingCategory ? '(New)' : ''}
+                  </label>
+                  {!isAddingCategory ? (
+                    <div className="relative">
+                      <select
+                        required
+                        value={formData.category}
+                        onChange={(e) => {
+                          if (e.target.value === 'NEW') {
+                            setIsAddingCategory(true);
+                            setFormData({ ...formData, category: '' });
+                          } else {
+                            setFormData({ ...formData, category: e.target.value });
+                          }
+                        }}
+                        className="w-full px-5 py-3.5 bg-white border border-slate-200 rounded-2xl focus:ring-4 focus:ring-blue-500/5 focus:border-blue-600 outline-none transition-all text-sm font-bold text-slate-900 appearance-none"
+                      >
+                        <option value="">Select Category</option>
+                        {categories.map(cat => (
+                          <option key={cat} value={cat}>{cat}</option>
+                        ))}
+                        <option value="NEW" className="text-blue-600 font-black">+ Create New Category</option>
+                      </select>
+                      <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
+                        <ChevronDown size={16} />
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="flex gap-2">
+                      <input
+                        required
+                        autoFocus
+                        placeholder="Enter category name"
+                        value={formData.category}
+                        onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                        className="flex-1 px-5 py-3.5 bg-white border border-slate-200 rounded-2xl focus:ring-4 focus:ring-blue-500/5 focus:border-blue-600 outline-none transition-all text-sm font-bold text-slate-900"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setIsAddingCategory(false)}
+                        className="px-4 py-2 text-[10px] font-black uppercase tracking-widest text-slate-500 hover:text-blue-600 border border-slate-200 rounded-2xl transition-all"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -376,7 +422,7 @@ export default function NewsManager() {
                 </div>
               </div>
 
-              <div className="pt-4 flex items-center justify-end gap-4 border-t border-slate-100 pt-6">
+              <div className="flex items-center justify-end gap-4 border-t border-slate-100 pt-6">
                 <button
                   type="button"
                   onClick={closeModal}

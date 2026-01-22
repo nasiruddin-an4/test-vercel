@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X, ChevronDown } from 'lucide-react';
+import { useSiteInfo } from "@/hooks/useSiteInfo";
 
 const navbarData = {
   brand: {
@@ -26,7 +27,7 @@ const navbarData = {
     { type: 'link', label: 'News', href: '/news' },
   ],
   cta: {
-    label: 'Book Appointment',
+    label: 'Request a Meeting',
     href: '/book-appointment'
   }
 };
@@ -36,6 +37,7 @@ export default function Navbar() {
   const [openDropdown, setOpenDropdown] = useState(null);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const { siteInfo } = useSiteInfo();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -88,7 +90,7 @@ export default function Navbar() {
                 Muhammad Monir Hossain
               </span>
               <p className="text-xs text-blue-700 font-medium tracking-[0.2em] uppercase mt-1">
-                Visionary . Leader . Entrepreneur
+                {siteInfo?.footerText || "Visionary . Leader . Entrepreneur"}
               </p>
             </div>
           </Link>
@@ -152,7 +154,7 @@ export default function Navbar() {
               href={navbarData.cta.href}
               className="
                 relative overflow-hidden group
-                bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600
+                bg-linear-to-r from-blue-600 via-indigo-600 to-purple-600
                 text-white px-8 py-3.5 rounded-full 
                 text-xs font-bold uppercase tracking-[0.2em] 
                 shadow-lg shadow-indigo-500/30
@@ -161,7 +163,7 @@ export default function Navbar() {
               "
             >
               <span className="relative z-10">{navbarData.cta.label}</span>
-              <div className="absolute inset-0 bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <div className="absolute inset-0 bg-linear-to-r from-purple-600 via-indigo-600 to-blue-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
             </Link>
           </div>
 
@@ -241,7 +243,7 @@ export default function Navbar() {
             <Link
               href={navbarData.cta.href}
               onClick={() => setIsOpen(false)}
-              className="w-full bg-gradient-to-r from-indigo-600 to-blue-600 text-white py-4 rounded-xl text-center text-sm font-bold uppercase tracking-widest shadow-lg shadow-indigo-900/50 active:scale-95 transition-all mt-4"
+              className="w-full bg-linear-to-r from-indigo-600 to-blue-600 text-white py-4 rounded-xl text-center text-sm font-bold uppercase tracking-widest shadow-lg shadow-indigo-900/50 active:scale-95 transition-all mt-4"
             >
               {navbarData.cta.label}
             </Link>

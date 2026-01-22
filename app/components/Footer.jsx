@@ -2,16 +2,19 @@
 
 import Link from "next/link";
 import { ArrowRight, Mail, Phone, MapPin, Facebook, Twitter, Linkedin, Instagram, Youtube, Heart } from 'lucide-react';
+import { useSiteInfo } from "@/hooks/useSiteInfo";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const { siteInfo } = useSiteInfo();
 
   const socialLinks = [
-    { name: 'Facebook', href: 'https://www.facebook.com/muhammad.bdcalling', icon: Facebook },
-    { name: 'Twitter', href: 'https://x.com/BetopiaGroup', icon: Twitter },
-    { name: 'LinkedIn', href: 'https://www.linkedin.com/in/muhammad-monir-hossain/', icon: Linkedin },
-    { name: 'YouTube', href: 'https://www.youtube.com/@BetopiaGroup', icon: Youtube },
-  ];
+    { name: 'Facebook', href: siteInfo?.socials?.facebook || 'https://www.facebook.com/muhammad.bdcalling', icon: Facebook },
+    { name: 'Twitter', href: siteInfo?.socials?.twitter || 'https://x.com/BetopiaGroup', icon: Twitter },
+    { name: 'LinkedIn', href: siteInfo?.socials?.linkedin || 'https://www.linkedin.com/in/muhammad-monir-hossain/', icon: Linkedin },
+    { name: 'YouTube', href: siteInfo?.socials?.youtube || 'https://www.youtube.com/@BetopiaGroup', icon: Youtube },
+    { name: 'Instagram', href: siteInfo?.socials?.instagram || '', icon: Instagram },
+  ].filter(link => link.href);
 
   return (
     <footer className="relative bg-[#050810] text-slate-300 overflow-hidden border-t border-white/5">
@@ -37,7 +40,7 @@ export default function Footer() {
                 Muhammad Monir Hossain
               </h2>
               <p className="text-xs text-amber-500 font-medium tracking-[0.2em] uppercase mt-1">
-                Visionary . Leader . Entrepreneur
+                {siteInfo?.footerText || "Visionary . Leader . Entrepreneur"}
               </p>
             </Link>
 
@@ -134,7 +137,7 @@ export default function Footer() {
             </div>
             <div>
               <p className="text-xs text-slate-500">Corporate Office</p>
-              <p className="text-sm text-white font-medium">Level 6, 59 & 61, South Avenue, Lotus Kamal Tower-2, Gulshan Ave, Dhaka 1212.</p>
+              <p className="text-sm text-white font-medium">{siteInfo?.address || "Level 6, 59 & 61, South Avenue, Lotus Kamal Tower-2, Gulshan Ave, Dhaka 1212."}</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
@@ -143,7 +146,7 @@ export default function Footer() {
             </div>
             <div>
               <p className="text-xs text-slate-500">Email</p>
-              <p className="text-sm text-white font-medium">contact@monirhossain.com</p>
+              <p className="text-sm text-white font-medium">{siteInfo?.email || "contact@monirhossain.com"}</p>
             </div>
           </div>
         </div>

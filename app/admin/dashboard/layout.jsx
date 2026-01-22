@@ -29,7 +29,8 @@ import {
   ShieldCheck,
   GalleryHorizontalEnd,
   Download,
-  Building2
+  Building2,
+  CalendarCheck
 } from 'lucide-react';
 
 export default function AdminDashboardLayout({ children }) {
@@ -67,6 +68,8 @@ export default function AdminDashboardLayout({ children }) {
       isHeader: true,
       subItems: [
         { name: 'Institutions', href: '/admin/dashboard/institutions', icon: Building2 },
+        { name: 'Meeting Requests', href: '/admin/dashboard/meetings', icon: CalendarCheck },
+        { name: 'Site Information', href: '/admin/dashboard/settings', icon: Settings },
         { name: 'News & Insights', href: '/admin/dashboard/news', icon: Newspaper },
         { name: 'Photo Gallery', href: '/admin/dashboard/gallery', icon: GalleryHorizontalEnd },
         { name: 'Media Library', href: '/admin/dashboard/media', icon: ImageIcon },
@@ -87,7 +90,7 @@ export default function AdminDashboardLayout({ children }) {
           {/* Header */}
           <div className="h-16 flex items-center justify-between px-4 border-b border-slate-100">
             {isSidebarOpen ? (
-              <span className="text-xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+              <span className="text-xl font-bold bg-linear-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
                 AdminPanel
               </span>
             ) : (
@@ -215,7 +218,7 @@ export default function AdminDashboardLayout({ children }) {
                 onBlur={() => setTimeout(() => setIsProfileOpen(false), 200)}
                 className="flex items-center gap-3 pl-2 pr-1 py-1 rounded-full hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-200"
               >
-                <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-blue-500 to-indigo-500 flex items-center justify-center text-white shadow-md">
+                <div className="w-9 h-9 rounded-full bg-linear-to-tr from-blue-500 to-indigo-500 flex items-center justify-center text-white shadow-md">
                   <span className="font-semibold text-sm">MH</span>
                 </div>
                 <div className="hidden md:block text-left mr-2">
