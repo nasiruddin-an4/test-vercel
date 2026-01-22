@@ -10,7 +10,7 @@ export async function PUT(req, { params }) {
         const { status, scheduledDate, scheduledTime, meetingLink, adminNotes } = body;
 
         const client = await clientPromise;
-        const db = client.db("monirhossain"); // Fixed: Use correct database name
+        const db = client.db("monirhossain"); // using explicit database name
         const collection = db.collection("appointments");
 
         let query;

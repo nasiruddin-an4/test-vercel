@@ -51,7 +51,7 @@ export async function POST(req) {
         }
 
         const client = await clientPromise;
-        const db = client.db();
+        const db = client.db("monirhossain");
         const collection = db.collection("appointments");
 
         const newAppointment = {
