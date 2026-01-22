@@ -73,7 +73,7 @@ export default function BookAppointment() {
                     _formLoadTime: formLoadTime
                 }),
             });
-
+            console.log("res", res)
             if (res.ok) {
                 Swal.fire({
                     title: 'Request Sent!',

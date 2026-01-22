@@ -7,6 +7,7 @@ export async function PUT(req, { params }) {
     try {
         const { id } = await params; // Await params in Next.js 15+
         const body = await req.json();
+        console.log("body", body)
         const { status, scheduledDate, scheduledTime, meetingLink, adminNotes } = body;
 
         const client = await clientPromise;
@@ -22,6 +23,8 @@ export async function PUT(req, { params }) {
 
         // Fetch original appointment for email detail
         const appointment = await collection.findOne(query);
+        console.log("appointment", appointment);
+
         if (!appointment) {
             console.error(`Appointment not found for ID: ${id}`);
             return NextResponse.json({ error: "Appointment not found" }, { status: 404 });
@@ -32,7 +35,7 @@ export async function PUT(req, { params }) {
             updatedAt: new Date(),
         };
 
-        if (status === 'approved') {
+        if (status == 'approved') {
             updateData.scheduledDate = scheduledDate;
             updateData.scheduledTime = scheduledTime;
             updateData.meetingLink = meetingLink;
@@ -49,7 +52,7 @@ export async function PUT(req, { params }) {
         let emailError = null;
 
         try {
-            if (status === 'approved') {
+            if (status == 'approved') {
                 const emailContent = `
                 <h2>Meeting Confirmed</h2>
                 <p>Dear ${appointment.fullName},</p>
@@ -63,7 +66,7 @@ export async function PUT(req, { params }) {
             `;
                 await sendEmail(appointment.email, "Meeting Confirmation - Muhammad Monir Hossain, Founder and CEO of Betopia Group", emailContent);
                 emailSent = true;
-            } else if (status === 'rejected') {
+            } else if (status == 'rejected') {
                 const emailContent = `
                 <h2>Meeting Request Update</h2>
                 <p>Dear ${appointment.fullName},</p>

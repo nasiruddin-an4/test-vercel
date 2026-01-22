@@ -49,6 +49,7 @@ export default function MeetingsPage() {
         time: '',
         link: '' // or location
     });
+    console.log("selectedRequest", selectedRequest);
 
     useEffect(() => {
         fetchRequests();
