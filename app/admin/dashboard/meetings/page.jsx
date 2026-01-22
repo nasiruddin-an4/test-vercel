@@ -156,14 +156,26 @@ export default function MeetingsPage() {
                 })
             });
 
+            const data = await res.json();
+
             if (res.ok) {
-                Swal.fire('Scheduled!', 'Meeting confirmed and email sent.', 'success');
+                if (data.emailSent) {
+                    Swal.fire('Scheduled!', 'Meeting confirmed and email sent.', 'success');
+                } else {
+                    // Status updated but email failed
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Meeting Scheduled',
+                        html: `<p>Status updated to <strong>approved</strong>, but email could not be sent.</p>
+                               <p class="text-sm text-gray-500 mt-2">Please check EMAIL_USER and EMAIL_PASS environment variables on your hosting provider.</p>`,
+                    });
+                }
                 fetchRequests();
             } else {
-                Swal.fire('Error', 'Failed to schedule meeting', 'error');
+                Swal.fire('Error', data.error || 'Failed to schedule meeting', 'error');
             }
         } catch (error) {
-            Swal.fire('Error', 'Something went wrong', 'error');
+            Swal.fire('Error', 'Something went wrong: ' + error.message, 'error');
         }
     };
 
