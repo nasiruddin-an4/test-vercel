@@ -14,8 +14,33 @@ export async function POST(req) {
             purpose,
             message,
             meetingType,
-            preferredTime
+            preferredTime,
+            _honeypot,
+            _formLoadTime
         } = body;
+
+        // Server-side honeypot validation
+        if (_honeypot) {
+            // If honeypot field is filled, it's likely a bot
+            // Return success to confuse the bot, but don't actually save
+            console.log("DEBUG: Honeypot triggered - rejecting spam submission");
+            return NextResponse.json(
+                { message: "Appointment request submitted", id: "spam-rejected" },
+                { status: 201 }
+            );
+        }
+
+        // Check for suspiciously fast submissions (less than 2 seconds)
+        if (_formLoadTime) {
+            const timeTaken = (Date.now() - _formLoadTime) / 1000;
+            if (timeTaken < 2) {
+                console.log("DEBUG: Form submitted too quickly - likely bot");
+                return NextResponse.json(
+                    { message: "Appointment request submitted", id: "spam-rejected" },
+                    { status: 201 }
+                );
+            }
+        }
 
         // Basic validation
         if (!fullName || !email || !organization || !purpose || !message || !meetingType) {

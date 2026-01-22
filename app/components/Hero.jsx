@@ -4,12 +4,16 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { ArrowRight, Play, TrendingUp, Globe, Award, Facebook, Linkedin, Youtube, Target, Twitter } from "lucide-react";
 import Image from "next/image";
+import { useSiteInfo } from "@/hooks/useSiteInfo";
+
 
 export default function Hero() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [mounted, setMounted] = useState(false);
   const [slides, setSlides] = useState([]);
   const [loading, setLoading] = useState(true);
+  const { siteInfo } = useSiteInfo();
+
 
   useEffect(() => {
     setMounted(true);
@@ -112,11 +116,11 @@ export default function Hero() {
             {/* Social Icons */}
             <div className="flex items-center gap-4">
               {[
-                { Icon: Facebook, href: 'https://www.facebook.com/muhammad.bdcalling' },
-                { Icon: Linkedin, href: 'https://www.linkedin.com/in/muhammad-monir-hossain/' },
-                { Icon: Youtube, href: 'https://www.youtube.com/@BetopiaGroup' },
-                { Icon: Twitter, href: 'https://x.com/BetopiaGroup' }
-              ].map(({ Icon, href }, index) => (
+                { Icon: Facebook, href: siteInfo?.socials?.facebook },
+                { Icon: Linkedin, href: siteInfo?.socials?.linkedin },
+                { Icon: Youtube, href: siteInfo?.socials?.youtube },
+                { Icon: Twitter, href: siteInfo?.socials?.twitter || siteInfo?.socials?.x }
+              ].filter(social => social.href).map(({ Icon, href }, index) => (
                 <Link
                   key={index}
                   href={href}
@@ -129,6 +133,7 @@ export default function Hero() {
                 </Link>
               ))}
             </div>
+
           </div>
         </div>
 

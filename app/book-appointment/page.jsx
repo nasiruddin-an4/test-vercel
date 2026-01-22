@@ -1,9 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import Navbar from '../components/Navbar';
 import { Calendar, Clock, MapPin, Video, CheckCircle2, User, Mail, Phone, Briefcase, MessageSquare, AlertCircle } from 'lucide-react';
 import Swal from 'sweetalert2';
+import { useSiteInfo } from '@/hooks/useSiteInfo';
+
 
 export default function BookAppointment() {
     const [formData, setFormData] = useState({
@@ -17,6 +19,12 @@ export default function BookAppointment() {
         preferredTime: '',
     });
     const [loading, setLoading] = useState(false);
+    const { siteInfo } = useSiteInfo();
+
+    // Honeypot fields for spam protection
+    const [honeypot, setHoneypot] = useState('');
+    const [formLoadTime] = useState(Date.now());
+
 
     const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -26,11 +34,44 @@ export default function BookAppointment() {
         e.preventDefault();
         setLoading(true);
 
+        // Honeypot spam detection
+        // 1. If honeypot field has any value, it's a bot (humans can't see this field)
+        // 2. If form was submitted in less than 3 seconds, likely a bot
+        const timeTaken = (Date.now() - formLoadTime) / 1000;
+
+        if (honeypot) {
+            // Silently reject spam but show success to confuse bot
+            setLoading(false);
+            Swal.fire({
+                title: 'Request Sent!',
+                text: 'Your meeting request has been submitted successfully.',
+                icon: 'success',
+                confirmButtonColor: '#2563eb'
+            });
+            return;
+        }
+
+        if (timeTaken < 3) {
+            // Form submitted too quickly, likely a bot
+            setLoading(false);
+            Swal.fire({
+                title: 'Please wait',
+                text: 'Please take your time to fill the form properly.',
+                icon: 'warning',
+                confirmButtonColor: '#2563eb'
+            });
+            return;
+        }
+
         try {
             const res = await fetch('/api/appointment/submit', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(formData),
+                body: JSON.stringify({
+                    ...formData,
+                    _honeypot: honeypot, // Send to backend for additional validation
+                    _formLoadTime: formLoadTime
+                }),
             });
 
             if (res.ok) {
@@ -50,6 +91,7 @@ export default function BookAppointment() {
                     meetingType: 'Online',
                     preferredTime: '',
                 });
+                setHoneypot('');
                 // Success case - do NOT throw error here
             } else {
                 throw new Error('Failed to submit');
@@ -103,17 +145,9 @@ export default function BookAppointment() {
                                                 </div>
                                                 <div>
                                                     <p className="text-xs text-slate-400 uppercase tracking-wider font-bold mb-1">Email</p>
-                                                    <p className="text-sm font-medium">contact@monirhossain.com</p>
+                                                    <p className="text-sm font-medium">{siteInfo?.email || "contact@monirhossain.com"}</p>
                                                 </div>
-                                            </div>
-                                            <div className="flex items-start gap-4">
-                                                <div className="p-3 rounded-lg bg-white/10">
-                                                    <Phone size={20} className="text-blue-400" />
-                                                </div>
-                                                <div>
-                                                    <p className="text-xs text-slate-400 uppercase tracking-wider font-bold mb-1">Phone</p>
-                                                    <p className="text-sm font-medium">+880 1XXX XXXXXX</p>
-                                                </div>
+
                                             </div>
                                             <div className="flex items-start gap-4">
                                                 <div className="p-3 rounded-lg bg-white/10">
@@ -121,8 +155,9 @@ export default function BookAppointment() {
                                                 </div>
                                                 <div>
                                                     <p className="text-xs text-slate-400 uppercase tracking-wider font-bold mb-1">Office</p>
-                                                    <p className="text-sm font-medium">Dhaka, Bangladesh</p>
+                                                    <p className="text-sm font-medium">{siteInfo?.address || "Dhaka, Bangladesh"}</p>
                                                 </div>
+
                                             </div>
                                         </div>
                                     </div>
@@ -138,6 +173,30 @@ export default function BookAppointment() {
                             {/* Right Side - Form */}
                             <div className="col-span-3 p-8 lg:p-12">
                                 <form onSubmit={handleSubmit} className="space-y-6">
+                                    {/* Honeypot field - hidden from humans, visible to bots */}
+                                    <div
+                                        aria-hidden="true"
+                                        style={{
+                                            position: 'absolute',
+                                            left: '-9999px',
+                                            opacity: 0,
+                                            height: 0,
+                                            overflow: 'hidden',
+                                            pointerEvents: 'none'
+                                        }}
+                                    >
+                                        <label htmlFor="website_url">Website URL (leave blank)</label>
+                                        <input
+                                            type="text"
+                                            id="website_url"
+                                            name="website_url"
+                                            value={honeypot}
+                                            onChange={(e) => setHoneypot(e.target.value)}
+                                            tabIndex={-1}
+                                            autoComplete="off"
+                                        />
+                                    </div>
+
                                     <div className="grid md:grid-cols-2 gap-6">
                                         <div className="space-y-2">
                                             <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Full Name *</label>
@@ -145,7 +204,7 @@ export default function BookAppointment() {
                                                 <User className="absolute left-4 top-3.5 text-slate-400" size={18} />
                                                 <input required type="text" name="fullName" value={formData.fullName} onChange={handleChange}
                                                     className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium text-slate-700"
-                                                    placeholder="John Doe"
+                                                    placeholder="Enter Your Full Name"
                                                 />
                                             </div>
                                         </div>
@@ -155,7 +214,7 @@ export default function BookAppointment() {
                                                 <Mail className="absolute left-4 top-3.5 text-slate-400" size={18} />
                                                 <input required type="email" name="email" value={formData.email} onChange={handleChange}
                                                     className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium text-slate-700"
-                                                    placeholder="john@example.com"
+                                                    placeholder="Enter Your Email Address"
                                                 />
                                             </div>
                                         </div>
@@ -163,12 +222,12 @@ export default function BookAppointment() {
 
                                     <div className="grid md:grid-cols-2 gap-6">
                                         <div className="space-y-2">
-                                            <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Phone (Optional)</label>
+                                            <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Phone*</label>
                                             <div className="relative">
                                                 <Phone className="absolute left-4 top-3.5 text-slate-400" size={18} />
                                                 <input type="tel" name="phone" value={formData.phone} onChange={handleChange}
                                                     className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium text-slate-700"
-                                                    placeholder="+880..."
+                                                    placeholder="Enter Your Phone Number"
                                                 />
                                             </div>
                                         </div>
@@ -178,7 +237,7 @@ export default function BookAppointment() {
                                                 <Briefcase className="absolute left-4 top-3.5 text-slate-400" size={18} />
                                                 <input required type="text" name="organization" value={formData.organization} onChange={handleChange}
                                                     className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium text-slate-700"
-                                                    placeholder="Company Name"
+                                                    placeholder="Enter Your Organization Name"
                                                 />
                                             </div>
                                         </div>
@@ -190,7 +249,7 @@ export default function BookAppointment() {
                                             <AlertCircle className="absolute left-4 top-3.5 text-slate-400" size={18} />
                                             <input required type="text" name="purpose" value={formData.purpose} onChange={handleChange}
                                                 className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium text-slate-700"
-                                                placeholder="e.g. Partnership Opportunity"
+                                                placeholder="Enter Purpose of Meeting"
                                             />
                                         </div>
                                     </div>
@@ -214,12 +273,12 @@ export default function BookAppointment() {
                                             </div>
                                         </div>
                                         <div className="space-y-2">
-                                            <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Preferred Time (Optional)</label>
+                                            <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Preferred Time</label>
                                             <div className="relative">
                                                 <Clock className="absolute left-4 top-3.5 text-slate-400" size={18} />
                                                 <input type="text" name="preferredTime" value={formData.preferredTime} onChange={handleChange}
                                                     className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium text-slate-700"
-                                                    placeholder="e.g. Next Tuesday Morning"
+                                                    placeholder="Enter Preferred Time"
                                                 />
                                             </div>
                                         </div>
@@ -231,7 +290,7 @@ export default function BookAppointment() {
                                             <MessageSquare className="absolute left-4 top-3.5 text-slate-400" size={18} />
                                             <textarea required name="message" value={formData.message} onChange={handleChange} rows="4"
                                                 className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium text-slate-700 resize-none"
-                                                placeholder="Short description..."
+                                                placeholder="Enter Your Message"
                                             ></textarea>
                                         </div>
                                     </div>
